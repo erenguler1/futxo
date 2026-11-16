@@ -72,19 +72,20 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME)
-    const cached = await cache.match(event.request, { ignoreSearch: true })
-    if (cached) return cached
-
     try {
       const response = await fetch(event.request)
-      if (response.ok) await cache.put(event.request, response.clone())
+      if (response.ok) {
+        try { await cache.put(event.request, response.clone()) } catch { /* keep the network response if caching fails */ }
+      }
       return response
-    } catch (error) {
+    } catch {
+      const cached = await caches.match(event.request, { ignoreSearch: true })
+      if (cached) return cached
       if (event.request.mode === 'navigate') {
-        const appShell = await cache.match('/index.html')
+        const appShell = await caches.match('/index.html')
         if (appShell) return appShell
       }
-      throw error
+      throw new Error('Network unavailable and no cached response exists')
     }
   })())
 })
