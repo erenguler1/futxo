@@ -27,7 +27,7 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
   const [selectedPlayer, setSelectedPlayer] = useState(null)
   const [error, setError] = useState('')
   const [showSuggestions, setShowSuggestions] = useState(false)
-  const [inputReadOnly, setInputReadOnly] = useState(true)
+  const [vpStyle, setVpStyle] = useState({ top: '0px', height: '100dvh' })
   const inputRef = useRef(null)
   const usedIds = useMemo(() => new Set(usedPlayerIds), [usedPlayerIds])
   const normalizedQuery = normalizeSearch(query.trim())
@@ -39,8 +39,6 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     if (!window.matchMedia('(pointer: coarse)').matches) {
-      setInputReadOnly(false)
-      if (inputRef.current) inputRef.current.readOnly = false
       inputRef.current?.focus()
     }
     const handleKeyDown = (event) => {
@@ -53,6 +51,25 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
     }
   }, [onClose])
 
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!vv) return
+    const update = () => {
+      setVpStyle({
+        top: `${vv.offsetTop}px`,
+        height: `${vv.height}px`,
+      })
+      window.scrollTo(0, 0)
+    }
+    update()
+    vv.addEventListener('resize', update)
+    vv.addEventListener('scroll', update)
+    return () => {
+      vv.removeEventListener('resize', update)
+      vv.removeEventListener('scroll', update)
+    }
+  }, [])
+
   const choosePlayer = (player) => {
     setQuery(player.name)
     setSelectedPlayer(player)
@@ -60,8 +77,7 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
     setShowSuggestions(false)
   }
 
-  const submit = (event) => {
-    event.preventDefault()
+  const submit = () => {
     const player = selectedPlayer && normalizeSearch(selectedPlayer.name) === normalizeSearch(query.trim())
       ? selectedPlayer
       : players.find((entry) => normalizeSearch(entry.name) === normalizeSearch(query.trim()))
@@ -79,7 +95,7 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-3 pt-[calc(env(safe-area-inset-top,0px)+3.75rem)] backdrop-blur-sm sm:items-center sm:pt-4 sm:px-4 sm:pb-4" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div style={vpStyle} className="fixed inset-x-0 top-0 z-50 flex min-h-0 items-center justify-center overflow-y-auto px-4 bg-black/70 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <section role="dialog" aria-modal="true" aria-labelledby="guess-title" className="my-0 w-full max-w-md rounded-2xl border border-white/10 bg-[#121722] p-4 shadow-2xl sm:my-4 sm:p-8">
         <div className="mb-5 flex items-start justify-between">
           <div>
@@ -99,39 +115,42 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
             <span className="min-w-0 text-xs font-semibold leading-tight text-white sm:text-sm">{column.name}</span>
           </div>
         </div>
-        <form onSubmit={submit}>
-          <label htmlFor="player-name" className="mb-2 block text-xs font-medium text-white/55">Bu iki kritere uyan futbolcu?</label>
+        <div>
+          <p className="mb-2 block text-xs font-medium text-white/55">Bu iki kritere uyan futbolcu?</p>
           <div className="relative">
             <input
               ref={inputRef}
-              id="player-name"
+              id="search_field_xox_99"
               type="text"
               inputMode="search"
-              name="xox_player_query"
+              name="search_field_xox_99"
               role="combobox"
               aria-autocomplete="list"
               aria-expanded={showSuggestions && suggestions.length > 0}
               aria-controls="player-suggestions"
               value={query}
-              readOnly={inputReadOnly}
               onChange={(event) => {
                 setQuery(event.target.value)
                 setSelectedPlayer(null)
                 setError('')
                 setShowSuggestions(true)
               }}
-              onTouchStart={() => setInputReadOnly(false)}
               onFocus={() => {
-                setInputReadOnly(false)
                 window.scrollTo(0, 0)
                 window.setTimeout(() => window.scrollTo(0, 0), 50)
                 setShowSuggestions(true)
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault()
+                  submit()
+                }
               }}
               onBlur={() => window.setTimeout(() => setShowSuggestions(false), 120)}
               placeholder="Futbolcu Ara..."
               autoComplete="off"
               autoCorrect="off"
-              autoCapitalize="off"
+              autoCapitalize="none"
               spellCheck={false}
               data-lpignore="true"
               data-1p-ignore="true"
@@ -149,10 +168,10 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
           </div>
           {error && <p role="alert" className="mt-2 text-xs font-medium text-rose-300">{error}</p>}
           <div className="mt-3 flex gap-2 sm:mt-5 sm:gap-3">
-            <button type="submit" disabled={!query.trim()} className="flex-1 rounded-xl bg-sky-400 px-4 py-3 text-sm font-bold text-pitch-950 transition hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-35">Onayla <span aria-hidden="true">↗</span></button>
+            <button type="button" onClick={submit} disabled={!query.trim()} className="flex-1 rounded-xl bg-sky-400 px-4 py-3 text-sm font-bold text-pitch-950 transition hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-35">Onayla <span aria-hidden="true">↗</span></button>
             <button type="button" onClick={onPass} className="rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-white/65 transition hover:border-white/25 hover:text-white">Pas Geç</button>
           </div>
-        </form>
+        </div>
         <p className="mt-5 text-center text-[10px] text-white/30">{isSteal ? 'Çalmak için farklı ve kullanılmamış bir futbolcu seç.' : 'Futbolcu veritabanından ara · Her futbolcu bir kez kullanılabilir'}</p>
       </section>
     </div>

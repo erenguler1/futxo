@@ -193,7 +193,7 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen min-h-[100dvh] overflow-x-hidden bg-pitch-950 text-white">
+    <main className="h-full min-h-screen min-h-[100dvh] overflow-x-hidden overflow-y-auto bg-pitch-950 text-white">
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,#131824_0%,#0B0E14_66%)]" />
       <div className="pointer-events-none fixed -left-40 top-1/4 h-96 w-96 rounded-full bg-sky-400/[.06] blur-[110px]" />
       <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-col justify-center gap-3 px-3 pt-[calc(env(safe-area-inset-top,0px)+2rem)] pb-[max(1rem,env(safe-area-inset-bottom))] sm:gap-4 sm:px-8 sm:py-7">
