@@ -197,7 +197,7 @@ export default function App() {
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,#131824_0%,#0B0E14_66%)]" />
       <div className="pointer-events-none fixed -left-40 top-1/4 h-96 w-96 rounded-full bg-sky-400/[.06] blur-[110px]" />
       <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-col justify-center gap-3 px-3 pt-[max(env(safe-area-inset-top),1.25rem)] pb-[max(1rem,env(safe-area-inset-bottom))] sm:gap-4 sm:px-8 sm:py-7">
-        <header className="flex items-center justify-between gap-2 border-b border-white/[.08] pb-2 sm:pb-4">
+        <header className="flex items-center justify-between gap-2 border-b border-white/[.08] pb-0 sm:pb-4">
           <a href="#" className="flex shrink-0 items-center gap-2 touch-manipulation select-none" aria-label="XOX FOOTBALL">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#181F2E] font-display text-xs font-black tracking-tight text-sky-400">XOX</span>
             <span className="font-display text-base font-black tracking-[.03em] sm:text-xl">XOX <span className="text-white/65">FOOTBALL</span></span>

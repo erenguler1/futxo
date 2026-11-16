@@ -274,6 +274,8 @@ addGroup('premier_league la_liga real_madrid champions_league', 'Ruud van Nistel
 addGroup('bayern_munich bundesliga besiktas super_lig champions_league', 'Mario Gómez')
 addGroup('fenerbahce super_lig', 'Pierre van Hooijdonk')
 addGroup('bundesliga champions_league premier_league', 'Florian Wirtz')
+addGroup('fatih_terim', 'Nihat Kahveci|Tuncay Şanlı|Rüştü Reçber|Emre Belözoğlu|Arda Turan|Hamit Altıntop|Nuri Şahin|Hakan Çalhanoğlu|Burak Yılmaz|Selçuk İnan|Caner Erkin|Gökhan Gönül|Volkan Demirel|Hakan Şükür|Bülent Korkmaz|Hasan Şaş|Ümit Davala|Ergün Penbe|Okan Buruk|Sergen Yalçın|Tugay Kerimoğlu|Hakan Balta|Sabri Sarıoğlu|Semih Kaya|Umut Bulut|Oğuzhan Özyakup|Cengiz Ünder|Çağlar Söyüncü|İrfan Can Kahveci|Merih Demiral|Yunus Akgün|Kerem Aktürkoğlu|Barış Alper Yılmaz|Abdülkerim Bardakcı|Rui Costa|Gabriel Batistuta|Paolo Maldini|Andrea Pirlo|Filippo Inzaghi|Andriy Shevchenko|Clarence Seedorf|Gennaro Gattuso')
+addGroup('senol_gunes', 'Nihat Kahveci|Tuncay Şanlı|Rüştü Reçber|Tugay Kerimoğlu|Emre Belözoğlu|Okan Buruk|Hakan Şükür|Hasan Şaş|Ümit Davala|Bülent Korkmaz|Ergün Penbe|Sergen Yalçın|Hakan Çalhanoğlu|Burak Yılmaz|Selçuk İnan|Cengiz Ünder|Çağlar Söyüncü|Merih Demiral|Orkun Kökçü|Kerem Aktürkoğlu|Barış Alper Yılmaz|Ferdi Kadıoğlu|İrfan Can Kahveci|Mert Günok|Oğuzhan Özyakup|Gökhan Gönül|Caner Erkin|Ricardo Quaresma|Talisca|Vincent Aboubakar|Ryan Babel|Atiba Hutchinson|Demba Ba|Cenk Tosun|Gedson Fernandes|Semih Kılıçsoy|Necip Uysal|Gökhan Töre')
 
 // National-team and club-manager links, merged across duplicate and group records.
 const managerCareerLinks = {
