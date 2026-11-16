@@ -32,7 +32,7 @@ export default function Cell({ value, onClick, onMouseEnter, onMouseLeave, possi
               {value.name}
             </span>
             {answerCount !== null && !possibleAnswers && (
-              <span className="text-[8px] leading-none text-white/45">{answerCount} olasÄ± cevap</span>
+              <span className="text-[8px] leading-none text-white/45">{answerCount} {'olası cevap'}</span>
             )}
           </div>
         </>
