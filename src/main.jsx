@@ -18,7 +18,7 @@ if ('serviceWorker' in navigator) {
       window.location.reload()
     })
 
-    navigator.serviceWorker.register('/sw.js?v=10')
+    navigator.serviceWorker.register('/sw.js?v=11')
       .then((registration) => registration.update())
       .catch((error) => {
         console.warn('XOX FOOTBALL offline support could not be enabled.', error)
