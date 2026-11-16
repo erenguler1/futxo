@@ -27,15 +27,20 @@ export default function Cell({ value, onClick, onMouseEnter, onMouseLeave, possi
           <span className={`mt-2 font-display text-3xl font-bold leading-none sm:text-4xl ${value.mark === 'X' ? 'text-sky-400' : 'text-[#F59E0B]'}`}>
             {value.mark}
           </span>
-          <span className="mt-auto line-clamp-2 max-w-full text-[9px] font-semibold leading-tight text-white/80 sm:text-xs">
-            {value.name}
-          </span>
+          <div className="mt-auto flex max-w-full flex-col items-center gap-0.5">
+            <span className="line-clamp-2 max-w-full text-[9px] font-semibold leading-tight text-white/80 sm:text-xs">
+              {value.name}
+            </span>
+            {answerCount !== null && !possibleAnswers && (
+              <span className="text-[8px] leading-none text-white/45">{answerCount} olasÄ± cevap</span>
+            )}
+          </div>
         </>
       ) : (
         <span className="flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-white/10 text-lg font-light text-white/15 transition group-hover:border-sky-400/40 group-hover:text-sky-400/70">+</span>
       )}
-      {answerCount !== null && !possibleAnswers && (
-        <span className={`absolute z-10 rounded-full border border-white/[.08] bg-black/25 px-1.5 py-0.5 text-[7px] font-medium text-white/45 sm:text-[8px] ${value ? 'right-1.5 top-1.5' : 'bottom-1 right-1 sm:bottom-1.5 sm:right-1.5'}`}>
+      {answerCount !== null && !possibleAnswers && !value && (
+        <span className="absolute bottom-1 right-1 rounded-full border border-white/[.08] bg-black/25 px-1.5 py-0.5 text-[7px] font-medium text-white/45 sm:bottom-1.5 sm:right-1.5 sm:text-[8px]">
           {answerCount} olası cevap
         </span>
       )}

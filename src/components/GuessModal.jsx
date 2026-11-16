@@ -35,7 +35,7 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
     : []
 
   useEffect(() => {
-    inputRef.current?.focus()
+    if (!window.matchMedia('(pointer: coarse)').matches) inputRef.current?.focus()
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') onClose()
     }
@@ -69,7 +69,7 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-3 pt-[calc(env(safe-area-inset-top,0px)+4.5rem)] backdrop-blur-sm sm:items-center sm:pt-4 sm:p-4" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-3 pb-24 backdrop-blur-sm sm:p-4 sm:pb-0" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <section role="dialog" aria-modal="true" aria-labelledby="guess-title" className="my-0 w-full max-w-md rounded-2xl border border-white/10 bg-[#121722] p-4 shadow-2xl sm:my-4 sm:p-8">
         <div className="mb-5 flex items-start justify-between">
           <div>
@@ -95,7 +95,8 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
             <input
               ref={inputRef}
               id="player-name"
-              type="search"
+              type="text"
+              inputMode="search"
               name="xox_player_query"
               role="combobox"
               aria-autocomplete="list"
@@ -111,10 +112,12 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
               onFocus={() => setShowSuggestions(true)}
               onBlur={() => window.setTimeout(() => setShowSuggestions(false), 120)}
               placeholder="Futbolcu Ara..."
-              autoComplete="off"
+              autoComplete="one-time-code"
               autoCorrect="off"
-              autoCapitalize="none"
+              autoCapitalize="off"
               spellCheck={false}
+              data-lpignore="true"
+              data-1p-ignore="true"
               className="w-full rounded-xl border border-white/10 bg-[#0B0E14] px-4 py-3 text-base text-white outline-none transition placeholder:text-white/25 focus:border-sky-400/60 focus:ring-2 focus:ring-sky-400/10 sm:py-3.5 sm:text-sm"
             />
             {showSuggestions && normalizedQuery && (
