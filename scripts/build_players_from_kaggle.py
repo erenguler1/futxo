@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""Merge verified Transfermarkt appearances into the game's supported player data."""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+import subprocess
+import sys
+import unicodedata
+from collections import defaultdict
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data_raw"
+BOARD_CONFIG = ROOT / "src" / "data" / "boardConfig.js"
+PLAYERS_JS = ROOT / "src" / "data" / "players.js"
+START_DATE = "2012-01-01"
+END_DATE = "2026-12-31"
+
+# Transfermarkt's club table uses formal names that differ from the game's
+# Turkish display labels. Aliases are only used to resolve those IDs; tags in
+# the generated app data always use the canonical IDs from boardConfig.js.
+CLUB_ALIASES = {
+    "galatasaray": ["Galatasaray", "Galatasaray A.Ş.", "Galatasaray Spor Kulübü", "Galatasaray SK"],
+    "besiktas": ["Beşiktaş", "Beşiktaş JK", "Beşiktaş Jimnastik Kulübü"],
+    "fenerbahce": ["Fenerbahçe", "Fenerbahçe SK", "Fenerbahçe Spor Kulübü"],
+    "real_madrid": ["Real Madrid", "Real Madrid CF"],
+    "barcelona": ["Barcelona", "FC Barcelona"],
+    "bayern_munich": ["Bayern München", "Bayern Munich", "FC Bayern München"],
+    "ac_milan": ["AC Milan", "Milan"],
+    "inter": ["Inter", "Inter Milan", "FC Internazionale Milano", "Internazionale"],
+    "juventus": ["Juventus", "Juventus FC"],
+    "chelsea": ["Chelsea", "Chelsea FC"],
+    "psg": ["PSG", "Paris Saint-Germain", "Paris Saint Germain"],
+}
+
+NATION_ALIASES = {
+    "turkiye": ["Turkey", "Türkiye"],
+    "brazil": ["Brazil"],
+    "france": ["France"],
+    "argentina": ["Argentina"],
+}
+
+WEAK_PAIRS = [
+    ("real_madrid", "barcelona"),
+    ("bayern_munich", "inter"),
+    ("galatasaray", "bayern_munich"),
+    ("galatasaray", "ac_milan"),
+    ("besiktas", "psg"),
+    ("fenerbahce", "ac_milan"),
+]
+
+# The Transfermarkt club-match data does not establish national-team call-ups.
+# Keep these hand-maintained lists limited to currently active senior pools;
+# the ETL applies each pair only to the named players below, never by nation.
+NATIONAL_TEAM_OVERRIDES = {
+    "sergen_yalcin": {
+        "turkiye": [
+            # Latest TFF senior squad plus other active players in the pool.
+            "Arda Güler", "Kenan Yıldız", "Hakan Çalhanoğlu", "Ferdi Kadıoğlu",
+            "Kerem Aktürkoğlu", "Barış Alper Yılmaz", "Orkun Kökçü", "İsmail Yüksek",
+            "Merih Demiral", "Abdülkerim Bardakcı", "Mert Günok", "Uğurcan Çakır",
+            "Altay Bayındır", "İrfan Can Kahveci", "Yunus Akgün", "Semih Kılıçsoy",
+            "Kaan Ayhan", "Zeki Çelik", "Mert Müldür", "Salih Özcan",
+            "Okay Yokuşlu", "Oğuz Aydın", "Can Uzun", "Berke Özer",
+            "Ersin Destanoğlu", "Serhat Öztaşdelen", "Ahmetcan Kaplan", "Emirhan Topçu",
+            "Eren Elmalı", "Mustafa Eskihellaç", "Ozan Kabak", "Aral Şimşir",
+            "Deniz Gül", "Enes Ünal", "İlhan Fakılı",
+        ],
+    },
+    "zinedine_zidane": {
+        "france": [
+            # Current active pool, including the latest FFF senior call-ups.
+            "Kylian Mbappé", "Ousmane Dembélé", "Eduardo Camavinga",
+            "Aurélien Tchouaméni", "William Saliba", "Ibrahima Konaté", "Jules Koundé",
+            "Theo Hernández", "Mike Maignan", "Bradley Barcola", "Michael Olise",
+            "Marcus Thuram", "Randal Kolo Muani", "Warren Zaïre-Emery", "Adrien Rabiot",
+            "Dayot Upamecano", "Matteo Guendouzi", "Manu Koné", "Lucas Chevalier",
+            "Désiré Doué", "Rayan Cherki", "Andy Diouf", "Jérémy Jacquet",
+            "Malo Gusto", "Pierre Kalulu", "Adrien Truffert", "Leny Yoro",
+            "Lucas Da Cunha", "Guillaume Restes", "Robin Risser", "Saël Kumbedi",
+            "Elie Junior Kroupi", "Pablo Pagis",
+        ],
+    },
+}
+
+NATIONAL_OVERRIDE_PAIRS = [("sergen_yalcin", "turkiye"), ("zinedine_zidane", "france")]
+
+
+def normalize(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value).casefold().replace("ı", "i")
+    return "".join(char for char in value if char.isalnum())
+
+
+def read_criteria():
+    source = BOARD_CONFIG.read_text(encoding="utf-8")
+    criteria = []
+    for match in re.finditer(
+        r"\{\s*id:\s*'([^']+)'\s*,\s*name:\s*'([^']+)'[^}]*?type:\s*'([^']+)'\s*\}",
+        source,
+    ):
+        criteria.append({"id": match.group(1), "name": match.group(2), "type": match.group(3)})
+    expected = {"MENAJER": 11, "TAKIM": 11, "ULUS": 4}
+    counts = {kind: sum(item["type"] == kind for item in criteria) for kind in expected}
+    if counts != expected or len(criteria) != 26:
+        raise RuntimeError(f"Expected exactly 26 supported criteria (11/11/4); parsed {counts}.")
+    return criteria
+
+
+def csv_rows(path: Path):
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        yield from csv.DictReader(handle)
+
+
+def resolve_clubs(criteria, clubs_csv):
+    rows = list(csv_rows(clubs_csv))
+    resolved = {}
+    for item in criteria:
+        if item["type"] != "TAKIM":
+            continue
+        aliases = CLUB_ALIASES.get(item["id"], [item["name"]])
+        keys = {normalize(alias) for alias in aliases + [item["name"]]}
+        matches = [row for row in rows if normalize(row.get("name", "")) in keys]
+        if len(matches) != 1:
+            candidates = [f"{row.get('club_id')}:{row.get('name')}" for row in matches]
+            raise RuntimeError(f"Could not uniquely map club {item['id']} ({item['name']}): {candidates}")
+        resolved[item["id"]] = matches[0]["club_id"]
+    return resolved
+
+
+def resolve_managers(criteria, games_csv):
+    wanted = {item["id"]: normalize(item["name"]) for item in criteria if item["type"] == "MENAJER"}
+    found = {manager_id: set() for manager_id in wanted}
+    seen = set()
+    for game in csv_rows(games_csv):
+        for field in ("home_club_manager_name", "away_club_manager_name"):
+            name = game.get(field, "").strip()
+            if name:
+                seen.add(name)
+    for manager_id, key in wanted.items():
+        found[manager_id] = {name for name in seen if normalize(name) == key}
+        if not found[manager_id]:
+            raise RuntimeError(f"Manager {manager_id} has no exact normalized match in games.csv.")
+    return found
+
+
+def get_existing_players():
+    script = (
+        "import { PLAYERS } from './src/data/players.js'; "
+        "process.stdout.write(JSON.stringify(PLAYERS));"
+    )
+    result = subprocess.run(
+        ["node", "--input-type=module", "-e", script],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    return json.loads(result.stdout)
+
+
+def intersection_counts(players, criteria):
+    result = {}
+    for first_index, first in enumerate(criteria):
+        for second in criteria[first_index + 1 :]:
+            key = (first["id"], second["id"])
+            result[key] = sum(
+                first["id"] in player["criteria"] and second["id"] in player["criteria"]
+                for player in players
+            )
+    return result
+
+
+def criterion_by_id(criteria):
+    return {item["id"]: item for item in criteria}
+
+
+def update_from_kaggle(criteria, club_ids, manager_names):
+    nation_country = {}
+    for item in criteria:
+        if item["type"] == "ULUS":
+            aliases = NATION_ALIASES.get(item["id"], [item["name"]])
+            nation_country[item["id"]] = {normalize(value) for value in aliases + [item["name"]]}
+
+    game_by_id = {}
+    for game in csv_rows(RAW / "games.csv"):
+        if not (START_DATE <= game.get("date", "")[:10] <= END_DATE):
+            continue
+        game_by_id[game["game_id"]] = game
+
+    player_tags = defaultdict(set)
+    club_id_to_criterion = {club_id: criterion_id for criterion_id, club_id in club_ids.items()}
+    for appearance in csv_rows(RAW / "appearances.csv"):
+        game = game_by_id.get(appearance.get("game_id"))
+        if game is None:
+            continue
+        player_id = appearance.get("player_id", "").strip()
+        club_id = appearance.get("player_club_id", "").strip()
+        if not player_id or not club_id:
+            continue
+        club_criterion = club_id_to_criterion.get(club_id)
+        if club_criterion:
+            player_tags[player_id].add(club_criterion)
+
+        home_id = game.get("home_club_id", "").strip()
+        away_id = game.get("away_club_id", "").strip()
+        if club_id == home_id:
+            manager_name = game.get("home_club_manager_name", "").strip()
+        elif club_id == away_id:
+            manager_name = game.get("away_club_manager_name", "").strip()
+        else:
+            continue
+        manager_key = normalize(manager_name)
+        for manager_id, names in manager_names.items():
+            if any(normalize(name) == manager_key for name in names):
+                player_tags[player_id].add(manager_id)
+
+    kaggle_players = {}
+    for player in csv_rows(RAW / "players.csv"):
+        player_id = player.get("player_id", "").strip()
+        name = player.get("name", "").strip()
+        if not player_id or not name:
+            continue
+        tags = player_tags[player_id]
+        citizenship = normalize(player.get("country_of_citizenship", ""))
+        for nation_id, accepted in nation_country.items():
+            if citizenship in accepted:
+                tags.add(nation_id)
+        if len(tags) >= 2:
+            key = normalize(name)
+            # Duplicate Transfermarkt rows for a person contribute their tags
+            # to the same normalized-name record.
+            entry = kaggle_players.setdefault(key, {"id": slug(name), "name": name, "criteria": set()})
+            entry["criteria"].update(tags)
+    return kaggle_players
+
+
+def slug(value: str) -> str:
+    normalized = normalize(value)
+    return re.sub(r"[^a-z0-9]+", "_", normalized).strip("_")
+
+
+def merge_players(existing, kaggle, criteria):
+    merged = {}
+    for player in existing:
+        key = normalize(player["name"]) or normalize(player["id"])
+        if key not in merged:
+            merged[key] = {"id": player["id"], "name": player["name"], "criteria": set(player["criteria"])}
+        else:
+            merged[key]["criteria"].update(player["criteria"])
+    for key, player in kaggle.items():
+        if key in merged:
+            merged[key]["criteria"].update(player["criteria"])
+        else:
+            merged[key] = {"id": player["id"], "name": player["name"], "criteria": set(player["criteria"])}
+
+    order = {item["id"]: index for index, item in enumerate(criteria)}
+    return [
+        {
+            "id": player["id"],
+            "name": player["name"],
+            "criteria": sorted(player["criteria"], key=lambda value: order.get(value, 10_000)),
+        }
+        for player in merged.values()
+    ]
+
+
+def apply_national_team_overrides(kaggle_players):
+    for manager_id, nations in NATIONAL_TEAM_OVERRIDES.items():
+        for nation_id, names in nations.items():
+            for name in names:
+                key = normalize(name)
+                player = kaggle_players.setdefault(
+                    key,
+                    {"id": slug(name), "name": name, "criteria": set()},
+                )
+                player["criteria"].update((manager_id, nation_id))
+    return kaggle_players
+
+
+def write_players(players):
+    source = PLAYERS_JS.read_text(encoding="utf-8")
+    normalize_search_start = source.index("export function normalizeSearch(")
+    normalize_search_tail = source[normalize_search_start:]
+    player_json = json.dumps(players, ensure_ascii=False, indent=2)
+    output = (
+        "// Generated by scripts/build_players_from_kaggle.py.\n"
+        "// Keep this file's PLAYERS exports and normalizeSearch API stable.\n"
+        f"const PLAYERS = {player_json}\n\n"
+        "export { PLAYERS }\n"
+        "export const playersData = PLAYERS\n\n"
+        f"{normalize_search_tail}"
+    )
+    temporary = PLAYERS_JS.with_suffix(".js.tmp")
+    temporary.write_text(output, encoding="utf-8", newline="\n")
+    temporary.replace(PLAYERS_JS)
+
+
+def format_pair(pair, counts, by_id):
+    first, second = pair
+    return f"{by_id[first]['name']} + {by_id[second]['name']}: {counts.get(pair, 0)}"
+
+
+def main():
+    required = [RAW / name for name in ("players.csv", "clubs.csv", "appearances.csv", "games.csv")]
+    missing = [path.name for path in required if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(f"Missing Kaggle CSV files in {RAW}: {', '.join(missing)}")
+
+    criteria = read_criteria()
+    by_id = criterion_by_id(criteria)
+    existing = get_existing_players()
+    before_counts = intersection_counts(existing, criteria)
+    club_ids = resolve_clubs(criteria, RAW / "clubs.csv")
+    manager_names = resolve_managers(criteria, RAW / "games.csv")
+    kaggle = apply_national_team_overrides(update_from_kaggle(criteria, club_ids, manager_names))
+    merged = merge_players(existing, kaggle, criteria)
+    after_counts = intersection_counts(merged, criteria)
+
+    print("Resolved Transfermarkt club IDs:")
+    for item in criteria:
+        if item["id"] in club_ids:
+            print(f"  {item['id']}: {club_ids[item['id']]}")
+    print("\nBefore / after:")
+    print(f"  Total players: {len(existing)} -> {len(merged)}")
+    print(f"  Eligible Kaggle records (2+ criteria): {len(kaggle)}")
+    print("  Previously weak intersections:")
+    for pair in WEAK_PAIRS:
+        print(f"    {format_pair(pair, before_counts, by_id)} -> {format_pair(pair, after_counts, by_id)}")
+    print("  Current national-team manager overrides:")
+    for pair in NATIONAL_OVERRIDE_PAIRS:
+        print(f"    {format_pair(pair, after_counts, by_id)}")
+
+    zero_pairs = [pair for pair, count in after_counts.items() if count == 0]
+    print(f"  Zero-answer criterion pairs remaining: {len(zero_pairs)} / {len(after_counts)}")
+    if zero_pairs:
+        for pair in zero_pairs:
+            print(f"    {format_pair(pair, after_counts, by_id)}")
+
+    write_players(merged)
+    print(f"\nWrote {len(merged)} deduplicated players to {PLAYERS_JS.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:  # make failed mappings actionable for local runs
+        print(f"ERROR: {error}", file=sys.stderr)
+        raise

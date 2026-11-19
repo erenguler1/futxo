@@ -1,344 +1,13015 @@
-import { columnPool, managerPool } from './boardConfig.js'
-
-const supportedCriteria = new Set([...columnPool, ...managerPool].map(({ id }) => id))
-const p = (id, name, criteria) => ({ id, name, criteria: criteria.split(' ').filter((tag) => supportedCriteria.has(tag)) })
-
-// Tags describe senior club / competition careers and direct club or national
-// team coaching links. Keep criteria IDs aligned with boardConfig.js.
-const rawPlayersData = [
-  // Turkish football and crossovers
-  p('arda_guler', 'Arda Güler', 'fenerbahce super_lig real_madrid la_liga champions_league carlo_ancelotti'),
-  p('mesut_ozil', 'Mesut Özil', 'fenerbahce super_lig premier_league la_liga champions_league real_madrid arsene_wenger jose_mourinho'),
-  p('ilkay_gundogan', 'İlkay Gündoğan', 'galatasaray barcelona premier_league super_lig la_liga champions_league pep_guardiola jurgen_klopp'),
-  p('hakan_calhanoglu', 'Hakan Çalhanoğlu', 'champions_league fatih_terim'),
-  p('arda_turan', 'Arda Turan', 'galatasaray super_lig la_liga champions_league barcelona fatih_terim'),
-  p('burak_yilmaz', 'Burak Yılmaz', 'galatasaray besiktas super_lig champions_league fatih_terim senol_gunes'),
-  p('cenk_tosun', 'Cenk Tosun', 'besiktas premier_league super_lig champions_league fatih_terim senol_gunes'),
-  p('caglar_soyuncu', 'Çağlar Söyüncü', 'fenerbahce premier_league super_lig champions_league senol_gunes'),
-  p('merih_demiral', 'Merih Demiral', 'super_lig champions_league senol_gunes'),
-  p('ferdi_kadioglu', 'Ferdi Kadıoğlu', 'fenerbahce super_lig premier_league'),
-  p('edin_dzeko', 'Edin Džeko', 'fenerbahce super_lig premier_league champions_league jose_mourinho'),
-  p('dusan_tadic', 'Dušan Tadić', 'fenerbahce super_lig premier_league champions_league jose_mourinho'),
-  p('fred', 'Fred', 'fenerbahce super_lig premier_league champions_league jose_mourinho'),
-  p('sofyan_amrabat', 'Sofyan Amrabat', 'fenerbahce super_lig champions_league jose_mourinho'),
-  p('allan_saint_maximin', 'Allan Saint-Maximin', 'fenerbahce super_lig premier_league jose_mourinho'),
-  p('victor_osimhen', 'Victor Osimhen', 'galatasaray super_lig champions_league'),
-  p('mauro_icardi', 'Mauro Icardi', 'galatasaray super_lig champions_league'),
-  p('dries_mertens', 'Dries Mertens', 'galatasaray super_lig champions_league'),
-  p('davinson_sanchez', 'Davinson Sánchez', 'galatasaray super_lig premier_league champions_league jose_mourinho'),
-  p('hakim_ziyech', 'Hakim Ziyech', 'galatasaray super_lig premier_league champions_league'),
-  p('michy_batshuayi', 'Michy Batshuayi', 'galatasaray fenerbahce super_lig premier_league la_liga champions_league'),
-  p('rafa_silva', 'Rafa Silva', 'besiktas super_lig champions_league'),
-  p('ciro_immobile', 'Ciro Immobile', 'besiktas super_lig champions_league'),
-  p('gedson_fernandes', 'Gedson Fernandes', 'besiktas super_lig champions_league senol_gunes'),
-  p('alex_oxlade_chamberlain', 'Alex Oxlade-Chamberlain', 'besiktas premier_league champions_league arsene_wenger jurgen_klopp'),
-  p('arthur_masuaku', 'Arthur Masuaku', 'besiktas super_lig premier_league senol_gunes'),
-  p('gabriel_paulista', 'Gabriel Paulista', 'besiktas super_lig premier_league la_liga champions_league'),
-  p('vincent_aboubakar', 'Vincent Aboubakar', 'besiktas super_lig champions_league senol_gunes'),
-  p('ricardo_quaresma', 'Ricardo Quaresma', 'besiktas super_lig la_liga champions_league senol_gunes'),
-  p('pepe', 'Pepe', 'besiktas real_madrid la_liga champions_league jose_mourinho carlo_ancelotti'),
-  p('guti', 'Guti', 'real_madrid la_liga champions_league'),
-  p('roberto_carlos', 'Roberto Carlos', 'real_madrid la_liga champions_league'),
-  p('nicolas_anelka', 'Nicolas Anelka', 'fenerbahce premier_league la_liga champions_league real_madrid arsene_wenger carlo_ancelotti'),
-  p('robin_van_persie', 'Robin van Persie', 'fenerbahce premier_league champions_league arsene_wenger'),
-  p('nani', 'Nani', 'fenerbahce premier_league super_lig champions_league'),
-  p('dirk_kuyt', 'Dirk Kuyt', 'fenerbahce premier_league super_lig champions_league'),
-  p('raul_meireles', 'Raul Meireles', 'fenerbahce premier_league super_lig champions_league'),
-  p('emre_belozoglu', 'Emre Belözoğlu', 'galatasaray fenerbahce super_lig premier_league la_liga champions_league fatih_terim senol_gunes'),
-  p('tugay_kerimoglu', 'Tugay Kerimoğlu', 'galatasaray super_lig premier_league fatih_terim'),
-  p('hakan_sukur', 'Hakan Şükür', 'galatasaray super_lig premier_league champions_league fatih_terim'),
-  p('rustu_recber', 'Rüştü Reçber', 'fenerbahce besiktas barcelona super_lig la_liga champions_league fatih_terim senol_gunes'),
-  p('sergen_yalcin', 'Sergen Yalçın', 'besiktas galatasaray fenerbahce super_lig fatih_terim senol_gunes'),
-  p('nihat_kahveci', 'Nihat Kahveci', 'besiktas la_liga super_lig champions_league senol_gunes'),
-  p('tuncay_sanli', 'Tuncay Şanlı', 'fenerbahce super_lig premier_league senol_gunes'),
-  p('nuri_sahin', 'Nuri Şahin', 'super_lig la_liga champions_league fatih_terim jurgen_klopp'),
-  p('hamit_altintop', 'Hamit Altıntop', 'super_lig la_liga champions_league real_madrid fatih_terim jose_mourinho senol_gunes'),
-  p('didier_drogba', 'Didier Drogba', 'galatasaray premier_league super_lig champions_league fatih_terim jose_mourinho carlo_ancelotti'),
-  p('wesley_sneijder', 'Wesley Sneijder', 'galatasaray super_lig la_liga champions_league real_madrid jose_mourinho'),
-  p('felipe_melo', 'Felipe Melo', 'galatasaray super_lig la_liga champions_league fatih_terim'),
-  p('fernando_muslera', 'Fernando Muslera', 'galatasaray super_lig champions_league fatih_terim'),
-  p('emmanuel_eboue', 'Emmanuel Eboué', 'galatasaray premier_league super_lig champions_league arsene_wenger fatih_terim'),
-  p('lukas_podolski', 'Lukas Podolski', 'galatasaray premier_league super_lig champions_league arsene_wenger'),
-  p('bafetimbi_gomis', 'Bafétimbi Gomis', 'galatasaray super_lig champions_league fatih_terim'),
-  p('juan_mata', 'Juan Mata', 'galatasaray super_lig premier_league la_liga champions_league jose_mourinho'),
-  p('wilfried_zaha', 'Wilfried Zaha', 'galatasaray super_lig premier_league'),
-  p('tanguy_ndombele', 'Tanguy Ndombele', 'galatasaray super_lig premier_league champions_league jose_mourinho'),
-  p('serge_aurier', 'Serge Aurier', 'galatasaray super_lig premier_league champions_league jose_mourinho'),
-  p('oguzhan_ozyakup', 'Oğuzhan Özyakup', 'besiktas super_lig champions_league senol_gunes fatih_terim'),
-  p('mohamed_elneny', 'Mohamed Elneny', 'besiktas premier_league super_lig champions_league arsene_wenger'),
-
-  // Wenger, Guardiola and Premier League era
-  p('cesc_fabregas', 'Cesc Fàbregas', 'arsene_wenger pep_guardiola premier_league la_liga champions_league barcelona jose_mourinho'),
-  p('thierry_henry', 'Thierry Henry', 'arsene_wenger pep_guardiola premier_league la_liga champions_league barcelona'),
-  p('dennis_bergkamp', 'Dennis Bergkamp', 'arsene_wenger premier_league champions_league'),
-  p('patrick_vieira', 'Patrick Vieira', 'arsene_wenger premier_league champions_league'),
-  p('alexis_sanchez', 'Alexis Sánchez', 'arsene_wenger premier_league champions_league'),
-  p('aaron_ramsey', 'Aaron Ramsey', 'arsene_wenger premier_league champions_league'),
-  p('olivier_giroud', 'Olivier Giroud', 'arsene_wenger premier_league champions_league'),
-  p('theo_walcott', 'Theo Walcott', 'arsene_wenger premier_league champions_league'),
-  p('santi_cazorla', 'Santi Cazorla', 'arsene_wenger premier_league la_liga champions_league'),
-  p('mesut_ozil_arsenal', 'Mesut Özil', 'arsene_wenger real_madrid la_liga premier_league champions_league'),
-  p('samir_nasri', 'Samir Nasri', 'arsene_wenger premier_league champions_league'),
-  p('alexandre_song', 'Alex Song', 'arsene_wenger premier_league la_liga champions_league barcelona'),
-  p('emmanuel_adebayor', 'Emmanuel Adebayor', 'arsene_wenger jose_mourinho premier_league la_liga champions_league real_madrid'),
-  p('alex_oxlade_chamberlain_arsenal', 'Alex Oxlade-Chamberlain', 'arsene_wenger premier_league champions_league'),
-  p('ilkay_gundogan_city', 'İlkay Gündoğan', 'pep_guardiola galatasaray premier_league super_lig champions_league'),
-  p('fernando_reges', 'Fernando Reges', 'pep_guardiola galatasaray super_lig premier_league champions_league'),
-  p('jason_denayer', 'Jason Denayer', 'pep_guardiola galatasaray super_lig premier_league champions_league'),
-  p('angelino', 'Angeliño', 'pep_guardiola galatasaray super_lig champions_league'),
-  p('leroy_sane', 'Leroy Sané', 'pep_guardiola galatasaray super_lig premier_league champions_league'),
-  p('adriano_correia', 'Adriano Correia', 'pep_guardiola besiktas barcelona super_lig la_liga champions_league'),
-  p('kevin_de_bruyne', 'Kevin De Bruyne', 'pep_guardiola premier_league champions_league'),
-  p('erling_haaland', 'Erling Haaland', 'pep_guardiola premier_league champions_league'),
-  p('sergio_aguero', 'Sergio Agüero', 'pep_guardiola premier_league champions_league'),
-  p('bernardo_silva', 'Bernardo Silva', 'pep_guardiola premier_league champions_league'),
-  p('rodri', 'Rodri', 'pep_guardiola premier_league la_liga champions_league'),
-  p('raheem_sterling', 'Raheem Sterling', 'pep_guardiola premier_league champions_league'),
-  p('riyad_mahrez', 'Riyad Mahrez', 'pep_guardiola premier_league champions_league'),
-  p('kyle_walker', 'Kyle Walker', 'pep_guardiola premier_league champions_league'),
-  p('joao_cancelo', 'João Cancelo', 'pep_guardiola premier_league la_liga champions_league'),
-  p('ederson', 'Ederson', 'pep_guardiola premier_league champions_league'),
-  p('phil_foden', 'Phil Foden', 'pep_guardiola premier_league champions_league'),
-  p('david_silva', 'David Silva', 'pep_guardiola premier_league champions_league'),
-  p('yaya_toure', 'Yaya Touré', 'pep_guardiola premier_league la_liga champions_league barcelona'),
-  p('lionel_messi', 'Lionel Messi', 'pep_guardiola barcelona la_liga champions_league'),
-  p('xavi', 'Xavi', 'pep_guardiola barcelona la_liga champions_league'),
-  p('andres_iniesta', 'Andrés Iniesta', 'pep_guardiola barcelona la_liga champions_league'),
-  p('sergio_busquets', 'Sergio Busquets', 'pep_guardiola barcelona la_liga champions_league'),
-  p('gerard_pique', 'Gerard Piqué', 'pep_guardiola barcelona la_liga premier_league champions_league'),
-  p('dani_alves', 'Dani Alves', 'pep_guardiola barcelona la_liga champions_league'),
-  p('samuel_etoo', 'Samuel Eto\'o', 'pep_guardiola jose_mourinho barcelona la_liga premier_league champions_league'),
-  p('zlatan_ibrahimovic', 'Zlatan Ibrahimović', 'pep_guardiola jose_mourinho barcelona la_liga champions_league'),
-  p('pedro', 'Pedro', 'pep_guardiola barcelona la_liga champions_league'),
-  p('david_villa', 'David Villa', 'pep_guardiola barcelona la_liga champions_league'),
-
-  // Madrid, Barcelona and European competition crossovers
-  p('toni_kroos', 'Toni Kroos', 'pep_guardiola carlo_ancelotti real_madrid la_liga champions_league'),
-  p('luka_modric', 'Luka Modrić', 'jose_mourinho carlo_ancelotti real_madrid la_liga champions_league'),
-  p('karim_benzema', 'Karim Benzema', 'jose_mourinho carlo_ancelotti real_madrid la_liga champions_league'),
-  p('cristiano_ronaldo', 'Cristiano Ronaldo', 'real_madrid premier_league la_liga champions_league jose_mourinho carlo_ancelotti'),
-  p('gareth_bale', 'Gareth Bale', 'real_madrid premier_league la_liga champions_league jose_mourinho carlo_ancelotti'),
-  p('sergio_ramos', 'Sergio Ramos', 'real_madrid la_liga champions_league jose_mourinho carlo_ancelotti'),
-  p('marcelo', 'Marcelo', 'real_madrid la_liga champions_league jose_mourinho carlo_ancelotti'),
-  p('casemiro', 'Casemiro', 'real_madrid premier_league la_liga champions_league carlo_ancelotti'),
-  p('vinicius_junior', 'Vinícius Júnior', 'real_madrid la_liga champions_league carlo_ancelotti'),
-  p('jude_bellingham', 'Jude Bellingham', 'real_madrid la_liga champions_league carlo_ancelotti'),
-  p('kylian_mbappe', 'Kylian Mbappé', 'real_madrid la_liga champions_league'),
-  p('luis_suarez', 'Luis Suárez', 'barcelona la_liga premier_league champions_league'),
-  p('ronaldinho', 'Ronaldinho', 'barcelona la_liga champions_league'),
-
-  // Liverpool / Klopp and Premier League connections
-  p('mohamed_salah', 'Mohamed Salah', 'jurgen_klopp premier_league champions_league'),
-  p('sadio_mane', 'Sadio Mané', 'jurgen_klopp premier_league champions_league'),
-  p('roberto_firmino', 'Roberto Firmino', 'jurgen_klopp premier_league champions_league'),
-  p('virgil_van_dijk', 'Virgil van Dijk', 'jurgen_klopp premier_league champions_league'),
-  p('trent_alexander_arnold', 'Trent Alexander-Arnold', 'jurgen_klopp premier_league champions_league'),
-  p('alisson', 'Alisson', 'jurgen_klopp premier_league champions_league'),
-  p('xherdan_shaqiri', 'Xherdan Shaqiri', 'jurgen_klopp premier_league champions_league'),
-  p('divock_origi', 'Divock Origi', 'jurgen_klopp premier_league champions_league'),
-  p('loris_karius', 'Loris Karius', 'jurgen_klopp premier_league champions_league'),
-  p('jordan_henderson', 'Jordan Henderson', 'jurgen_klopp premier_league champions_league'),
-  p('fabinho', 'Fabinho', 'jurgen_klopp premier_league champions_league'),
-  p('james_milner', 'James Milner', 'jurgen_klopp premier_league champions_league'),
-  p('sadio_mane_salzburg', 'Sadio Mané', 'jurgen_klopp premier_league champions_league'),
-  p('robert_lewandowski', 'Robert Lewandowski', 'jurgen_klopp carlo_ancelotti champions_league'),
-  p('mats_hummels', 'Mats Hummels', 'jurgen_klopp champions_league'),
-  p('marco_reus', 'Marco Reus', 'jurgen_klopp champions_league'),
-  p('mario_gotze', 'Mario Götze', 'jurgen_klopp champions_league'),
-  p('shinji_kagawa', 'Shinji Kagawa', 'jurgen_klopp besiktas super_lig premier_league champions_league'),
-
-  // Mourinho, Ancelotti and Turkish national team links
-  p('frank_lampard', 'Frank Lampard', 'jose_mourinho premier_league champions_league'),
-  p('didier_drogba_chelsea', 'Didier Drogba', 'jose_mourinho premier_league champions_league'),
-  p('john_terry', 'John Terry', 'jose_mourinho premier_league champions_league'),
-  p('wayne_rooney', 'Wayne Rooney', 'jose_mourinho premier_league champions_league'),
-  p('eden_hazard', 'Eden Hazard', 'jose_mourinho premier_league la_liga champions_league real_madrid'),
-  p('xabi_alonso', 'Xabi Alonso', 'carlo_ancelotti real_madrid la_liga champions_league premier_league'),
-  p('andrea_pirlo', 'Andrea Pirlo', 'carlo_ancelotti champions_league'),
-  p('james_rodriguez', 'James Rodríguez', 'carlo_ancelotti real_madrid la_liga premier_league champions_league'),
-  p('david_beckham', 'David Beckham', 'real_madrid la_liga premier_league champions_league'),
-  p('marco_materazzi', 'Marco Materazzi', 'jose_mourinho champions_league'),
-  p('oguzhan_ozyakup_nt', 'Oğuzhan Özyakup', 'fatih_terim senol_gunes besiktas super_lig champions_league'),
-  p('gokhan_tore', 'Gökhan Töre', 'fatih_terim senol_gunes besiktas super_lig premier_league'),
-  p('caner_erkin', 'Caner Erkin', 'fatih_terim senol_gunes besiktas fenerbahce super_lig champions_league'),
-  p('selcuk_inan', 'Selçuk İnan', 'fatih_terim galatasaray super_lig champions_league'),
-  p('hakan_sukur_nt', 'Hakan Şükür', 'fatih_terim galatasaray super_lig premier_league champions_league'),
-  p('nuri_sahin_nt', 'Nuri Şahin', 'fatih_terim super_lig premier_league la_liga real_madrid champions_league jurgen_klopp'),
-  p('arjen_robben', 'Arjen Robben', 'pep_guardiola jose_mourinho carlo_ancelotti real_madrid premier_league la_liga champions_league'),
-  p('xabi_alonso', 'Xabi Alonso', 'pep_guardiola jose_mourinho carlo_ancelotti real_madrid premier_league la_liga champions_league'),
-  p('angel_di_maria', 'Ángel Di María', 'jose_mourinho carlo_ancelotti real_madrid premier_league la_liga champions_league'),
-  p('iker_casillas', 'Iker Casillas', 'jose_mourinho carlo_ancelotti real_madrid la_liga champions_league'),
-  p('fabio_coentrao', 'Fábio Coentrão', 'jose_mourinho carlo_ancelotti real_madrid la_liga champions_league'),
-  p('raphael_varane', 'Raphaël Varane', 'jose_mourinho carlo_ancelotti real_madrid premier_league la_liga champions_league'),
-  p('sami_khedira', 'Sami Khedira', 'jose_mourinho carlo_ancelotti real_madrid la_liga champions_league'),
-  p('alvaro_arbeloa', 'Álvaro Arbeloa', 'jose_mourinho carlo_ancelotti real_madrid premier_league la_liga champions_league'),
-  p('fernando_torres', 'Fernando Torres', 'jose_mourinho premier_league la_liga champions_league'),
-  p('philippe_coutinho', 'Philippe Coutinho', 'jurgen_klopp barcelona premier_league la_liga champions_league'),
-  p('thiago_alcantara', 'Thiago Alcântara', 'pep_guardiola jurgen_klopp carlo_ancelotti barcelona premier_league la_liga champions_league'),
-  p('emre_can', 'Emre Can', 'jurgen_klopp premier_league champions_league'),
-  p('okan_buruk', 'Okan Buruk', 'fatih_terim galatasaray super_lig champions_league'),
-  p('bulent_korkmaz', 'Bülent Korkmaz', 'fatih_terim galatasaray super_lig champions_league'),
-  p('hasan_sas', 'Hasan Şaş', 'fatih_terim galatasaray super_lig champions_league'),
-  p('umit_davala', 'Ümit Davala', 'fatih_terim galatasaray super_lig champions_league'),
-  p('hakan_balta', 'Hakan Balta', 'fatih_terim galatasaray super_lig champions_league'),
-  p('sabri_sarioglu', 'Sabri Sarıoğlu', 'fatih_terim galatasaray super_lig champions_league'),
-  p('semih_kaya', 'Semih Kaya', 'fatih_terim galatasaray super_lig champions_league'),
-  p('umut_bulut', 'Umut Bulut', 'fatih_terim galatasaray super_lig champions_league'),
-  p('gokhan_gonul', 'Gökhan Gönül', 'senol_gunes besiktas fenerbahce super_lig champions_league'),
-  p('necip_uysal', 'Necip Uysal', 'senol_gunes besiktas super_lig champions_league'),
-  p('atiba_hutchinson', 'Atiba Hutchinson', 'senol_gunes besiktas super_lig champions_league'),
-  p('talisca', 'Talisca', 'senol_gunes besiktas super_lig champions_league'),
-  p('ryan_babel', 'Ryan Babel', 'senol_gunes besiktas galatasaray super_lig premier_league champions_league'),
-  p('demba_ba', 'Demba Ba', 'jose_mourinho besiktas super_lig premier_league champions_league'),
+// Generated by scripts/build_players_from_kaggle.py.
+// Keep this file's PLAYERS exports and normalizeSearch API stable.
+const PLAYERS = [
+  {
+    "id": "arda_guler",
+    "name": "Arda Güler",
+    "criteria": [
+      "carlo_ancelotti",
+      "sergen_yalcin",
+      "fenerbahce",
+      "real_madrid",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mesut_ozil",
+    "name": "Mesut Özil",
+    "criteria": [
+      "arsene_wenger",
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "fenerbahce",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "ilkay_gundogan",
+    "name": "İlkay Gündoğan",
+    "criteria": [
+      "pep_guardiola",
+      "jurgen_klopp",
+      "okan_buruk",
+      "galatasaray",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "hakan_calhanoglu",
+    "name": "Hakan Çalhanoğlu",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "ac_milan",
+      "inter",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "arda_turan",
+    "name": "Arda Turan",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "diego_simeone",
+      "galatasaray",
+      "barcelona",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "burak_yilmaz",
+    "name": "Burak Yılmaz",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "galatasaray",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "cenk_tosun",
+    "name": "Cenk Tosun",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "senol_gunes",
+      "carlo_ancelotti",
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "caglar_soyuncu",
+    "name": "Çağlar Söyüncü",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "senol_gunes",
+      "diego_simeone",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "merih_demiral",
+    "name": "Merih Demiral",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "juventus",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ferdi_kadioglu",
+    "name": "Ferdi Kadıoğlu",
+    "criteria": [
+      "jose_mourinho",
+      "senol_gunes",
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "edin_dzeko",
+    "name": "Edin Džeko",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "inter"
+    ]
+  },
+  {
+    "id": "dusan_tadic",
+    "name": "Dušan Tadić",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "fred",
+    "name": "Fred",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "sofyan_amrabat",
+    "name": "Sofyan Amrabat",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "allan_saint_maximin",
+    "name": "Allan Saint-Maximin",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "france"
+    ]
+  },
+  {
+    "id": "victor_osimhen",
+    "name": "Victor Osimhen",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "mauro_icardi",
+    "name": "Mauro Icardi",
+    "criteria": [
+      "jose_mourinho",
+      "okan_buruk",
+      "galatasaray",
+      "inter",
+      "psg",
+      "argentina"
+    ]
+  },
+  {
+    "id": "dries_mertens",
+    "name": "Dries Mertens",
+    "criteria": [
+      "carlo_ancelotti",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "davinson_sanchez",
+    "name": "Davinson Sánchez",
+    "criteria": [
+      "jose_mourinho",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "hakim_ziyech",
+    "name": "Hakim Ziyech",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "michy_batshuayi",
+    "name": "Michy Batshuayi",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "besiktas",
+      "fenerbahce",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "rafa_silva",
+    "name": "Rafa Silva",
+    "criteria": [
+      "jose_mourinho",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "ciro_immobile",
+    "name": "Ciro Immobile",
+    "criteria": [
+      "jurgen_klopp",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "gedson_fernandes",
+    "name": "Gedson Fernandes",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "senol_gunes",
+      "galatasaray",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "alex_oxlade_chamberlain",
+    "name": "Alex Oxlade-Chamberlain",
+    "criteria": [
+      "arsene_wenger",
+      "senol_gunes",
+      "jurgen_klopp",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "arthur_masuaku",
+    "name": "Arthur Masuaku",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "gabriel_paulista",
+    "name": "Gabriel Paulista",
+    "criteria": [
+      "arsene_wenger",
+      "sergen_yalcin",
+      "diego_simeone",
+      "besiktas",
+      "brazil"
+    ]
+  },
+  {
+    "id": "vincent_aboubakar",
+    "name": "Vincent Aboubakar",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "ricardo_quaresma",
+    "name": "Ricardo Quaresma",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "pepe",
+    "name": "Pepe",
+    "criteria": [
+      "jose_mourinho",
+      "senol_gunes",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "besiktas",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "guti",
+    "name": "Guti",
+    "criteria": [
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "roberto_carlos",
+    "name": "Roberto Carlos",
+    "criteria": [
+      "real_madrid",
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "nicolas_anelka",
+    "name": "Nicolas Anelka",
+    "criteria": [
+      "arsene_wenger",
+      "carlo_ancelotti",
+      "fenerbahce",
+      "real_madrid",
+      "juventus",
+      "chelsea",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "robin_van_persie",
+    "name": "Robin van Persie",
+    "criteria": [
+      "arsene_wenger",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "nani",
+    "name": "Nani",
+    "criteria": [
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "dirk_kuyt",
+    "name": "Dirk Kuyt",
+    "criteria": [
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "raul_meireles",
+    "name": "Raul Meireles",
+    "criteria": [
+      "fenerbahce",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "emre_belozoglu",
+    "name": "Emre Belözoğlu",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "okan_buruk",
+      "diego_simeone",
+      "galatasaray",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "tugay_kerimoglu",
+    "name": "Tugay Kerimoğlu",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hakan_sukur",
+    "name": "Hakan Şükür",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "rustu_recber",
+    "name": "Rüştü Reçber",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "besiktas",
+      "fenerbahce",
+      "barcelona",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "sergen_yalcin",
+    "name": "Sergen Yalçın",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "galatasaray",
+      "besiktas",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "nihat_kahveci",
+    "name": "Nihat Kahveci",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "tuncay_sanli",
+    "name": "Tuncay Şanlı",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "nuri_sahin",
+    "name": "Nuri Şahin",
+    "criteria": [
+      "fatih_terim",
+      "jurgen_klopp",
+      "real_madrid",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hamit_altintop",
+    "name": "Hamit Altıntop",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "senol_gunes",
+      "galatasaray",
+      "real_madrid",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "didier_drogba",
+    "name": "Didier Drogba",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "galatasaray",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "wesley_sneijder",
+    "name": "Wesley Sneijder",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "galatasaray",
+      "real_madrid",
+      "inter"
+    ]
+  },
+  {
+    "id": "felipe_melo",
+    "name": "Felipe Melo",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "fernando_muslera",
+    "name": "Fernando Muslera",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "emmanuel_eboue",
+    "name": "Emmanuel Eboué",
+    "criteria": [
+      "arsene_wenger",
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "lukas_podolski",
+    "name": "Lukas Podolski",
+    "criteria": [
+      "arsene_wenger",
+      "galatasaray",
+      "inter"
+    ]
+  },
+  {
+    "id": "bafetimbi_gomis",
+    "name": "Bafétimbi Gomis",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "france"
+    ]
+  },
+  {
+    "id": "juan_mata",
+    "name": "Juan Mata",
+    "criteria": [
+      "jose_mourinho",
+      "okan_buruk",
+      "galatasaray",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "wilfried_zaha",
+    "name": "Wilfried Zaha",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "tanguy_ndombele",
+    "name": "Tanguy Ndombele",
+    "criteria": [
+      "jose_mourinho",
+      "okan_buruk",
+      "galatasaray",
+      "france"
+    ]
+  },
+  {
+    "id": "serge_aurier",
+    "name": "Serge Aurier",
+    "criteria": [
+      "jose_mourinho",
+      "okan_buruk",
+      "galatasaray",
+      "psg"
+    ]
+  },
+  {
+    "id": "oguzhan_ozyakup",
+    "name": "Oğuzhan Özyakup",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mohamed_elneny",
+    "name": "Mohamed Elneny",
+    "criteria": [
+      "arsene_wenger",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "cesc_fabregas",
+    "name": "Cesc Fàbregas",
+    "criteria": [
+      "arsene_wenger",
+      "pep_guardiola",
+      "jose_mourinho",
+      "barcelona",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "thierry_henry",
+    "name": "Thierry Henry",
+    "criteria": [
+      "arsene_wenger",
+      "pep_guardiola",
+      "barcelona",
+      "france"
+    ]
+  },
+  {
+    "id": "dennis_bergkamp",
+    "name": "Dennis Bergkamp",
+    "criteria": [
+      "arsene_wenger"
+    ]
+  },
+  {
+    "id": "patrick_vieira",
+    "name": "Patrick Vieira",
+    "criteria": [
+      "arsene_wenger",
+      "inter",
+      "juventus",
+      "france"
+    ]
+  },
+  {
+    "id": "alexis_sanchez",
+    "name": "Alexis Sánchez",
+    "criteria": [
+      "arsene_wenger",
+      "jose_mourinho",
+      "barcelona",
+      "inter"
+    ]
+  },
+  {
+    "id": "aaron_ramsey",
+    "name": "Aaron Ramsey",
+    "criteria": [
+      "arsene_wenger",
+      "juventus"
+    ]
+  },
+  {
+    "id": "olivier_giroud",
+    "name": "Olivier Giroud",
+    "criteria": [
+      "arsene_wenger",
+      "ac_milan",
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "theo_walcott",
+    "name": "Theo Walcott",
+    "criteria": [
+      "arsene_wenger",
+      "carlo_ancelotti"
+    ]
+  },
+  {
+    "id": "santi_cazorla",
+    "name": "Santi Cazorla",
+    "criteria": [
+      "arsene_wenger"
+    ]
+  },
+  {
+    "id": "samir_nasri",
+    "name": "Samir Nasri",
+    "criteria": [
+      "arsene_wenger",
+      "pep_guardiola",
+      "france"
+    ]
+  },
+  {
+    "id": "alexandre_song",
+    "name": "Alex Song",
+    "criteria": [
+      "arsene_wenger",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "emmanuel_adebayor",
+    "name": "Emmanuel Adebayor",
+    "criteria": [
+      "arsene_wenger",
+      "jose_mourinho",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "fernando_reges",
+    "name": "Fernando Reges",
+    "criteria": [
+      "pep_guardiola",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "jason_denayer",
+    "name": "Jason Denayer",
+    "criteria": [
+      "pep_guardiola",
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "angelino",
+    "name": "Angeliño",
+    "criteria": [
+      "pep_guardiola",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "leroy_sane",
+    "name": "Leroy Sané",
+    "criteria": [
+      "pep_guardiola",
+      "okan_buruk",
+      "galatasaray",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "adriano_correia",
+    "name": "Adriano Correia",
+    "criteria": [
+      "pep_guardiola",
+      "senol_gunes",
+      "besiktas",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "kevin_de_bruyne",
+    "name": "Kevin De Bruyne",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "erling_haaland",
+    "name": "Erling Haaland",
+    "criteria": [
+      "pep_guardiola"
+    ]
+  },
+  {
+    "id": "sergio_aguero",
+    "name": "Sergio Agüero",
+    "criteria": [
+      "pep_guardiola",
+      "argentina"
+    ]
+  },
+  {
+    "id": "bernardo_silva",
+    "name": "Bernardo Silva",
+    "criteria": [
+      "pep_guardiola"
+    ]
+  },
+  {
+    "id": "rodri",
+    "name": "Rodri",
+    "criteria": [
+      "pep_guardiola",
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "raheem_sterling",
+    "name": "Raheem Sterling",
+    "criteria": [
+      "pep_guardiola",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "riyad_mahrez",
+    "name": "Riyad Mahrez",
+    "criteria": [
+      "pep_guardiola",
+      "france"
+    ]
+  },
+  {
+    "id": "kyle_walker",
+    "name": "Kyle Walker",
+    "criteria": [
+      "pep_guardiola",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "joao_cancelo",
+    "name": "João Cancelo",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona",
+      "bayern_munich",
+      "inter",
+      "juventus"
+    ]
+  },
+  {
+    "id": "ederson",
+    "name": "Ederson",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "phil_foden",
+    "name": "Phil Foden",
+    "criteria": [
+      "pep_guardiola"
+    ]
+  },
+  {
+    "id": "david_silva",
+    "name": "David Silva",
+    "criteria": [
+      "pep_guardiola"
+    ]
+  },
+  {
+    "id": "yaya_toure",
+    "name": "Yaya Touré",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona",
+      "france"
+    ]
+  },
+  {
+    "id": "lionel_messi",
+    "name": "Lionel Messi",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona",
+      "psg",
+      "argentina"
+    ]
+  },
+  {
+    "id": "xavi",
+    "name": "Xavi",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "andres_iniesta",
+    "name": "Andrés Iniesta",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "sergio_busquets",
+    "name": "Sergio Busquets",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "gerard_pique",
+    "name": "Gerard Piqué",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "dani_alves",
+    "name": "Dani Alves",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona",
+      "juventus",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "samuel_etoo",
+    "name": "Samuel Eto'o",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho",
+      "sergen_yalcin",
+      "barcelona",
+      "inter",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "zlatan_ibrahimovic",
+    "name": "Zlatan Ibrahimović",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "barcelona",
+      "ac_milan",
+      "inter",
+      "juventus",
+      "psg"
+    ]
+  },
+  {
+    "id": "pedro",
+    "name": "Pedro",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho",
+      "barcelona",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "david_villa",
+    "name": "David Villa",
+    "criteria": [
+      "pep_guardiola",
+      "diego_simeone",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "toni_kroos",
+    "name": "Toni Kroos",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "luka_modric",
+    "name": "Luka Modrić",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "karim_benzema",
+    "name": "Karim Benzema",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "france"
+    ]
+  },
+  {
+    "id": "cristiano_ronaldo",
+    "name": "Cristiano Ronaldo",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "juventus"
+    ]
+  },
+  {
+    "id": "gareth_bale",
+    "name": "Gareth Bale",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "sergio_ramos",
+    "name": "Sergio Ramos",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "psg"
+    ]
+  },
+  {
+    "id": "marcelo",
+    "name": "Marcelo",
+    "criteria": [
+      "jose_mourinho",
+      "senol_gunes",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "besiktas",
+      "real_madrid",
+      "brazil"
+    ]
+  },
+  {
+    "id": "casemiro",
+    "name": "Casemiro",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "brazil"
+    ]
+  },
+  {
+    "id": "vinicius_junior",
+    "name": "Vinícius Júnior",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "brazil"
+    ]
+  },
+  {
+    "id": "jude_bellingham",
+    "name": "Jude Bellingham",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "kylian_mbappe",
+    "name": "Kylian Mbappé",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "luis_suarez",
+    "name": "Luis Suárez",
+    "criteria": [
+      "diego_simeone",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "ronaldinho",
+    "name": "Ronaldinho",
+    "criteria": [
+      "barcelona",
+      "ac_milan",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "mohamed_salah",
+    "name": "Mohamed Salah",
+    "criteria": [
+      "jose_mourinho",
+      "jurgen_klopp",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "sadio_mane",
+    "name": "Sadio Mané",
+    "criteria": [
+      "jurgen_klopp",
+      "bayern_munich",
+      "france"
+    ]
+  },
+  {
+    "id": "roberto_firmino",
+    "name": "Roberto Firmino",
+    "criteria": [
+      "jurgen_klopp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "virgil_van_dijk",
+    "name": "Virgil van Dijk",
+    "criteria": [
+      "jurgen_klopp"
+    ]
+  },
+  {
+    "id": "trent_alexander_arnold",
+    "name": "Trent Alexander-Arnold",
+    "criteria": [
+      "jurgen_klopp",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "alisson",
+    "name": "Alisson",
+    "criteria": [
+      "carlo_ancelotti",
+      "jurgen_klopp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "xherdan_shaqiri",
+    "name": "Xherdan Shaqiri",
+    "criteria": [
+      "pep_guardiola",
+      "jurgen_klopp",
+      "bayern_munich",
+      "inter"
+    ]
+  },
+  {
+    "id": "divock_origi",
+    "name": "Divock Origi",
+    "criteria": [
+      "jurgen_klopp",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "loris_karius",
+    "name": "Loris Karius",
+    "criteria": [
+      "senol_gunes",
+      "jurgen_klopp",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "jordan_henderson",
+    "name": "Jordan Henderson",
+    "criteria": [
+      "jurgen_klopp"
+    ]
+  },
+  {
+    "id": "fabinho",
+    "name": "Fabinho",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "jurgen_klopp",
+      "real_madrid",
+      "brazil"
+    ]
+  },
+  {
+    "id": "james_milner",
+    "name": "James Milner",
+    "criteria": [
+      "jurgen_klopp"
+    ]
+  },
+  {
+    "id": "robert_lewandowski",
+    "name": "Robert Lewandowski",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "jurgen_klopp",
+      "barcelona",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "mats_hummels",
+    "name": "Mats Hummels",
+    "criteria": [
+      "carlo_ancelotti",
+      "jurgen_klopp",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "marco_reus",
+    "name": "Marco Reus",
+    "criteria": [
+      "jurgen_klopp"
+    ]
+  },
+  {
+    "id": "mario_gotze",
+    "name": "Mario Götze",
+    "criteria": [
+      "pep_guardiola",
+      "jurgen_klopp",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "shinji_kagawa",
+    "name": "Shinji Kagawa",
+    "criteria": [
+      "senol_gunes",
+      "jurgen_klopp",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "frank_lampard",
+    "name": "Frank Lampard",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "john_terry",
+    "name": "John Terry",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "wayne_rooney",
+    "name": "Wayne Rooney",
+    "criteria": [
+      "jose_mourinho"
+    ]
+  },
+  {
+    "id": "eden_hazard",
+    "name": "Eden Hazard",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "xabi_alonso",
+    "name": "Xabi Alonso",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "andrea_pirlo",
+    "name": "Andrea Pirlo",
+    "criteria": [
+      "fatih_terim",
+      "carlo_ancelotti",
+      "ac_milan",
+      "juventus"
+    ]
+  },
+  {
+    "id": "james_rodriguez",
+    "name": "James Rodríguez",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "david_beckham",
+    "name": "David Beckham",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid",
+      "ac_milan",
+      "psg"
+    ]
+  },
+  {
+    "id": "marco_materazzi",
+    "name": "Marco Materazzi",
+    "criteria": [
+      "jose_mourinho",
+      "inter"
+    ]
+  },
+  {
+    "id": "gokhan_tore",
+    "name": "Gökhan Töre",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "galatasaray",
+      "besiktas",
+      "chelsea",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "caner_erkin",
+    "name": "Caner Erkin",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "selcuk_inan",
+    "name": "Selçuk İnan",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "arjen_robben",
+    "name": "Arjen Robben",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "real_madrid",
+      "bayern_munich",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "angel_di_maria",
+    "name": "Ángel Di María",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "juventus",
+      "psg",
+      "argentina"
+    ]
+  },
+  {
+    "id": "iker_casillas",
+    "name": "Iker Casillas",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "fabio_coentrao",
+    "name": "Fábio Coentrão",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "raphael_varane",
+    "name": "Raphaël Varane",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "france"
+    ]
+  },
+  {
+    "id": "sami_khedira",
+    "name": "Sami Khedira",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "real_madrid",
+      "juventus"
+    ]
+  },
+  {
+    "id": "alvaro_arbeloa",
+    "name": "Álvaro Arbeloa",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "fernando_torres",
+    "name": "Fernando Torres",
+    "criteria": [
+      "jose_mourinho",
+      "diego_simeone",
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "philippe_coutinho",
+    "name": "Philippe Coutinho",
+    "criteria": [
+      "jurgen_klopp",
+      "barcelona",
+      "bayern_munich",
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "thiago_alcantara",
+    "name": "Thiago Alcântara",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "jurgen_klopp",
+      "barcelona",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "emre_can",
+    "name": "Emre Can",
+    "criteria": [
+      "jurgen_klopp",
+      "bayern_munich",
+      "juventus"
+    ]
+  },
+  {
+    "id": "okan_buruk",
+    "name": "Okan Buruk",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "galatasaray",
+      "inter",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "bulent_korkmaz",
+    "name": "Bülent Korkmaz",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hasan_sas",
+    "name": "Hasan Şaş",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "umit_davala",
+    "name": "Ümit Davala",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hakan_balta",
+    "name": "Hakan Balta",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "sabri_sarioglu",
+    "name": "Sabri Sarıoğlu",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "semih_kaya",
+    "name": "Semih Kaya",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "umut_bulut",
+    "name": "Umut Bulut",
+    "criteria": [
+      "fatih_terim",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gokhan_gonul",
+    "name": "Gökhan Gönül",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "necip_uysal",
+    "name": "Necip Uysal",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "atiba_hutchinson",
+    "name": "Atiba Hutchinson",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "talisca",
+    "name": "Talisca",
+    "criteria": [
+      "jose_mourinho",
+      "senol_gunes",
+      "besiktas",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ryan_babel",
+    "name": "Ryan Babel",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "okan_buruk",
+      "galatasaray",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "demba_ba",
+    "name": "Demba Ba",
+    "criteria": [
+      "jose_mourinho",
+      "senol_gunes",
+      "okan_buruk",
+      "besiktas",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "ronaldonazario",
+    "name": "Ronaldo Nazário",
+    "criteria": [
+      "real_madrid",
+      "ac_milan",
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "kaka",
+    "name": "Kaká",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid",
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "cafu",
+    "name": "Cafu",
+    "criteria": [
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "rivaldo",
+    "name": "Rivaldo",
+    "criteria": [
+      "barcelona",
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "rodrygo",
+    "name": "Rodrygo",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "brazil"
+    ]
+  },
+  {
+    "id": "endrick",
+    "name": "Endrick",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid",
+      "brazil"
+    ]
+  },
+  {
+    "id": "zinedinezidane",
+    "name": "Zinedine Zidane",
+    "criteria": [
+      "real_madrid",
+      "juventus",
+      "france"
+    ]
+  },
+  {
+    "id": "aurelientchouameni",
+    "name": "Aurélien Tchouaméni",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "france"
+    ]
+  },
+  {
+    "id": "eduardocamavinga",
+    "name": "Eduardo Camavinga",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "france"
+    ]
+  },
+  {
+    "id": "julianalvarez",
+    "name": "Julián Álvarez",
+    "criteria": [
+      "pep_guardiola",
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "rodrigodepaul",
+    "name": "Rodrigo De Paul",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "robertpires",
+    "name": "Robert Pires",
+    "criteria": [
+      "arsene_wenger",
+      "france"
+    ]
+  },
+  {
+    "id": "ashleycole",
+    "name": "Ashley Cole",
+    "criteria": [
+      "arsene_wenger",
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "solcampbell",
+    "name": "Sol Campbell",
+    "criteria": [
+      "arsene_wenger"
+    ]
+  },
+  {
+    "id": "claudemakelele",
+    "name": "Claude Makélélé",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid",
+      "chelsea",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "petrcech",
+    "name": "Petr Čech",
+    "criteria": [
+      "arsene_wenger",
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "michaelessien",
+    "name": "Michael Essien",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid",
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "florentmalouda",
+    "name": "Florent Malouda",
+    "criteria": [
+      "chelsea"
+    ]
+  },
+  {
+    "id": "salomonkalou",
+    "name": "Salomon Kalou",
+    "criteria": [
+      "chelsea"
+    ]
+  },
+  {
+    "id": "joecole",
+    "name": "Joe Cole",
+    "criteria": [
+      "chelsea"
+    ]
+  },
+  {
+    "id": "branislavivanovic",
+    "name": "Branislav Ivanović",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "nemanjamatic",
+    "name": "Nemanja Matić",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "diegocosta",
+    "name": "Diego Costa",
+    "criteria": [
+      "jose_mourinho",
+      "diego_simeone",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "willian",
+    "name": "Willian",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "oscar",
+    "name": "Oscar",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ngolokante",
+    "name": "N'Golo Kanté",
+    "criteria": [
+      "fenerbahce",
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "jorginho",
+    "name": "Jorginho",
+    "criteria": [
+      "chelsea"
+    ]
+  },
+  {
+    "id": "masonmount",
+    "name": "Mason Mount",
+    "criteria": [
+      "chelsea"
+    ]
+  },
+  {
+    "id": "reecejames",
+    "name": "Reece James",
+    "criteria": [
+      "chelsea"
+    ]
+  },
+  {
+    "id": "colepalmer",
+    "name": "Cole Palmer",
+    "criteria": [
+      "pep_guardiola",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "enzofernandez",
+    "name": "Enzo Fernández",
+    "criteria": [
+      "chelsea",
+      "argentina"
+    ]
+  },
+  {
+    "id": "moisescaicedo",
+    "name": "Moisés Caicedo",
+    "criteria": [
+      "chelsea"
+    ]
+  },
+  {
+    "id": "nicolasjackson",
+    "name": "Nicolas Jackson",
+    "criteria": [
+      "bayern_munich",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "christophernkunku",
+    "name": "Christopher Nkunku",
+    "criteria": [
+      "ac_milan",
+      "chelsea",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "rioferdinand",
+    "name": "Rio Ferdinand",
+    "criteria": []
+  },
+  {
+    "id": "paulscholes",
+    "name": "Paul Scholes",
+    "criteria": []
+  },
+  {
+    "id": "ryangiggs",
+    "name": "Ryan Giggs",
+    "criteria": []
+  },
+  {
+    "id": "nemanjavidic",
+    "name": "Nemanja Vidić",
+    "criteria": []
+  },
+  {
+    "id": "patriceevra",
+    "name": "Patrice Evra",
+    "criteria": [
+      "juventus",
+      "france"
+    ]
+  },
+  {
+    "id": "edwinvandersar",
+    "name": "Edwin van der Sar",
+    "criteria": []
+  },
+  {
+    "id": "carlostevez",
+    "name": "Carlos Tévez",
+    "criteria": [
+      "juventus",
+      "argentina"
+    ]
+  },
+  {
+    "id": "michaelcarrick",
+    "name": "Michael Carrick",
+    "criteria": []
+  },
+  {
+    "id": "garyneville",
+    "name": "Gary Neville",
+    "criteria": []
+  },
+  {
+    "id": "peterschmeichel",
+    "name": "Peter Schmeichel",
+    "criteria": []
+  },
+  {
+    "id": "roykeane",
+    "name": "Roy Keane",
+    "criteria": []
+  },
+  {
+    "id": "dimitarberbatov",
+    "name": "Dimitar Berbatov",
+    "criteria": []
+  },
+  {
+    "id": "brunofernandes",
+    "name": "Bruno Fernandes",
+    "criteria": []
+  },
+  {
+    "id": "marcusrashford",
+    "name": "Marcus Rashford",
+    "criteria": [
+      "jose_mourinho",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "lisandromartinez",
+    "name": "Lisandro Martínez",
+    "criteria": [
+      "argentina"
+    ]
+  },
+  {
+    "id": "matthijsdeligt",
+    "name": "Matthijs de Ligt",
+    "criteria": [
+      "bayern_munich",
+      "juventus"
+    ]
+  },
+  {
+    "id": "alexismacallister",
+    "name": "Alexis Mac Allister",
+    "criteria": [
+      "jurgen_klopp",
+      "argentina"
+    ]
+  },
+  {
+    "id": "dominikszoboszlai",
+    "name": "Dominik Szoboszlai",
+    "criteria": []
+  },
+  {
+    "id": "luisdiaz",
+    "name": "Luis Díaz",
+    "criteria": [
+      "jurgen_klopp",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "darwinnunez",
+    "name": "Darwin Núñez",
+    "criteria": []
+  },
+  {
+    "id": "stevengerrard",
+    "name": "Steven Gerrard",
+    "criteria": []
+  },
+  {
+    "id": "javiermascherano",
+    "name": "Javier Mascherano",
+    "criteria": [
+      "barcelona",
+      "argentina"
+    ]
+  },
+  {
+    "id": "jamiecarragher",
+    "name": "Jamie Carragher",
+    "criteria": []
+  },
+  {
+    "id": "sonheungmin",
+    "name": "Son Heung-min",
+    "criteria": [
+      "jose_mourinho"
+    ]
+  },
+  {
+    "id": "harrykane",
+    "name": "Harry Kane",
+    "criteria": [
+      "jose_mourinho",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "vincentkompany",
+    "name": "Vincent Kompany",
+    "criteria": []
+  },
+  {
+    "id": "bukayosaka",
+    "name": "Bukayo Saka",
+    "criteria": []
+  },
+  {
+    "id": "declanrice",
+    "name": "Declan Rice",
+    "criteria": []
+  },
+  {
+    "id": "martindegaard",
+    "name": "Martin Ødegaard",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "williamsaliba",
+    "name": "William Saliba",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "luisfigo",
+    "name": "Luís Figo",
+    "criteria": [
+      "barcelona",
+      "inter"
+    ]
+  },
+  {
+    "id": "carlespuyol",
+    "name": "Carles Puyol",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "xavihernandez",
+    "name": "Xavi Hernández",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "jordialba",
+    "name": "Jordi Alba",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "pedrorodriguez",
+    "name": "Pedro Rodríguez",
+    "criteria": [
+      "barcelona",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "neymar",
+    "name": "Neymar",
+    "criteria": [
+      "carlo_ancelotti",
+      "barcelona",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ivanrakitic",
+    "name": "Ivan Rakitić",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "arturovidal",
+    "name": "Arturo Vidal",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "barcelona",
+      "bayern_munich",
+      "inter",
+      "juventus"
+    ]
+  },
+  {
+    "id": "raphinha",
+    "name": "Raphinha",
+    "criteria": [
+      "carlo_ancelotti",
+      "barcelona",
+      "brazil"
+    ]
+  },
+  {
+    "id": "pedri",
+    "name": "Pedri",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "gavi",
+    "name": "Gavi",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "juleskounde",
+    "name": "Jules Koundé",
+    "criteria": [
+      "zinedine_zidane",
+      "barcelona",
+      "france"
+    ]
+  },
+  {
+    "id": "ronaldaraujo",
+    "name": "Ronald Araújo",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "daniolmo",
+    "name": "Dani Olmo",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "paucubarsi",
+    "name": "Pau Cubarsí",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "lamineyamal",
+    "name": "Lamine Yamal",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "antoinegriezmann",
+    "name": "Antoine Griezmann",
+    "criteria": [
+      "diego_simeone",
+      "barcelona",
+      "france"
+    ]
+  },
+  {
+    "id": "ousmanedembele",
+    "name": "Ousmane Dembélé",
+    "criteria": [
+      "zinedine_zidane",
+      "barcelona",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "marcandreterstegen",
+    "name": "Marc-André ter Stegen",
+    "criteria": [
+      "barcelona"
+    ]
+  },
+  {
+    "id": "ericabidal",
+    "name": "Éric Abidal",
+    "criteria": [
+      "barcelona",
+      "france"
+    ]
+  },
+  {
+    "id": "raulgonzalez",
+    "name": "Raúl González",
+    "criteria": [
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "thibautcourtois",
+    "name": "Thibaut Courtois",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "diego_simeone",
+      "real_madrid",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "antoniorudiger",
+    "name": "Antonio Rüdiger",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "federicovalverde",
+    "name": "Federico Valverde",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "fernandohierro",
+    "name": "Fernando Hierro",
+    "criteria": [
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "fabiocannavaro",
+    "name": "Fabio Cannavaro",
+    "criteria": [
+      "real_madrid",
+      "juventus"
+    ]
+  },
+  {
+    "id": "alvaromorata",
+    "name": "Álvaro Morata",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "okan_buruk",
+      "zinedine_zidane",
+      "diego_simeone",
+      "galatasaray",
+      "real_madrid",
+      "ac_milan",
+      "juventus",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "isco",
+    "name": "Isco",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "marcoasensio",
+    "name": "Marco Asensio",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "fenerbahce",
+      "real_madrid",
+      "psg"
+    ]
+  },
+  {
+    "id": "keylornavas",
+    "name": "Keylor Navas",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "psg"
+    ]
+  },
+  {
+    "id": "paolomaldini",
+    "name": "Paolo Maldini",
+    "criteria": [
+      "fatih_terim",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "gianluigibuffon",
+    "name": "Gianluigi Buffon",
+    "criteria": [
+      "juventus",
+      "psg"
+    ]
+  },
+  {
+    "id": "alessandrodelpiero",
+    "name": "Alessandro Del Piero",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "francescototti",
+    "name": "Francesco Totti",
+    "criteria": []
+  },
+  {
+    "id": "pavelnedved",
+    "name": "Pavel Nedvěd",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "clarenceseedorf",
+    "name": "Clarence Seedorf",
+    "criteria": [
+      "fatih_terim",
+      "ac_milan",
+      "inter"
+    ]
+  },
+  {
+    "id": "filippoinzaghi",
+    "name": "Filippo Inzaghi",
+    "criteria": [
+      "fatih_terim",
+      "ac_milan",
+      "juventus"
+    ]
+  },
+  {
+    "id": "andriyshevchenko",
+    "name": "Andriy Shevchenko",
+    "criteria": [
+      "fatih_terim",
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "hernancrespo",
+    "name": "Hernán Crespo",
+    "criteria": [
+      "ac_milan",
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "gabrielbatistuta",
+    "name": "Gabriel Batistuta",
+    "criteria": [
+      "fatih_terim",
+      "argentina"
+    ]
+  },
+  {
+    "id": "javierzanetti",
+    "name": "Javier Zanetti",
+    "criteria": [
+      "jose_mourinho",
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "estebancambiasso",
+    "name": "Esteban Cambiasso",
+    "criteria": [
+      "jose_mourinho",
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "diegomilito",
+    "name": "Diego Milito",
+    "criteria": [
+      "jose_mourinho",
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "adriano",
+    "name": "Adriano",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "barcelona",
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "maicon",
+    "name": "Maicon",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "juliocesar",
+    "name": "Júlio César",
+    "criteria": [
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "thiagosilva",
+    "name": "Thiago Silva",
+    "criteria": [
+      "carlo_ancelotti",
+      "ac_milan",
+      "chelsea",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "gennarogattuso",
+    "name": "Gennaro Gattuso",
+    "criteria": [
+      "fatih_terim",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "alessandronesta",
+    "name": "Alessandro Nesta",
+    "criteria": [
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "giorgiochiellini",
+    "name": "Giorgio Chiellini",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "leonardobonucci",
+    "name": "Leonardo Bonucci",
+    "criteria": [
+      "fenerbahce",
+      "ac_milan",
+      "juventus"
+    ]
+  },
+  {
+    "id": "gonzalohiguain",
+    "name": "Gonzalo Higuaín",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid",
+      "ac_milan",
+      "juventus",
+      "chelsea",
+      "argentina"
+    ]
+  },
+  {
+    "id": "lautaromartinez",
+    "name": "Lautaro Martínez",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "nicolobarella",
+    "name": "Nicolò Barella",
+    "criteria": [
+      "inter"
+    ]
+  },
+  {
+    "id": "alessandrobastoni",
+    "name": "Alessandro Bastoni",
+    "criteria": [
+      "inter"
+    ]
+  },
+  {
+    "id": "federicodimarco",
+    "name": "Federico Dimarco",
+    "criteria": [
+      "inter"
+    ]
+  },
+  {
+    "id": "marcusthuram",
+    "name": "Marcus Thuram",
+    "criteria": [
+      "zinedine_zidane",
+      "inter",
+      "france"
+    ]
+  },
+  {
+    "id": "yannsommer",
+    "name": "Yann Sommer",
+    "criteria": [
+      "bayern_munich",
+      "inter"
+    ]
+  },
+  {
+    "id": "rafaelleao",
+    "name": "Rafael Leão",
+    "criteria": [
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "theohernandez",
+    "name": "Theo Hernández",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid",
+      "ac_milan",
+      "france"
+    ]
+  },
+  {
+    "id": "mikemaignan",
+    "name": "Mike Maignan",
+    "criteria": [
+      "zinedine_zidane",
+      "ac_milan",
+      "france"
+    ]
+  },
+  {
+    "id": "christianpulisic",
+    "name": "Christian Pulisic",
+    "criteria": [
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "tammyabraham",
+    "name": "Tammy Abraham",
+    "criteria": [
+      "jose_mourinho",
+      "sergen_yalcin",
+      "besiktas",
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "dusanvlahovic",
+    "name": "Dušan Vlahović",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "teunkoopmeiners",
+    "name": "Teun Koopmeiners",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "gleisonbremer",
+    "name": "Gleison Bremer",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "romelulukaku",
+    "name": "Romelu Lukaku",
+    "criteria": [
+      "jose_mourinho",
+      "inter",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "paulodybala",
+    "name": "Paulo Dybala",
+    "criteria": [
+      "jose_mourinho",
+      "juventus",
+      "argentina"
+    ]
+  },
+  {
+    "id": "khvichakvaratskhelia",
+    "name": "Khvicha Kvaratskhelia",
+    "criteria": []
+  },
+  {
+    "id": "sergejmilinkovicsavic",
+    "name": "Sergej Milinković-Savić",
+    "criteria": []
+  },
+  {
+    "id": "gianluigidonnarumma",
+    "name": "Gianluigi Donnarumma",
+    "criteria": [
+      "pep_guardiola",
+      "ac_milan",
+      "psg"
+    ]
+  },
+  {
+    "id": "gianlucavialli",
+    "name": "Gianluca Vialli",
+    "criteria": []
+  },
+  {
+    "id": "robertobaggio",
+    "name": "Roberto Baggio",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "lilianthuram",
+    "name": "Lilian Thuram",
+    "criteria": [
+      "juventus",
+      "france"
+    ]
+  },
+  {
+    "id": "davidtrezeguet",
+    "name": "David Trezeguet",
+    "criteria": [
+      "juventus",
+      "france"
+    ]
+  },
+  {
+    "id": "franckribery",
+    "name": "Franck Ribéry",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich",
+      "france"
+    ]
+  },
+  {
+    "id": "thomasmuller",
+    "name": "Thomas Müller",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "manuelneuer",
+    "name": "Manuel Neuer",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "philipplahm",
+    "name": "Philipp Lahm",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "bastianschweinsteiger",
+    "name": "Bastian Schweinsteiger",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "davidalaba",
+    "name": "David Alaba",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "real_madrid",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "joshuakimmich",
+    "name": "Joshua Kimmich",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "kingsleycoman",
+    "name": "Kingsley Coman",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich",
+      "juventus",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "sergegnabry",
+    "name": "Serge Gnabry",
+    "criteria": [
+      "arsene_wenger",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "alphonsodavies",
+    "name": "Alphonso Davies",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "kimminjae",
+    "name": "Kim Min-jae",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "dayotupamecano",
+    "name": "Dayot Upamecano",
+    "criteria": [
+      "zinedine_zidane",
+      "bayern_munich",
+      "france"
+    ]
+  },
+  {
+    "id": "jamalmusiala",
+    "name": "Jamal Musiala",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "michaelballack",
+    "name": "Michael Ballack",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "oliverkahn",
+    "name": "Oliver Kahn",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "bixentelizarazu",
+    "name": "Bixente Lizarazu",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "lotharmatthaus",
+    "name": "Lothar Matthäus",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "stefaneffenberg",
+    "name": "Stefan Effenberg",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "roymakaay",
+    "name": "Roy Makaay",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "lucatoni",
+    "name": "Luca Toni",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "miroslavklose",
+    "name": "Miroslav Klose",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "douglascosta",
+    "name": "Douglas Costa",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich",
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ericmaximchoupomoting",
+    "name": "Eric Maxim Choupo-Moting",
+    "criteria": [
+      "bayern_munich",
+      "psg"
+    ]
+  },
+  {
+    "id": "svenulreich",
+    "name": "Sven Ulreich",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "leongoretzka",
+    "name": "Leon Goretzka",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "jeromeboateng",
+    "name": "Jérôme Boateng",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "mehdibenatia",
+    "name": "Mehdi Benatia",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "rafinha",
+    "name": "Rafinha",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "barcelona",
+      "bayern_munich",
+      "inter",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "zeroberto",
+    "name": "Zé Roberto",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "willysagnol",
+    "name": "Willy Sagnol",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "hasansalihamidzic",
+    "name": "Hasan Salihamidzic",
+    "criteria": [
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "christianeriksen",
+    "name": "Christian Eriksen",
+    "criteria": [
+      "jose_mourinho",
+      "inter"
+    ]
+  },
+  {
+    "id": "ivanperisic",
+    "name": "Ivan Perišić",
+    "criteria": [
+      "jurgen_klopp",
+      "bayern_munich",
+      "inter"
+    ]
+  },
+  {
+    "id": "dejanstankovic",
+    "name": "Dejan Stanković",
+    "criteria": [
+      "inter"
+    ]
+  },
+  {
+    "id": "thiagomotta",
+    "name": "Thiago Motta",
+    "criteria": [
+      "carlo_ancelotti",
+      "inter",
+      "juventus",
+      "psg"
+    ]
+  },
+  {
+    "id": "achrafhakimi",
+    "name": "Achraf Hakimi",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid",
+      "inter",
+      "psg"
+    ]
+  },
+  {
+    "id": "massimoambrosini",
+    "name": "Massimo Ambrosini",
+    "criteria": [
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "dida",
+    "name": "Dida",
+    "criteria": [
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ruicosta",
+    "name": "Rui Costa",
+    "criteria": [
+      "fatih_terim",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "robinho",
+    "name": "Robinho",
+    "criteria": [
+      "okan_buruk",
+      "real_madrid",
+      "ac_milan",
+      "turkiye",
+      "brazil"
+    ]
+  },
+  {
+    "id": "mariobalotelli",
+    "name": "Mario Balotelli",
+    "criteria": [
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "alexissaelemaekers",
+    "name": "Alexis Saelemaekers",
+    "criteria": [
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "sandrotonali",
+    "name": "Sandro Tonali",
+    "criteria": [
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "fikayotomori",
+    "name": "Fikayo Tomori",
+    "criteria": [
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "simonkjr",
+    "name": "Simon Kjær",
+    "criteria": [
+      "fenerbahce",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "franckkessie",
+    "name": "Franck Kessié",
+    "criteria": [
+      "barcelona",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "pierreemerickaubameyang",
+    "name": "Pierre-Emerick Aubameyang",
+    "criteria": [
+      "arsene_wenger",
+      "jurgen_klopp",
+      "barcelona",
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "zvonimirboban",
+    "name": "Zvonimir Boban",
+    "criteria": [
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "georgeweah",
+    "name": "George Weah",
+    "criteria": [
+      "ac_milan",
+      "psg"
+    ]
+  },
+  {
+    "id": "edgardavids",
+    "name": "Edgar Davids",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "federicochiesa",
+    "name": "Federico Chiesa",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "wojciechszczesny",
+    "name": "Wojciech Szczęsny",
+    "criteria": [
+      "arsene_wenger",
+      "barcelona",
+      "juventus"
+    ]
+  },
+  {
+    "id": "claudiomarchisio",
+    "name": "Claudio Marchisio",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "gianlucazambrotta",
+    "name": "Gianluca Zambrotta",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "michaellaudrup",
+    "name": "Michael Laudrup",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "mariomandzukic",
+    "name": "Mario Mandžukić",
+    "criteria": [
+      "pep_guardiola",
+      "diego_simeone",
+      "bayern_munich",
+      "ac_milan",
+      "juventus"
+    ]
+  },
+  {
+    "id": "juancuadrado",
+    "name": "Juan Cuadrado",
+    "criteria": [
+      "jose_mourinho",
+      "inter",
+      "juventus",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "adrienrabiot",
+    "name": "Adrien Rabiot",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "ac_milan",
+      "juventus",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "westonmckennie",
+    "name": "Weston McKennie",
+    "criteria": [
+      "juventus"
+    ]
+  },
+  {
+    "id": "kenanyildiz",
+    "name": "Kenan Yıldız",
+    "criteria": [
+      "sergen_yalcin",
+      "juventus",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "marcoverratti",
+    "name": "Marco Verratti",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg"
+    ]
+  },
+  {
+    "id": "marquinhos",
+    "name": "Marquinhos",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "edinsoncavani",
+    "name": "Edinson Cavani",
+    "criteria": [
+      "psg"
+    ]
+  },
+  {
+    "id": "vitinha",
+    "name": "Vitinha",
+    "criteria": [
+      "psg"
+    ]
+  },
+  {
+    "id": "bradleybarcola",
+    "name": "Bradley Barcola",
+    "criteria": [
+      "zinedine_zidane",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "warrenzaireemery",
+    "name": "Warren Zaïre-Emery",
+    "criteria": [
+      "zinedine_zidane",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "javierpastore",
+    "name": "Javier Pastore",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "argentina"
+    ]
+  },
+  {
+    "id": "blaisematuidi",
+    "name": "Blaise Matuidi",
+    "criteria": [
+      "carlo_ancelotti",
+      "juventus",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "presnelkimpembe",
+    "name": "Presnel Kimpembe",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "mamadousakho",
+    "name": "Mamadou Sakho",
+    "criteria": [
+      "carlo_ancelotti",
+      "jurgen_klopp",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "lucasmoura",
+    "name": "Lucas Moura",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ezequiellavezzi",
+    "name": "Ezequiel Lavezzi",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "argentina"
+    ]
+  },
+  {
+    "id": "randalkolomuani",
+    "name": "Randal Kolo Muani",
+    "criteria": [
+      "zinedine_zidane",
+      "juventus",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "fabianruiz",
+    "name": "Fabián Ruiz",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg"
+    ]
+  },
+  {
+    "id": "nunomendes",
+    "name": "Nuno Mendes",
+    "criteria": [
+      "psg"
+    ]
+  },
+  {
+    "id": "goncaloramos",
+    "name": "Gonçalo Ramos",
+    "criteria": [
+      "psg"
+    ]
+  },
+  {
+    "id": "gheorghehagi",
+    "name": "Gheorghe Hagi",
+    "criteria": [
+      "sergen_yalcin",
+      "galatasaray",
+      "real_madrid",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "alexdesouza",
+    "name": "Alex de Souza",
+    "criteria": [
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ergunpenbe",
+    "name": "Ergün Penbe",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "volkandemirel",
+    "name": "Volkan Demirel",
+    "criteria": [
+      "fatih_terim",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "yunusakgun",
+    "name": "Yunus Akgün",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "keremakturkoglu",
+    "name": "Kerem Aktürkoğlu",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "abdulkerimbardakci",
+    "name": "Abdülkerim Bardakcı",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "barisalperyilmaz",
+    "name": "Barış Alper Yılmaz",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "lucastorreira",
+    "name": "Lucas Torreira",
+    "criteria": [
+      "okan_buruk",
+      "diego_simeone",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "gabrielsara",
+    "name": "Gabriel Sara",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "brazil"
+    ]
+  },
+  {
+    "id": "rolandsallai",
+    "name": "Roland Sallai",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "ismailjakobs",
+    "name": "İsmail Jakobs",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "mertgunok",
+    "name": "Mert Günok",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "semihkilicsoy",
+    "name": "Semih Kılıçsoy",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ernestmuci",
+    "name": "Ernest Muçi",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "umitkaran",
+    "name": "Ümit Karan",
+    "criteria": []
+  },
+  {
+    "id": "irfancankahveci",
+    "name": "İrfan Can Kahveci",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "senol_gunes",
+      "okan_buruk",
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ismailyuksek",
+    "name": "İsmail Yüksek",
+    "criteria": [
+      "jose_mourinho",
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mertmuldur",
+    "name": "Mert Müldür",
+    "criteria": [
+      "jose_mourinho",
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "cengizunder",
+    "name": "Cengiz Ünder",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "sebastianszymanski",
+    "name": "Sebastian Szymański",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "youssefennesyri",
+    "name": "Youssef En-Nesyri",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "dominiklivakovic",
+    "name": "Dominik Livaković",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "matejakezman",
+    "name": "Mateja Kežman",
+    "criteria": []
+  },
+  {
+    "id": "diegolugano",
+    "name": "Diego Lugano",
+    "criteria": []
+  },
+  {
+    "id": "deivid",
+    "name": "Deivid",
+    "criteria": []
+  },
+  {
+    "id": "moussasow",
+    "name": "Moussa Sow",
+    "criteria": []
+  },
+  {
+    "id": "brunoalves",
+    "name": "Bruno Alves",
+    "criteria": []
+  },
+  {
+    "id": "orkunkokcu",
+    "name": "Orkun Kökçü",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alissonbecker",
+    "name": "Alisson Becker",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "gabrieljesus",
+    "name": "Gabriel Jesus",
+    "criteria": [
+      "pep_guardiola",
+      "brazil"
+    ]
+  },
+  {
+    "id": "gabrielmartinelli",
+    "name": "Gabriel Martinelli",
+    "criteria": [
+      "carlo_ancelotti",
+      "brazil"
+    ]
+  },
+  {
+    "id": "richarlison",
+    "name": "Richarlison",
+    "criteria": [
+      "carlo_ancelotti",
+      "brazil"
+    ]
+  },
+  {
+    "id": "fernandinho",
+    "name": "Fernandinho",
+    "criteria": [
+      "pep_guardiola",
+      "brazil"
+    ]
+  },
+  {
+    "id": "douglasluiz",
+    "name": "Douglas Luiz",
+    "criteria": [
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "antony",
+    "name": "Antony",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "brunoguimaraes",
+    "name": "Bruno Guimarães",
+    "criteria": [
+      "carlo_ancelotti",
+      "brazil"
+    ]
+  },
+  {
+    "id": "lucaspaqueta",
+    "name": "Lucas Paquetá",
+    "criteria": [
+      "carlo_ancelotti",
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "joaogomes",
+    "name": "João Gomes",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "andreaspereira",
+    "name": "Andreas Pereira",
+    "criteria": [
+      "jose_mourinho",
+      "brazil"
+    ]
+  },
+  {
+    "id": "gabrielmagalhaes",
+    "name": "Gabriel Magalhães",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "edermilitao",
+    "name": "Éder Militão",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "brazil"
+    ]
+  },
+  {
+    "id": "juninhopernambucano",
+    "name": "Juninho Pernambucano",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "gilbertosilva",
+    "name": "Gilberto Silva",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "lucio",
+    "name": "Lucio",
+    "criteria": [
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "zico",
+    "name": "Zico",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "romario",
+    "name": "Romário",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "paulpogba",
+    "name": "Paul Pogba",
+    "criteria": [
+      "jose_mourinho",
+      "juventus",
+      "france"
+    ]
+  },
+  {
+    "id": "ericcantona",
+    "name": "Eric Cantona",
+    "criteria": [
+      "france"
+    ]
+  },
+  {
+    "id": "didierdeschamps",
+    "name": "Didier Deschamps",
+    "criteria": [
+      "france"
+    ]
+  },
+  {
+    "id": "laurentblanc",
+    "name": "Laurent Blanc",
+    "criteria": [
+      "france"
+    ]
+  },
+  {
+    "id": "marceldesailly",
+    "name": "Marcel Desailly",
+    "criteria": [
+      "france"
+    ]
+  },
+  {
+    "id": "ibrahimakonate",
+    "name": "Ibrahima Konaté",
+    "criteria": [
+      "jurgen_klopp",
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "bacarysagna",
+    "name": "Bacary Sagna",
+    "criteria": [
+      "arsene_wenger",
+      "pep_guardiola",
+      "france"
+    ]
+  },
+  {
+    "id": "louissaha",
+    "name": "Louis Saha",
+    "criteria": [
+      "france"
+    ]
+  },
+  {
+    "id": "sylvainwiltord",
+    "name": "Sylvain Wiltord",
+    "criteria": [
+      "france"
+    ]
+  },
+  {
+    "id": "moussasissoko",
+    "name": "Moussa Sissoko",
+    "criteria": [
+      "jose_mourinho",
+      "france"
+    ]
+  },
+  {
+    "id": "kolotoure",
+    "name": "Kolo Touré",
+    "criteria": [
+      "france"
+    ]
+  },
+  {
+    "id": "diegomaradona",
+    "name": "Diego Maradona",
+    "criteria": [
+      "argentina"
+    ]
+  },
+  {
+    "id": "pablozabaleta",
+    "name": "Pablo Zabaleta",
+    "criteria": [
+      "pep_guardiola",
+      "argentina"
+    ]
+  },
+  {
+    "id": "emilianomartinez",
+    "name": "Emiliano Martínez",
+    "criteria": [
+      "arsene_wenger",
+      "argentina"
+    ]
+  },
+  {
+    "id": "alejandrogarnacho",
+    "name": "Alejandro Garnacho",
+    "criteria": [
+      "chelsea",
+      "argentina"
+    ]
+  },
+  {
+    "id": "nicolasotamendi",
+    "name": "Nicolás Otamendi",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho",
+      "argentina"
+    ]
+  },
+  {
+    "id": "juansebastianveron",
+    "name": "Juan Sebastián Verón",
+    "criteria": [
+      "argentina"
+    ]
+  },
+  {
+    "id": "waltersamuel",
+    "name": "Walter Samuel",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "pabloaimar",
+    "name": "Pablo Aimar",
+    "criteria": [
+      "argentina"
+    ]
+  },
+  {
+    "id": "javiersaviola",
+    "name": "Javier Saviola",
+    "criteria": [
+      "argentina"
+    ]
+  },
+  {
+    "id": "angelcorrea",
+    "name": "Ángel Correa",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "giovanilocelso",
+    "name": "Giovani Lo Celso",
+    "criteria": [
+      "jose_mourinho",
+      "psg",
+      "argentina"
+    ]
+  },
+  {
+    "id": "leandroparedes",
+    "name": "Leandro Paredes",
+    "criteria": [
+      "jose_mourinho",
+      "juventus",
+      "psg",
+      "argentina"
+    ]
+  },
+  {
+    "id": "nicolastagliafico",
+    "name": "Nicolás Tagliafico",
+    "criteria": [
+      "argentina"
+    ]
+  },
+  {
+    "id": "cristianromero",
+    "name": "Cristian Romero",
+    "criteria": [
+      "argentina"
+    ]
+  },
+  {
+    "id": "marcosrojo",
+    "name": "Marcos Rojo",
+    "criteria": [
+      "jose_mourinho",
+      "argentina"
+    ]
+  },
+  {
+    "id": "gabrielheinze",
+    "name": "Gabriel Heinze",
+    "criteria": [
+      "argentina"
+    ]
+  },
+  {
+    "id": "savio",
+    "name": "Sávio",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "giovani",
+    "name": "Giovani",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "renato",
+    "name": "Renato",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "sylvinho",
+    "name": "Sylvinho",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "juliobaptista",
+    "name": "Júlio Baptista",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "diegoribas",
+    "name": "Diego Ribas",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "arthurmelo",
+    "name": "Arthur Melo",
+    "criteria": [
+      "jurgen_klopp",
+      "barcelona",
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "douglas",
+    "name": "Douglas",
+    "criteria": [
+      "besiktas",
+      "barcelona",
+      "brazil"
+    ]
+  },
+  {
+    "id": "paulinho",
+    "name": "Paulinho",
+    "criteria": [
+      "barcelona",
+      "brazil"
+    ]
+  },
+  {
+    "id": "willianjose",
+    "name": "Willian José",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid",
+      "brazil"
+    ]
+  },
+  {
+    "id": "malcom",
+    "name": "Malcom",
+    "criteria": [
+      "barcelona",
+      "brazil"
+    ]
+  },
+  {
+    "id": "luizao",
+    "name": "Luizão",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "belletti",
+    "name": "Belletti",
+    "criteria": [
+      "brazil"
+    ]
+  },
+  {
+    "id": "ramires",
+    "name": "Ramires",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "jadonsancho",
+    "name": "Jadon Sancho",
+    "criteria": []
+  },
+  {
+    "id": "henrikhmkhitaryan",
+    "name": "Henrikh Mkhitaryan",
+    "criteria": [
+      "arsene_wenger",
+      "jose_mourinho",
+      "jurgen_klopp",
+      "inter"
+    ]
+  },
+  {
+    "id": "sokratispapastathopoulos",
+    "name": "Sokratis Papastathopoulos",
+    "criteria": []
+  },
+  {
+    "id": "raphaelguerreiro",
+    "name": "Raphaël Guerreiro",
+    "criteria": []
+  },
+  {
+    "id": "thomasmeunier",
+    "name": "Thomas Meunier",
+    "criteria": []
+  },
+  {
+    "id": "karimadeyemi",
+    "name": "Karim Adeyemi",
+    "criteria": []
+  },
+  {
+    "id": "julianbrandt",
+    "name": "Julian Brandt",
+    "criteria": []
+  },
+  {
+    "id": "ukaszpiszczek",
+    "name": "Łukasz Piszczek",
+    "criteria": []
+  },
+  {
+    "id": "nevensubotic",
+    "name": "Neven Subotić",
+    "criteria": []
+  },
+  {
+    "id": "romanweidenfeller",
+    "name": "Roman Weidenfeller",
+    "criteria": []
+  },
+  {
+    "id": "kevingrokreutz",
+    "name": "Kevin Großkreutz",
+    "criteria": []
+  },
+  {
+    "id": "felipesantana",
+    "name": "Felipe Santana",
+    "criteria": [
+      "jurgen_klopp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "axelwitsel",
+    "name": "Axel Witsel",
+    "criteria": []
+  },
+  {
+    "id": "kaihavertz",
+    "name": "Kai Havertz",
+    "criteria": [
+      "chelsea"
+    ]
+  },
+  {
+    "id": "davidluiz",
+    "name": "David Luiz",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ricardocarvalho",
+    "name": "Ricardo Carvalho",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "cesarazpilicueta",
+    "name": "César Azpilicueta",
+    "criteria": [
+      "jose_mourinho",
+      "diego_simeone",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "timowerner",
+    "name": "Timo Werner",
+    "criteria": [
+      "chelsea"
+    ]
+  },
+  {
+    "id": "rubenloftuscheek",
+    "name": "Ruben Loftus-Cheek",
+    "criteria": [
+      "jose_mourinho",
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "alexandrepato",
+    "name": "Alexandre Pato",
+    "criteria": [
+      "ac_milan",
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "robbiekeane",
+    "name": "Robbie Keane",
+    "criteria": []
+  },
+  {
+    "id": "ledleyking",
+    "name": "Ledley King",
+    "criteria": []
+  },
+  {
+    "id": "davidginola",
+    "name": "David Ginola",
+    "criteria": []
+  },
+  {
+    "id": "teddysheringham",
+    "name": "Teddy Sheringham",
+    "criteria": []
+  },
+  {
+    "id": "delealli",
+    "name": "Dele Alli",
+    "criteria": [
+      "jose_mourinho",
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "jamesmaddison",
+    "name": "James Maddison",
+    "criteria": []
+  },
+  {
+    "id": "pedroporro",
+    "name": "Pedro Porro",
+    "criteria": []
+  },
+  {
+    "id": "robbiefowler",
+    "name": "Robbie Fowler",
+    "criteria": []
+  },
+  {
+    "id": "michaelowen",
+    "name": "Michael Owen",
+    "criteria": []
+  },
+  {
+    "id": "andyrobertson",
+    "name": "Andy Robertson",
+    "criteria": []
+  },
+  {
+    "id": "danicarvajal",
+    "name": "Dani Carvajal",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "nachofernandez",
+    "name": "Nacho Fernández",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "lucasvazquez",
+    "name": "Lucas Vázquez",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "janoblak",
+    "name": "Jan Oblak",
+    "criteria": [
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "koke",
+    "name": "Koke",
+    "criteria": [
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "alexandersrloth",
+    "name": "Alexander Sørloth",
+    "criteria": [
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "diegogodin",
+    "name": "Diego Godín",
+    "criteria": [
+      "diego_simeone",
+      "inter"
+    ]
+  },
+  {
+    "id": "gabifernandez",
+    "name": "Gabi Fernández",
+    "criteria": [
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "saulniguez",
+    "name": "Saúl Ñíguez",
+    "criteria": [
+      "diego_simeone",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "yannickcarrasco",
+    "name": "Yannick Carrasco",
+    "criteria": [
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "josegimenez",
+    "name": "José Giménez",
+    "criteria": [
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "thomaspartey",
+    "name": "Thomas Partey",
+    "criteria": [
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "joaofelix",
+    "name": "João Félix",
+    "criteria": [
+      "diego_simeone",
+      "barcelona",
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "radamelfalcao",
+    "name": "Radamel Falcao",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "diego_simeone",
+      "galatasaray",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "tiagomendes",
+    "name": "Tiago Mendes",
+    "criteria": [
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "juanfrantorres",
+    "name": "Juanfran Torres",
+    "criteria": [
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "stefansavic",
+    "name": "Stefan Savić",
+    "criteria": [
+      "senol_gunes",
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "marcosllorente",
+    "name": "Marcos Llorente",
+    "criteria": [
+      "zinedine_zidane",
+      "diego_simeone",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "geoffreykondogbia",
+    "name": "Geoffrey Kondogbia",
+    "criteria": [
+      "diego_simeone",
+      "inter"
+    ]
+  },
+  {
+    "id": "ersindestanoglu",
+    "name": "Ersin Destanoğlu",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "domagojvida",
+    "name": "Domagoj Vida",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "valentinrosier",
+    "name": "Valentin Rosier",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "france"
+    ]
+  },
+  {
+    "id": "ridvanyilmaz",
+    "name": "Rıdvan Yılmaz",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "josefdesouza",
+    "name": "Josef de Souza",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "dorukhantokoz",
+    "name": "Dorukhan Toköz",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "rachidghezzal",
+    "name": "Rachid Ghezzal",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "cylelarin",
+    "name": "Cyle Larin",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "kevinnkoudou",
+    "name": "Kevin N’Koudou",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "ajdinhasic",
+    "name": "Ajdin Hasić",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "fabricensakala",
+    "name": "Fabrice N’Sakala",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "france"
+    ]
+  },
+  {
+    "id": "welinton",
+    "name": "Welinton",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "brazil"
+    ]
+  },
+  {
+    "id": "franciscomontero",
+    "name": "Francisco Montero",
+    "criteria": [
+      "sergen_yalcin",
+      "diego_simeone",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "miralempjanic",
+    "name": "Miralem Pjanić",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "barcelona",
+      "juventus"
+    ]
+  },
+  {
+    "id": "ademljajic",
+    "name": "Adem Ljajić",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "inter"
+    ]
+  },
+  {
+    "id": "alexteixeira",
+    "name": "Alex Teixeira",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "brazil"
+    ]
+  },
+  {
+    "id": "bernardmensah",
+    "name": "Bernard Mensah",
+    "criteria": [
+      "sergen_yalcin",
+      "diego_simeone",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "sachaboey",
+    "name": "Sacha Boey",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "bayern_munich",
+      "france"
+    ]
+  },
+  {
+    "id": "victornelsson",
+    "name": "Victor Nelsson",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "kaanayhan",
+    "name": "Kaan Ayhan",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "berkankutlu",
+    "name": "Berkan Kutlu",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "keremdemirbay",
+    "name": "Kerem Demirbay",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "tete",
+    "name": "Tete",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "brazil"
+    ]
+  },
+  {
+    "id": "sergiooliveira",
+    "name": "Sérgio Oliveira",
+    "criteria": [
+      "jose_mourinho",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "georgeskevinnkoudou",
+    "name": "Georges-Kévin N’Koudou",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "papisscisse",
+    "name": "Papiss Cissé",
+    "criteria": [
+      "sergen_yalcin",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "stevencaulker",
+    "name": "Steven Caulker",
+    "criteria": [
+      "jurgen_klopp",
+      "sergen_yalcin",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "anastasiosbakasetas",
+    "name": "Anastasios Bakasetas",
+    "criteria": [
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "juniorfernandes",
+    "name": "Junior Fernandes",
+    "criteria": [
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "guilherme",
+    "name": "Guilherme",
+    "criteria": [
+      "sergen_yalcin",
+      "brazil"
+    ]
+  },
+  {
+    "id": "salihucan",
+    "name": "Salih Uçan",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "lucasvillafanez",
+    "name": "Lucas Villafáñez",
+    "criteria": [
+      "sergen_yalcin",
+      "argentina"
+    ]
+  },
+  {
+    "id": "gaelclichy",
+    "name": "Gaël Clichy",
+    "criteria": [
+      "arsene_wenger",
+      "pep_guardiola",
+      "okan_buruk",
+      "turkiye",
+      "france"
+    ]
+  },
+  {
+    "id": "martinskrtel",
+    "name": "Martin Škrtel",
+    "criteria": [
+      "jurgen_klopp",
+      "okan_buruk",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "rafaeldasilva",
+    "name": "Rafael da Silva",
+    "criteria": [
+      "okan_buruk",
+      "turkiye",
+      "brazil"
+    ]
+  },
+  {
+    "id": "daviddegea",
+    "name": "David de Gea",
+    "criteria": [
+      "jose_mourinho"
+    ]
+  },
+  {
+    "id": "victorlindelof",
+    "name": "Victor Lindelöf",
+    "criteria": [
+      "jose_mourinho"
+    ]
+  },
+  {
+    "id": "ruudvannistelrooy",
+    "name": "Ruud van Nistelrooy",
+    "criteria": [
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "mariogomez",
+    "name": "Mario Gómez",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "pierrevanhooijdonk",
+    "name": "Pierre van Hooijdonk",
+    "criteria": [
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "florianwirtz",
+    "name": "Florian Wirtz",
+    "criteria": []
+  },
+  {
+    "id": "mehmet_topal",
+    "name": "Mehmet Topal",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "okan_buruk",
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "semih_senturk",
+    "name": "Semih Şentürk",
+    "criteria": [
+      "fatih_terim",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gokdeniz_karadeniz",
+    "name": "Gökdeniz Karadeniz",
+    "criteria": [
+      "fatih_terim",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mehmet_aurelio",
+    "name": "Mehmet Aurelio",
+    "criteria": [
+      "fatih_terim",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "colin_kazim_richards",
+    "name": "Colin Kazım-Richards",
+    "criteria": [
+      "fatih_terim",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alpay_ozalan",
+    "name": "Alpay Özalan",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "olcay_sahan",
+    "name": "Olcay Şahan",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "volkan_sen",
+    "name": "Volkan Şen",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "enes_unal",
+    "name": "Enes Ünal",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "yusuf_yazici",
+    "name": "Yusuf Yazıcı",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "okay_yokuslu",
+    "name": "Okay Yokuşlu",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "emre_mor",
+    "name": "Emre Mor",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "yunus_malli",
+    "name": "Yunus Mallı",
+    "criteria": [
+      "fatih_terim",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mevlut_erdinc",
+    "name": "Mevlüt Erdinç",
+    "criteria": [
+      "fatih_terim",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "francesco_toldo",
+    "name": "Francesco Toldo",
+    "criteria": [
+      "fatih_terim"
+    ]
+  },
+  {
+    "id": "yildiray_basturk",
+    "name": "Yıldıray Baştürk",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ilhan_mansiz",
+    "name": "İlhan Mansız",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "fatih_akyel",
+    "name": "Fatih Akyel",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "umit_ozat",
+    "name": "Ümit Özat",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "zeki_celik",
+    "name": "Zeki Çelik",
+    "criteria": [
+      "jose_mourinho",
+      "senol_gunes",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ozan_tufan",
+    "name": "Ozan Tufan",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ugurcan_cakir",
+    "name": "Uğurcan Çakır",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "altay_bayindir",
+    "name": "Altay Bayındır",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "halil_dervisoglu",
+    "name": "Halil Dervişoğlu",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "taylan_antalyali",
+    "name": "Taylan Antalyalı",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "fabri",
+    "name": "Fabri",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "jose_sosa",
+    "name": "José Sosa",
+    "criteria": [
+      "senol_gunes",
+      "diego_simeone",
+      "besiktas",
+      "fenerbahce",
+      "ac_milan",
+      "argentina"
+    ]
+  },
+  {
+    "id": "tomstarke",
+    "name": "Tom Starke",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "tomasujfalusi",
+    "name": "Tomas Ujfalusi",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "claudiopizarro",
+    "name": "Claudio Pizarro",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "halilaltintop",
+    "name": "Halil Altintop",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "elyasasume",
+    "name": "Elyasa Süme",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "cris",
+    "name": "Cris",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "brazil"
+    ]
+  },
+  {
+    "id": "markschwarzer",
+    "name": "Mark Schwarzer",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "sylvainarmand",
+    "name": "Sylvain Armand",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "julienescude",
+    "name": "Julien Escudé",
+    "criteria": [
+      "besiktas",
+      "france"
+    ]
+  },
+  {
+    "id": "diego",
+    "name": "Diego",
+    "criteria": [
+      "diego_simeone",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "maxwell",
+    "name": "Maxwell",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "johanelmander",
+    "name": "Johan Elmander",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "nigeldejong",
+    "name": "Nigel de Jong",
+    "criteria": [
+      "galatasaray",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "danielvanbuyten",
+    "name": "Daniel Van Buyten",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "sebastiensquillaci",
+    "name": "Sébastien Squillaci",
+    "criteria": [
+      "arsene_wenger",
+      "france"
+    ]
+  },
+  {
+    "id": "cedriccarrasso",
+    "name": "Cédric Carrasso",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "france"
+    ]
+  },
+  {
+    "id": "jeremymathieu",
+    "name": "Jérémy Mathieu",
+    "criteria": [
+      "barcelona",
+      "france"
+    ]
+  },
+  {
+    "id": "philippemexes",
+    "name": "Philippe Mexès",
+    "criteria": [
+      "ac_milan",
+      "france"
+    ]
+  },
+  {
+    "id": "ronanlecrom",
+    "name": "Ronan Le Crom",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "zoumanacamara",
+    "name": "Zoumana Camara",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "mohamedsissoko",
+    "name": "Mohamed Sissoko",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg"
+    ]
+  },
+  {
+    "id": "gokhanzan",
+    "name": "Gökhan Zan",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ademkocak",
+    "name": "Adem Kocak",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "bekirozanhas",
+    "name": "Bekir Ozan Has",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "selcuksahin",
+    "name": "Selcuk Sahin",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mehmetnas",
+    "name": "Mehmet Nas",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ibrahimtoraman",
+    "name": "Ibrahim Toraman",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "senolcan",
+    "name": "Senol Can",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "egemenkorkmaz",
+    "name": "Egemen Korkmaz",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "serkanbalci",
+    "name": "Serkan Balci",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ugurboral",
+    "name": "Ugur Boral",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "albertriera",
+    "name": "Albert Riera",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "bekirirtegun",
+    "name": "Bekir Irtegün",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "bilalkisa",
+    "name": "Bilal Kisa",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alexisruano",
+    "name": "Alexis Ruano",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "pepereina",
+    "name": "Pepe Reina",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "abdurrahmandereli",
+    "name": "Abdurrahman Dereli",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "enginbaytar",
+    "name": "Engin Baytar",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "serdarozkan",
+    "name": "Serdar Özkan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "olcanadin",
+    "name": "Olcan Adin",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "sezerozturk",
+    "name": "Sezer Öztürk",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alicamdali",
+    "name": "Ali Camdali",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "orhansam",
+    "name": "Orhan Sam",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "luizgustavo",
+    "name": "Luiz Gustavo",
+    "criteria": [
+      "fenerbahce",
+      "bayern_munich",
+      "brazil"
+    ]
+  },
+  {
+    "id": "mehmetakgun",
+    "name": "Mehmet Akgün",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mehditaouil",
+    "name": "Mehdi Taouil",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "lionelcarole",
+    "name": "Lionel Carole",
+    "criteria": [
+      "galatasaray",
+      "france"
+    ]
+  },
+  {
+    "id": "everbanega",
+    "name": "Éver Banega",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "daleyblind",
+    "name": "Daley Blind",
+    "criteria": [
+      "jose_mourinho",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "ashleyyoung",
+    "name": "Ashley Young",
+    "criteria": [
+      "jose_mourinho",
+      "inter"
+    ]
+  },
+  {
+    "id": "alex",
+    "name": "Alex",
+    "criteria": [
+      "carlo_ancelotti",
+      "fenerbahce",
+      "ac_milan",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "raulalbiol",
+    "name": "Raúl Albiol",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "fabiobilica",
+    "name": "Fábio Bilica",
+    "criteria": [
+      "okan_buruk",
+      "brazil"
+    ]
+  },
+  {
+    "id": "zydrunaskarcemarskas",
+    "name": "Zydrunas Karcemarskas",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "thomasvermaelen",
+    "name": "Thomas Vermaelen",
+    "criteria": [
+      "arsene_wenger",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "serkankirintili",
+    "name": "Serkan Kirintili",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "dante",
+    "name": "Dante",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich",
+      "brazil"
+    ]
+  },
+  {
+    "id": "borasevim",
+    "name": "Bora Sevim",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "tolgazengin",
+    "name": "Tolga Zengin",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "kevinprinceboateng",
+    "name": "Kevin-Prince Boateng",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "barcelona",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "jeremymenez",
+    "name": "Jérémy Ménez",
+    "criteria": [
+      "carlo_ancelotti",
+      "ac_milan",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "ibrahimakin",
+    "name": "Ibrahim Akin",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "felipe",
+    "name": "Felipe",
+    "criteria": [
+      "diego_simeone",
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "mehmettopuz",
+    "name": "Mehmet Topuz",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "duskotosic",
+    "name": "Dusko Tosic",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "hurriyetgucer",
+    "name": "Hürriyet Gücer",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mathieuflamini",
+    "name": "Mathieu Flamini",
+    "criteria": [
+      "arsene_wenger",
+      "ac_milan",
+      "france"
+    ]
+  },
+  {
+    "id": "hakanozmert",
+    "name": "Hakan Özmert",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hugolloris",
+    "name": "Hugo Lloris",
+    "criteria": [
+      "jose_mourinho",
+      "france"
+    ]
+  },
+  {
+    "id": "nicolasdouchez",
+    "name": "Nicolas Douchez",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "alituran",
+    "name": "Ali Turan",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alvaronegredo",
+    "name": "Álvaro Negredo",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "vagnerlove",
+    "name": "Vágner Love",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "brazil"
+    ]
+  },
+  {
+    "id": "hatembenarfa",
+    "name": "Hatem Ben Arfa",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "gokhaninler",
+    "name": "Gökhan Inler",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "marcostorari",
+    "name": "Marco Storari",
+    "criteria": [
+      "ac_milan",
+      "juventus"
+    ]
+  },
+  {
+    "id": "willycaballero",
+    "name": "Willy Caballero",
+    "criteria": [
+      "pep_guardiola",
+      "chelsea",
+      "argentina"
+    ]
+  },
+  {
+    "id": "francocangele",
+    "name": "Franco Cángele",
+    "criteria": [
+      "okan_buruk",
+      "argentina"
+    ]
+  },
+  {
+    "id": "matiassilvestre",
+    "name": "Matías Silvestre",
+    "criteria": [
+      "ac_milan",
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "ugurucar",
+    "name": "Ugur Ucar",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "filipeluis",
+    "name": "Filipe Luís",
+    "criteria": [
+      "jose_mourinho",
+      "diego_simeone",
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "alessiocerci",
+    "name": "Alessio Cerci",
+    "criteria": [
+      "diego_simeone",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "hugocampagnaro",
+    "name": "Hugo Campagnaro",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "caglarbirinci",
+    "name": "Caglar Birinci",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "lassanadiarra",
+    "name": "Lassana Diarra",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "guillaumehoarau",
+    "name": "Guillaume Hoarau",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "samuelholmen",
+    "name": "Samuel Holmén",
+    "criteria": [
+      "senol_gunes",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "salvatoresirigu",
+    "name": "Salvatore Sirigu",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg"
+    ]
+  },
+  {
+    "id": "cicinho",
+    "name": "Cicinho",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "brazil"
+    ]
+  },
+  {
+    "id": "fernandobelluschi",
+    "name": "Fernando Belluschi",
+    "criteria": [
+      "senol_gunes",
+      "argentina"
+    ]
+  },
+  {
+    "id": "lucasbiglia",
+    "name": "Lucas Biglia",
+    "criteria": [
+      "ac_milan",
+      "argentina"
+    ]
+  },
+  {
+    "id": "aboudiaby",
+    "name": "Abou Diaby",
+    "criteria": [
+      "arsene_wenger",
+      "france"
+    ]
+  },
+  {
+    "id": "daniellarsson",
+    "name": "Daniel Larsson",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "mathieubodmer",
+    "name": "Mathieu Bodmer",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "mathieudebuchy",
+    "name": "Mathieu Debuchy",
+    "criteria": [
+      "arsene_wenger",
+      "france"
+    ]
+  },
+  {
+    "id": "kevingameiro",
+    "name": "Kévin Gameiro",
+    "criteria": [
+      "carlo_ancelotti",
+      "diego_simeone",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "kikocasilla",
+    "name": "Kiko Casilla",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "garycahill",
+    "name": "Gary Cahill",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "christophejallet",
+    "name": "Christophe Jallet",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "nene",
+    "name": "Nenê",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "hasankabze",
+    "name": "Hasan Kabze",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "koksalyedek",
+    "name": "Köksal Yedek",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "yohancabaye",
+    "name": "Yohan Cabaye",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "velikavlak",
+    "name": "Veli Kavlak",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "ufukceylan",
+    "name": "Ufuk Ceylan",
+    "criteria": [
+      "fatih_terim",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "samilcinaz",
+    "name": "Samil Cinaz",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "sergioromero",
+    "name": "Sergio Romero",
+    "criteria": [
+      "jose_mourinho",
+      "argentina"
+    ]
+  },
+  {
+    "id": "mikeljohnobi",
+    "name": "Mikel John Obi",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "renatocivelli",
+    "name": "Renato Civelli",
+    "criteria": [
+      "senol_gunes",
+      "argentina"
+    ]
+  },
+  {
+    "id": "andreasbeck",
+    "name": "Andreas Beck",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "yasinoztekin",
+    "name": "Yasin Öztekin",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "kadirbekmezci",
+    "name": "Kadir Bekmezci",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "miranda",
+    "name": "Miranda",
+    "criteria": [
+      "diego_simeone",
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "sinanbolat",
+    "name": "Sinan Bolat",
+    "criteria": [
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "asmirbegovic",
+    "name": "Asmir Begovic",
+    "criteria": [
+      "jose_mourinho",
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "burhaneser",
+    "name": "Burhan Eser",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "siakatiene",
+    "name": "Siaka Tiéné",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg"
+    ]
+  },
+  {
+    "id": "hakanaslantas",
+    "name": "Hakan Aslantas",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gorkemgork",
+    "name": "Görkem Görk",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hakansoyler",
+    "name": "Hakan Söyler",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "diegolopez",
+    "name": "Diego López",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "real_madrid",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "nicklasbendtner",
+    "name": "Nicklas Bendtner",
+    "criteria": [
+      "arsene_wenger",
+      "juventus"
+    ]
+  },
+  {
+    "id": "serdartasci",
+    "name": "Serdar Tasci",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "denizyilmaz",
+    "name": "Deniz Yilmaz",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "konstantinosmitroglou",
+    "name": "Konstantinos Mitroglou",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "ibrahimkas",
+    "name": "Ibrahim Kas",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "serdarkurtulus",
+    "name": "Serdar Kurtulus",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "serdarozbayraktar",
+    "name": "Serdar Özbayraktar",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muratyildirim",
+    "name": "Murat Yildirim",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "fernandollorente",
+    "name": "Fernando Llorente",
+    "criteria": [
+      "carlo_ancelotti",
+      "juventus"
+    ]
+  },
+  {
+    "id": "nikolakalinic",
+    "name": "Nikola Kalinic",
+    "criteria": [
+      "diego_simeone",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "alanzinho",
+    "name": "Alanzinho",
+    "criteria": [
+      "senol_gunes",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ilhanparlak",
+    "name": "Ilhan Parlak",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ceyhungulselam",
+    "name": "Ceyhun Gülselam",
+    "criteria": [
+      "fatih_terim",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "danielosvaldo",
+    "name": "Daniel Osvaldo",
+    "criteria": [
+      "inter",
+      "juventus"
+    ]
+  },
+  {
+    "id": "rubinho",
+    "name": "Rubinho",
+    "criteria": [
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "aydinyilmaz",
+    "name": "Aydin Yilmaz",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ferhatoztorun",
+    "name": "Ferhat Öztorun",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "aykutakgun",
+    "name": "Aykut Akgün",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "aydinkarabulut",
+    "name": "Aydin Karabulut",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "bobo",
+    "name": "Bobô",
+    "criteria": [
+      "sergen_yalcin",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ryandonk",
+    "name": "Ryan Donk",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "jeremainlens",
+    "name": "Jeremain Lens",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "emerson",
+    "name": "Émerson",
+    "criteria": [
+      "senol_gunes",
+      "brazil"
+    ]
+  },
+  {
+    "id": "catadiaz",
+    "name": "Cata Díaz",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "rodrigopalacio",
+    "name": "Rodrigo Palacio",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "juanpablocarrizo",
+    "name": "Juan Pablo Carrizo",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "augustofernandez",
+    "name": "Augusto Fernández",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "diegocontento",
+    "name": "Diego Contento",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "mehmetekici",
+    "name": "Mehmet Ekici",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mareksapara",
+    "name": "Marek Sapara",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "joehart",
+    "name": "Joe Hart",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho"
+    ]
+  },
+  {
+    "id": "claudiobravo",
+    "name": "Claudio Bravo",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "gustavocolman",
+    "name": "Gustavo Colman",
+    "criteria": [
+      "senol_gunes",
+      "argentina"
+    ]
+  },
+  {
+    "id": "ryanbertrand",
+    "name": "Ryan Bertrand",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "alessandromatri",
+    "name": "Alessandro Matri",
+    "criteria": [
+      "ac_milan",
+      "juventus"
+    ]
+  },
+  {
+    "id": "mathieuvalbuena",
+    "name": "Mathieu Valbuena",
+    "criteria": [
+      "fenerbahce",
+      "france"
+    ]
+  },
+  {
+    "id": "lucasleiva",
+    "name": "Lucas Leiva",
+    "criteria": [
+      "jurgen_klopp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "tobyalderweireld",
+    "name": "Toby Alderweireld",
+    "criteria": [
+      "jose_mourinho",
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "clementchantome",
+    "name": "Clément Chantôme",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "omertoprak",
+    "name": "Ömer Toprak",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mauricioisla",
+    "name": "Mauricio Isla",
+    "criteria": [
+      "fenerbahce",
+      "juventus"
+    ]
+  },
+  {
+    "id": "javimartinez",
+    "name": "Javi Martínez",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "antonioadan",
+    "name": "Antonio Adán",
+    "criteria": [
+      "jose_mourinho",
+      "diego_simeone",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "guilhermesiqueira",
+    "name": "Guilherme Siqueira",
+    "criteria": [
+      "diego_simeone",
+      "brazil"
+    ]
+  },
+  {
+    "id": "sebastianrode",
+    "name": "Sebastian Rode",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "ahmetaras",
+    "name": "Ahmet Aras",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ersangulum",
+    "name": "Ersan Gülüm",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "orhantasdelen",
+    "name": "Orhan Tasdelen",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "serdaraziz",
+    "name": "Serdar Aziz",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "galatasaray",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muratduruer",
+    "name": "Murat Duruer",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ozerhurmaci",
+    "name": "Özer Hurmaci",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "loicremy",
+    "name": "Loïc Rémy",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "medhibenatia",
+    "name": "Medhi Benatia",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich",
+      "juventus"
+    ]
+  },
+  {
+    "id": "bakayetraore",
+    "name": "Bakaye Traoré",
+    "criteria": [
+      "senol_gunes",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "eraybirnican",
+    "name": "Eray Birnican",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "cenkgonen",
+    "name": "Cenk Gönen",
+    "criteria": [
+      "galatasaray",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mehmetuslu",
+    "name": "Mehmet Uslu",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "umutgundogan",
+    "name": "Umut Gündogan",
+    "criteria": [
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gregoryvanderwiel",
+    "name": "Gregory van der Wiel",
+    "criteria": [
+      "carlo_ancelotti",
+      "fenerbahce",
+      "psg"
+    ]
+  },
+  {
+    "id": "jonathanbiabiany",
+    "name": "Jonathan Biabiany",
+    "criteria": [
+      "inter",
+      "france"
+    ]
+  },
+  {
+    "id": "joelobi",
+    "name": "Joel Obi",
+    "criteria": [
+      "sergen_yalcin",
+      "inter"
+    ]
+  },
+  {
+    "id": "welliton",
+    "name": "Welliton",
+    "criteria": [
+      "sergen_yalcin",
+      "brazil"
+    ]
+  },
+  {
+    "id": "marciomossoro",
+    "name": "Márcio Mossoró",
+    "criteria": [
+      "okan_buruk",
+      "brazil"
+    ]
+  },
+  {
+    "id": "emilianoinsua",
+    "name": "Emiliano Insúa",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "aurelienchedjou",
+    "name": "Aurélien Chedjou",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "mateomusacchio",
+    "name": "Mateo Musacchio",
+    "criteria": [
+      "ac_milan",
+      "argentina"
+    ]
+  },
+  {
+    "id": "aleksandarkolarov",
+    "name": "Aleksandar Kolarov",
+    "criteria": [
+      "pep_guardiola",
+      "inter"
+    ]
+  },
+  {
+    "id": "danielsturridge",
+    "name": "Daniel Sturridge",
+    "criteria": [
+      "jurgen_klopp",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "iasminlatovlevici",
+    "name": "Iasmin Latovlevici",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "emreozkan",
+    "name": "Emre Özkan",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "erenderdiyok",
+    "name": "Eren Derdiyok",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "sercanyildirim",
+    "name": "Sercan Yildirim",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "luizadriano",
+    "name": "Luiz Adriano",
+    "criteria": [
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "georginiowijnaldum",
+    "name": "Georginio Wijnaldum",
+    "criteria": [
+      "jose_mourinho",
+      "jurgen_klopp",
+      "psg"
+    ]
+  },
+  {
+    "id": "serdarkesimal",
+    "name": "Serdar Kesimal",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "jankirchhoff",
+    "name": "Jan Kirchhoff",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "michaeleneramo",
+    "name": "Michael Eneramo",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "fabiandelph",
+    "name": "Fabian Delph",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti"
+    ]
+  },
+  {
+    "id": "korcancelikay",
+    "name": "Korcan Celikay",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "efecankaraca",
+    "name": "Efecan Karaca",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "anilkaraer",
+    "name": "Anil Karaer",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "omersismanoglu",
+    "name": "Ömer Sismanoglu",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "chicharito",
+    "name": "Chicharito",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "adilrami",
+    "name": "Adil Rami",
+    "criteria": [
+      "fenerbahce",
+      "ac_milan",
+      "france"
+    ]
+  },
+  {
+    "id": "fernando",
+    "name": "Fernando",
+    "criteria": [
+      "pep_guardiola",
+      "fatih_terim",
+      "galatasaray",
+      "brazil"
+    ]
+  },
+  {
+    "id": "mateokovacic",
+    "name": "Mateo Kovacic",
+    "criteria": [
+      "pep_guardiola",
+      "zinedine_zidane",
+      "real_madrid",
+      "inter",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "tahayalciner",
+    "name": "Taha Yalciner",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "onurayik",
+    "name": "Onur Ayik",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "patrickvanaanholt",
+    "name": "Patrick van Aanholt",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "volkanbabacan",
+    "name": "Volkan Babacan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ozgurcek",
+    "name": "Özgür Cek",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "batuhankaradeniz",
+    "name": "Batuhan Karadeniz",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gurayvural",
+    "name": "Güray Vural",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "dentinho",
+    "name": "Dentinho",
+    "criteria": [
+      "besiktas",
+      "brazil"
+    ]
+  },
+  {
+    "id": "hernanes",
+    "name": "Hernanes",
+    "criteria": [
+      "inter",
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "serginho",
+    "name": "Serginho",
+    "criteria": [
+      "okan_buruk",
+      "brazil"
+    ]
+  },
+  {
+    "id": "paulohenrique",
+    "name": "Paulo Henrique",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "brazil"
+    ]
+  },
+  {
+    "id": "tolgayarslan",
+    "name": "Tolgay Arslan",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "kadirkeles",
+    "name": "Kadir Keles",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ermankilic",
+    "name": "Erman Kilic",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "adembuyuk",
+    "name": "Adem Büyük",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "jonathan",
+    "name": "Jonathan",
+    "criteria": [
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "mariano",
+    "name": "Mariano",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "brazil"
+    ]
+  },
+  {
+    "id": "gokhansuzen",
+    "name": "Gökhan Süzen",
+    "criteria": [
+      "okan_buruk",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mahmuttekdemir",
+    "name": "Mahmut Tekdemir",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "andresantos",
+    "name": "André Santos",
+    "criteria": [
+      "arsene_wenger",
+      "brazil"
+    ]
+  },
+  {
+    "id": "giuliano",
+    "name": "Giuliano",
+    "criteria": [
+      "okan_buruk",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "holgerbadstuber",
+    "name": "Holger Badstuber",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "matteodarmian",
+    "name": "Matteo Darmian",
+    "criteria": [
+      "jose_mourinho",
+      "inter"
+    ]
+  },
+  {
+    "id": "diegoperotti",
+    "name": "Diego Perotti",
+    "criteria": [
+      "fenerbahce",
+      "argentina"
+    ]
+  },
+  {
+    "id": "douglao",
+    "name": "Douglão",
+    "criteria": [
+      "sergen_yalcin",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ramonmotta",
+    "name": "Ramon Motta",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "brazil"
+    ]
+  },
+  {
+    "id": "rhodolfo",
+    "name": "Rhodolfo",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "brazil"
+    ]
+  },
+  {
+    "id": "chico",
+    "name": "Chico",
+    "criteria": [
+      "okan_buruk",
+      "brazil"
+    ]
+  },
+  {
+    "id": "cristian",
+    "name": "Cristian",
+    "criteria": [
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "alperuludag",
+    "name": "Alper Uludağ",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hasanalikaldirim",
+    "name": "Hasan Ali Kaldırım",
+    "criteria": [
+      "okan_buruk",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "nordinamrabat",
+    "name": "Nordin Amrabat",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "giraykacar",
+    "name": "Giray Kacar",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "cristianansaldi",
+    "name": "Cristian Ansaldi",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "leonelvangioni",
+    "name": "Leonel Vangioni",
+    "criteria": [
+      "ac_milan",
+      "argentina"
+    ]
+  },
+  {
+    "id": "ferhatkiraz",
+    "name": "Ferhat Kiraz",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "onurkivrak",
+    "name": "Onur Kivrak",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gillesbinya",
+    "name": "Gilles Binya",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "morganschneiderlin",
+    "name": "Morgan Schneiderlin",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "france"
+    ]
+  },
+  {
+    "id": "sebastianrudy",
+    "name": "Sebastian Rudy",
+    "criteria": [
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "sofianefeghouli",
+    "name": "Sofiane Feghouli",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "abdulkadirkayali",
+    "name": "Abdülkadir Kayali",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "furkanozcal",
+    "name": "Furkan Özcal",
+    "criteria": [
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "daniabalo",
+    "name": "Dani Abalo",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "andreschurrle",
+    "name": "André Schürrle",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "mustafapektemek",
+    "name": "Mustafa Pektemek",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "turgutsahin",
+    "name": "Turgut Sahin",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ibrahimozturk",
+    "name": "Ibrahim Öztürk",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "korayarslan",
+    "name": "Koray Arslan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "birolhikmet",
+    "name": "Birol Hikmet",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "zulkufozer",
+    "name": "Zülküf Özer",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muhammedildiz",
+    "name": "Muhammed Ildiz",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "asierillarramendi",
+    "name": "Asier Illarramendi",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "victormoses",
+    "name": "Victor Moses",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "inter",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "erenalbayrak",
+    "name": "Eren Albayrak",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "emregural",
+    "name": "Emre Güral",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "yannmvila",
+    "name": "Yann M'Vila",
+    "criteria": [
+      "inter",
+      "france"
+    ]
+  },
+  {
+    "id": "garymedel",
+    "name": "Gary Medel",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "inter"
+    ]
+  },
+  {
+    "id": "josecallejon",
+    "name": "José Callejón",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "jemkaracan",
+    "name": "Jem Karacan",
+    "criteria": [
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "rafael",
+    "name": "Rafael",
+    "criteria": [
+      "okan_buruk",
+      "brazil"
+    ]
+  },
+  {
+    "id": "victorruiz",
+    "name": "Víctor Ruiz",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "yektakurtulus",
+    "name": "Yekta Kurtulus",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "kwadwoasamoah",
+    "name": "Kwadwo Asamoah",
+    "criteria": [
+      "inter",
+      "juventus"
+    ]
+  },
+  {
+    "id": "mehmetakyuz",
+    "name": "Mehmet Akyüz",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "oriolromeu",
+    "name": "Oriol Romeu",
+    "criteria": [
+      "barcelona",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "volkanyilmaz",
+    "name": "Volkan Yilmaz",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mugdatcelik",
+    "name": "Mugdat Celik",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "cenkahmetalkilic",
+    "name": "Cenk Ahmet Alkilic",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "martinmontoya",
+    "name": "Martín Montoya",
+    "criteria": [
+      "barcelona",
+      "inter"
+    ]
+  },
+  {
+    "id": "denizaslan",
+    "name": "Deniz Aslan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "josue",
+    "name": "Josué",
+    "criteria": [
+      "senol_gunes",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "davidospina",
+    "name": "David Ospina",
+    "criteria": [
+      "arsene_wenger",
+      "carlo_ancelotti"
+    ]
+  },
+  {
+    "id": "aatifchahechouhe",
+    "name": "Aatif Chahechouhe",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "stevennzonzi",
+    "name": "Steven Nzonzi",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "france"
+    ]
+  },
+  {
+    "id": "souza",
+    "name": "Souza",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ismailkoybasi",
+    "name": "İsmail Köybaşı",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "tarikcamdal",
+    "name": "Tarik Camdal",
+    "criteria": [
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "franciscoquelin",
+    "name": "Francis Coquelin",
+    "criteria": [
+      "arsene_wenger",
+      "france"
+    ]
+  },
+  {
+    "id": "nicogaitan",
+    "name": "Nico Gaitán",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "simevrsaljko",
+    "name": "Sime Vrsaljko",
+    "criteria": [
+      "diego_simeone",
+      "inter"
+    ]
+  },
+  {
+    "id": "ricardoalvarez",
+    "name": "Ricardo Álvarez",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "mustafayumlu",
+    "name": "Mustafa Yumlu",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "laurentkoscielny",
+    "name": "Laurent Koscielny",
+    "criteria": [
+      "arsene_wenger",
+      "france"
+    ]
+  },
+  {
+    "id": "aykutceviker",
+    "name": "Aykut Ceviker",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ozgurozkaya",
+    "name": "Özgür Özkaya",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alperkalemci",
+    "name": "Alper Kalemci",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ozanipek",
+    "name": "Ozan Ipek",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "emrecolak",
+    "name": "Emre Çolak",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "baiano",
+    "name": "Baiano",
+    "criteria": [
+      "sergen_yalcin",
+      "brazil"
+    ]
+  },
+  {
+    "id": "musayilmazer",
+    "name": "Musa Yilmazer",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gabriel",
+    "name": "Gabriel",
+    "criteria": [
+      "carlo_ancelotti",
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "yutonagatomo",
+    "name": "Yuto Nagatomo",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "inter"
+    ]
+  },
+  {
+    "id": "alexsandro",
+    "name": "Alex Sandro",
+    "criteria": [
+      "carlo_ancelotti",
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "serdardursun",
+    "name": "Serdar Dursun",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "jimmydurmaz",
+    "name": "Jimmy Durmaz",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "joselu",
+    "name": "Joselu",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "abdullahdurak",
+    "name": "Abdullah Durak",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "noyanoz",
+    "name": "Noyan Öz",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muhammetdemir",
+    "name": "Muhammet Demir",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "fernandao",
+    "name": "Fernandão",
+    "criteria": [
+      "senol_gunes",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "hakanarslan",
+    "name": "Hakan Arslan",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "haruntekin",
+    "name": "Harun Tekin",
+    "criteria": [
+      "senol_gunes",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "soneraydogdu",
+    "name": "Soner Aydoğdu",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "johnboye",
+    "name": "John Boye",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "erayiscan",
+    "name": "Eray Iscan",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "veyselsari",
+    "name": "Veysel Sarı",
+    "criteria": [
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "rubenbotta",
+    "name": "Rubén Botta",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "mattiadesciglio",
+    "name": "Mattia De Sciglio",
+    "criteria": [
+      "ac_milan",
+      "juventus"
+    ]
+  },
+  {
+    "id": "alexfernandez",
+    "name": "Álex Fernández",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "eliaquimmangala",
+    "name": "Eliaquim Mangala",
+    "criteria": [
+      "pep_guardiola",
+      "france"
+    ]
+  },
+  {
+    "id": "yigitincedemir",
+    "name": "Yigit Incedemir",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "musacagiran",
+    "name": "Musa Çağıran",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "joshuaking",
+    "name": "Joshua King",
+    "criteria": [
+      "carlo_ancelotti",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "jesusfernandez",
+    "name": "Jesús Fernández",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "denysboyko",
+    "name": "Denys Boyko",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "ertugrultaskiran",
+    "name": "Ertuğrul Taşkıran",
+    "criteria": [
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "barisyardimci",
+    "name": "Baris Yardimci",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "kalidoukoulibaly",
+    "name": "Kalidou Koulibaly",
+    "criteria": [
+      "carlo_ancelotti",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "josuhaguilavogui",
+    "name": "Josuha Guilavogui",
+    "criteria": [
+      "diego_simeone",
+      "france"
+    ]
+  },
+  {
+    "id": "alexandrelacazette",
+    "name": "Alexandre Lacazette",
+    "criteria": [
+      "arsene_wenger",
+      "france"
+    ]
+  },
+  {
+    "id": "alexandreletellier",
+    "name": "Alexandre Letellier",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "tolgacigerci",
+    "name": "Tolga Cigerci",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "stephanelshaarawy",
+    "name": "Stephan El Shaarawy",
+    "criteria": [
+      "jose_mourinho",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "ricostrieder",
+    "name": "Rico Strieder",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "taskincalis",
+    "name": "Taskin Calis",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mustafaakbas",
+    "name": "Mustafa Akbas",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "zekiyavru",
+    "name": "Zeki Yavru",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "denischeryshev",
+    "name": "Denis Cheryshev",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "serdargurler",
+    "name": "Serdar Gürler",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alperpotuk",
+    "name": "Alper Potuk",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "anderherrera",
+    "name": "Ander Herrera",
+    "criteria": [
+      "jose_mourinho",
+      "psg"
+    ]
+  },
+  {
+    "id": "guillermoburdisso",
+    "name": "Guillermo Burdisso",
+    "criteria": [
+      "galatasaray",
+      "argentina"
+    ]
+  },
+  {
+    "id": "recepniyaz",
+    "name": "Recep Niyaz",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "enzozidane",
+    "name": "Enzo Zidane",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid",
+      "france"
+    ]
+  },
+  {
+    "id": "dodo",
+    "name": "Dodô",
+    "criteria": [
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "edinvisca",
+    "name": "Edin Visca",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk"
+    ]
+  },
+  {
+    "id": "harisseferovic",
+    "name": "Haris Seferovic",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "orhangulle",
+    "name": "Orhan Gülle",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "omeralisahiner",
+    "name": "Ömer Ali Şahiner",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "eriklamela",
+    "name": "Erik Lamela",
+    "criteria": [
+      "jose_mourinho",
+      "argentina"
+    ]
+  },
+  {
+    "id": "neto",
+    "name": "Neto",
+    "criteria": [
+      "barcelona",
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "robertopereyra",
+    "name": "Roberto Pereyra",
+    "criteria": [
+      "juventus",
+      "argentina"
+    ]
+  },
+  {
+    "id": "marcosalonso",
+    "name": "Marcos Alonso",
+    "criteria": [
+      "barcelona",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "johnchibuike",
+    "name": "John Chibuike",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "joaovitor",
+    "name": "João Vitor",
+    "criteria": [
+      "okan_buruk",
+      "brazil"
+    ]
+  },
+  {
+    "id": "danynounkeu",
+    "name": "Dany Nounkeu",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "bekiryilmaz",
+    "name": "Bekir Yilmaz",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gunayguvenc",
+    "name": "Günay Güvenç",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "galatasaray",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ademalkasi",
+    "name": "Adem Alkasi",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "sakibaytac",
+    "name": "Sakib Aytac",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "kemaltokak",
+    "name": "Kemal Tokak",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "koraygunter",
+    "name": "Koray Günter",
+    "criteria": [
+      "jurgen_klopp",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "omerbayram",
+    "name": "Ömer Bayram",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "younesbelhanda",
+    "name": "Younès Belhanda",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "leonardospinazzola",
+    "name": "Leonardo Spinazzola",
+    "criteria": [
+      "jose_mourinho",
+      "juventus"
+    ]
+  },
+  {
+    "id": "tolgaunlu",
+    "name": "Tolga Ünlü",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mitchellweiser",
+    "name": "Mitchell Weiser",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "kenankaraman",
+    "name": "Kenan Karaman",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alphonseareola",
+    "name": "Alphonse Areola",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "omarelabdellaoui",
+    "name": "Omar Elabdellaoui",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "juanjesus",
+    "name": "Juan Jesus",
+    "criteria": [
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "djakaridjakone",
+    "name": "Djakaridja Koné",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "robinyalcin",
+    "name": "Robin Yalçın",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "arasozbiliz",
+    "name": "Aras Özbiliz",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "lisandrolopez",
+    "name": "Lisandro López",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "lukasraeder",
+    "name": "Lukas Raeder",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "volkanfindikli",
+    "name": "Volkan Findikli",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "allan",
+    "name": "Allan",
+    "criteria": [
+      "carlo_ancelotti",
+      "brazil"
+    ]
+  },
+  {
+    "id": "samuelumtiti",
+    "name": "Samuel Umtiti",
+    "criteria": [
+      "barcelona",
+      "france"
+    ]
+  },
+  {
+    "id": "lucasdigne",
+    "name": "Lucas Digne",
+    "criteria": [
+      "carlo_ancelotti",
+      "barcelona",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "layvinkurzawa",
+    "name": "Layvin Kurzawa",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "kevinmalcuit",
+    "name": "Kévin Malcuit",
+    "criteria": [
+      "carlo_ancelotti",
+      "france"
+    ]
+  },
+  {
+    "id": "juanbernat",
+    "name": "Juan Bernat",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich",
+      "psg"
+    ]
+  },
+  {
+    "id": "cedricbakambu",
+    "name": "Cédric Bakambu",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "benjaminstambouli",
+    "name": "Benjamin Stambouli",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "yayasanogo",
+    "name": "Yaya Sanogo",
+    "criteria": [
+      "arsene_wenger",
+      "france"
+    ]
+  },
+  {
+    "id": "nathanredmond",
+    "name": "Nathan Redmond",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "gerarddeulofeu",
+    "name": "Gerard Deulofeu",
+    "criteria": [
+      "barcelona",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "alexandrumaxim",
+    "name": "Alexandru Maxim",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "alessandroflorenzi",
+    "name": "Alessandro Florenzi",
+    "criteria": [
+      "ac_milan",
+      "psg"
+    ]
+  },
+  {
+    "id": "francescoacerbi",
+    "name": "Francesco Acerbi",
+    "criteria": [
+      "ac_milan",
+      "inter"
+    ]
+  },
+  {
+    "id": "jeisonmurillo",
+    "name": "Jeison Murillo",
+    "criteria": [
+      "barcelona",
+      "inter"
+    ]
+  },
+  {
+    "id": "bertrandtraore",
+    "name": "Bertrand Traoré",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "mustafadurak",
+    "name": "Mustafa Durak",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "jese",
+    "name": "Jesé",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "psg"
+    ]
+  },
+  {
+    "id": "fredrikmidtsj",
+    "name": "Fredrik Midtsjø",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "jonassvensson",
+    "name": "Jonas Svensson",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "erentozlu",
+    "name": "Eren Tozlu",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hasanturk",
+    "name": "Hasan Türk",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "azizbehich",
+    "name": "Aziz Behich",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk"
+    ]
+  },
+  {
+    "id": "martinlinnes",
+    "name": "Martin Linnes",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "marcal",
+    "name": "Marçal",
+    "criteria": [
+      "sergen_yalcin",
+      "brazil"
+    ]
+  },
+  {
+    "id": "alpaslanozturk",
+    "name": "Alpaslan Öztürk",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "danielcarvajal",
+    "name": "Daniel Carvajal",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "bruma",
+    "name": "Bruma",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "galatasaray",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "omarmascarell",
+    "name": "Omar Mascarell",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "fernandoboldrin",
+    "name": "Fernando Boldrin",
+    "criteria": [
+      "okan_buruk",
+      "brazil"
+    ]
+  },
+  {
+    "id": "haydaryilmaz",
+    "name": "Haydar Yilmaz",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "danilo",
+    "name": "Danilo",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "kerimfrei",
+    "name": "Kerim Frei",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ernestassetkus",
+    "name": "Ernestas Setkus",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin"
+    ]
+  },
+  {
+    "id": "marcovanginkel",
+    "name": "Marco van Ginkel",
+    "criteria": [
+      "jose_mourinho",
+      "ac_milan",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "nicolasisimatmirin",
+    "name": "Nicolas Isimat-Mirin",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "france"
+    ]
+  },
+  {
+    "id": "abdoulaydiaby",
+    "name": "Abdoulay Diaby",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "korayaltinay",
+    "name": "Koray Altinay",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "tomaskalas",
+    "name": "Tomas Kalas",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "naldo",
+    "name": "Naldo",
+    "criteria": [
+      "sergen_yalcin",
+      "brazil"
+    ]
+  },
+  {
+    "id": "atincnukan",
+    "name": "Atinc Nukan",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "joaomario",
+    "name": "João Mário",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "inter"
+    ]
+  },
+  {
+    "id": "vitorhugo",
+    "name": "Vitor Hugo",
+    "criteria": [
+      "fatih_terim",
+      "brazil"
+    ]
+  },
+  {
+    "id": "nurifatihaydin",
+    "name": "Nuri Fatih Aydin",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "onurbulut",
+    "name": "Onur Bulut",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "nazimsangare",
+    "name": "Nazım Sangaré",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "selimay",
+    "name": "Selim Ay",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "benjaminmendy",
+    "name": "Benjamin Mendy",
+    "criteria": [
+      "pep_guardiola",
+      "france"
+    ]
+  },
+  {
+    "id": "kurtzouma",
+    "name": "Kurt Zouma",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "canerosmanpasa",
+    "name": "Caner Osmanpaşa",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "erdoganyesilyurt",
+    "name": "Erdoğan Yeşilyurt",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "yllisallahi",
+    "name": "Ylli Sallahi",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "aytackara",
+    "name": "Aytaç Kara",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "kubilaysonmez",
+    "name": "Kubilay Sönmez",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "filipkostic",
+    "name": "Filip Kostić",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "juventus"
+    ]
+  },
+  {
+    "id": "juliangreen",
+    "name": "Julian Green",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "djibrilsidibe",
+    "name": "Djibril Sidibé",
+    "criteria": [
+      "carlo_ancelotti",
+      "france"
+    ]
+  },
+  {
+    "id": "rauldetomas",
+    "name": "Raúl de Tomás",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "jordanveretout",
+    "name": "Jordan Veretout",
+    "criteria": [
+      "jose_mourinho",
+      "france"
+    ]
+  },
+  {
+    "id": "jeanchristophebahebeck",
+    "name": "Jean-Christophe Bahebeck",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "soualihomeite",
+    "name": "Soualiho Meïté",
+    "criteria": [
+      "ac_milan",
+      "france"
+    ]
+  },
+  {
+    "id": "joserodriguez",
+    "name": "José Rodríguez",
+    "criteria": [
+      "jose_mourinho",
+      "galatasaray",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "erkankas",
+    "name": "Erkan Kas",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "niklassule",
+    "name": "Niklas Süle",
+    "criteria": [
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "pierreemileh_jbjerg",
+    "name": "Pierre-Emile Højbjerg",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "memphisdepay",
+    "name": "Memphis Depay",
+    "criteria": [
+      "jose_mourinho",
+      "diego_simeone",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "senerozbayrakli",
+    "name": "Şener Özbayraklı",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "galatasaray",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muammeryildirim",
+    "name": "Muammer Yıldırım",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "orhanovacikli",
+    "name": "Orhan Ovacikli",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "sinankurt",
+    "name": "Sinan Kurt",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "ziyaerdal",
+    "name": "Ziya Erdal",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "garryrodrigues",
+    "name": "Garry Rodrigues",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "mariolemina",
+    "name": "Mario Lemina",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "juventus"
+    ]
+  },
+  {
+    "id": "alexandermilosevic",
+    "name": "Alexander Milosevic",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "princegouano",
+    "name": "Prince Gouano",
+    "criteria": [
+      "sergen_yalcin",
+      "france"
+    ]
+  },
+  {
+    "id": "mattdoherty",
+    "name": "Matt Doherty",
+    "criteria": [
+      "jose_mourinho",
+      "diego_simeone"
+    ]
+  },
+  {
+    "id": "fernandopacheco",
+    "name": "Fernando Pacheco",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "muhammeddemirci",
+    "name": "Muhammed Demirci",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "omarcolley",
+    "name": "Omar Colley",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "bernard",
+    "name": "Bernard",
+    "criteria": [
+      "fatih_terim",
+      "carlo_ancelotti",
+      "brazil"
+    ]
+  },
+  {
+    "id": "heltonleite",
+    "name": "Helton Leite",
+    "criteria": [
+      "sergen_yalcin",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ericdier",
+    "name": "Eric Dier",
+    "criteria": [
+      "jose_mourinho",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "rodrigoely",
+    "name": "Rodrigo Ely",
+    "criteria": [
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "berkunsal",
+    "name": "Berk Ünsal",
+    "criteria": [
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "beykansimsek",
+    "name": "Beykan Simsek",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "sadikciftpinar",
+    "name": "Sadık Çiftpınar",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "lucaspiazon",
+    "name": "Lucas Piazón",
+    "criteria": [
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "erayataseven",
+    "name": "Eray Ataseven",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "salihdursun",
+    "name": "Salih Dursun",
+    "criteria": [
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "emrahbassan",
+    "name": "Emrah Başsan",
+    "criteria": [
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "florinandone",
+    "name": "Florin Andone",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "nathanake",
+    "name": "Nathan Aké",
+    "criteria": [
+      "pep_guardiola",
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "jeanmichaelseri",
+    "name": "Jean Michaël Seri",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "lukasgortler",
+    "name": "Lukas Görtler",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "kadirari",
+    "name": "Kadir Ari",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "piotrzielinski",
+    "name": "Piotr Zielinski",
+    "criteria": [
+      "carlo_ancelotti",
+      "inter"
+    ]
+  },
+  {
+    "id": "antoineconte",
+    "name": "Antoine Conte",
+    "criteria": [
+      "carlo_ancelotti",
+      "psg"
+    ]
+  },
+  {
+    "id": "wallaceoliveira",
+    "name": "Wallace Oliveira",
+    "criteria": [
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ahmetcalik",
+    "name": "Ahmet Calik",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "tiemouebakayoko",
+    "name": "Tiemoué Bakayoko",
+    "criteria": [
+      "ac_milan",
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "anthonymartial",
+    "name": "Anthony Martial",
+    "criteria": [
+      "jose_mourinho",
+      "france"
+    ]
+  },
+  {
+    "id": "clementlenglet",
+    "name": "Clément Lenglet",
+    "criteria": [
+      "diego_simeone",
+      "barcelona",
+      "france"
+    ]
+  },
+  {
+    "id": "hervinongenda",
+    "name": "Hervin Ongenda",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "umitkurt",
+    "name": "Ümit Kurt",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "tayfurbingol",
+    "name": "Tayfur Bingöl",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "enzoroco",
+    "name": "Enzo Roco",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "anterebic",
+    "name": "Ante Rebić",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "lucasocampos",
+    "name": "Lucas Ocampos",
+    "criteria": [
+      "ac_milan",
+      "argentina"
+    ]
+  },
+  {
+    "id": "corentintolisso",
+    "name": "Corentin Tolisso",
+    "criteria": [
+      "carlo_ancelotti",
+      "bayern_munich",
+      "france"
+    ]
+  },
+  {
+    "id": "emreozturk",
+    "name": "Emre Öztürk",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hectorbellerin",
+    "name": "Héctor Bellerín",
+    "criteria": [
+      "arsene_wenger",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "arkadiuszmilik",
+    "name": "Arkadiusz Milik",
+    "criteria": [
+      "carlo_ancelotti",
+      "juventus"
+    ]
+  },
+  {
+    "id": "kepaarrizabalaga",
+    "name": "Kepa Arrizabalaga",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "gianlucagaudino",
+    "name": "Gianluca Gaudino",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "paulogazzaniga",
+    "name": "Paulo Gazzaniga",
+    "criteria": [
+      "jose_mourinho",
+      "argentina"
+    ]
+  },
+  {
+    "id": "sinangumus",
+    "name": "Sinan Gümüş",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "andreaschristensen",
+    "name": "Andreas Christensen",
+    "criteria": [
+      "jose_mourinho",
+      "barcelona",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "johnswift",
+    "name": "John Swift",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "lewisbaker",
+    "name": "Lewis Baker",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "bryancristante",
+    "name": "Bryan Cristante",
+    "criteria": [
+      "jose_mourinho",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "ethempulgir",
+    "name": "Ethem Pülgir",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "tylerboyd",
+    "name": "Tyler Boyd",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "milanskriniar",
+    "name": "Milan Škriniar",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "inter",
+      "psg"
+    ]
+  },
+  {
+    "id": "xaviquintilla",
+    "name": "Xavi Quintillà",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "ibrahimserdaraydin",
+    "name": "Ibrahim Serdar Aydin",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "okankocuk",
+    "name": "Okan Kocuk",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "romainsaiss",
+    "name": "Romain Saïss",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "emretasdemir",
+    "name": "Emre Taşdemir",
+    "criteria": [
+      "fatih_terim",
+      "senol_gunes",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "thomaslemar",
+    "name": "Thomas Lemar",
+    "criteria": [
+      "diego_simeone",
+      "france"
+    ]
+  },
+  {
+    "id": "matejmitrovic",
+    "name": "Matej Mitrovic",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "gustavohenrique",
+    "name": "Gustavo Henrique",
+    "criteria": [
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "emrekilinc",
+    "name": "Emre Kılınç",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mucahitatalay",
+    "name": "Mücahit Atalay",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "fatihozturk",
+    "name": "Fatih Öztürk",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "willianarao",
+    "name": "Willian Arão",
+    "criteria": [
+      "fatih_terim",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "badoundiaye",
+    "name": "Badou Ndiaye",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "berkyildiz",
+    "name": "Berk Yildiz",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "danielamartey",
+    "name": "Daniel Amartey",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "lucianovietto",
+    "name": "Luciano Vietto",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "sinankurumus",
+    "name": "Sinan Kurumus",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "jeremieboga",
+    "name": "Jérémie Boga",
+    "criteria": [
+      "juventus",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "batuhanaltintas",
+    "name": "Batuhan Altintas",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "vedatbora",
+    "name": "Vedat Bora",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "denizturuc",
+    "name": "Deniz Türüç",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "emrenefiz",
+    "name": "Emre Nefiz",
+    "criteria": [
+      "okan_buruk",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "lucassilva",
+    "name": "Lucas Silva",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid",
+      "brazil"
+    ]
+  },
+  {
+    "id": "douglassantos",
+    "name": "Douglas Santos",
+    "criteria": [
+      "carlo_ancelotti",
+      "brazil"
+    ]
+  },
+  {
+    "id": "andregomes",
+    "name": "André Gomes",
+    "criteria": [
+      "carlo_ancelotti",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "bugracagiran",
+    "name": "Bugra Cagiran",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "furkansoyalp",
+    "name": "Furkan Soyalp",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "leobaptistao",
+    "name": "Léo Baptistão",
+    "criteria": [
+      "diego_simeone",
+      "brazil"
+    ]
+  },
+  {
+    "id": "hasanayaroglu",
+    "name": "Hasan Ayaroglu",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gokhanakkan",
+    "name": "Gökhan Akkan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "abdulrahmanbaba",
+    "name": "Abdul Rahman Baba",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "marianodiaz",
+    "name": "Mariano Díaz",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "alenhalilovic",
+    "name": "Alen Halilovic",
+    "criteria": [
+      "barcelona",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "ahmedildiz",
+    "name": "Ahmed Ildız",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "joaquincorrea",
+    "name": "Joaquín Correa",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "abuda",
+    "name": "Abuda",
+    "criteria": [
+      "sergen_yalcin",
+      "brazil"
+    ]
+  },
+  {
+    "id": "serhatkot",
+    "name": "Serhat Kot",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "woutweghorst",
+    "name": "Wout Weghorst",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "moussadembele",
+    "name": "Moussa Dembélé",
+    "criteria": [
+      "diego_simeone",
+      "france"
+    ]
+  },
+  {
+    "id": "nelsonsemedo",
+    "name": "Nélson Semedo",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "milospantovic",
+    "name": "Milos Pantovic",
+    "criteria": [
+      "pep_guardiola",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "orkancinar",
+    "name": "Orkan Cinar",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "leodubois",
+    "name": "Léo Dubois",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "france"
+    ]
+  },
+  {
+    "id": "axelwerner",
+    "name": "Axel Werner",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "przemyslawfrankowski",
+    "name": "Przemyslaw Frankowski",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "matiaskranevitter",
+    "name": "Matías Kranevitter",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "ufukakyol",
+    "name": "Ufuk Akyol",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "vaclavcerny",
+    "name": "Vaclav Cerny",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "juanmusso",
+    "name": "Juan Musso",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "alexiwobi",
+    "name": "Alex Iwobi",
+    "criteria": [
+      "arsene_wenger",
+      "carlo_ancelotti"
+    ]
+  },
+  {
+    "id": "gabrielbarbosa",
+    "name": "Gabriel Barbosa",
+    "criteria": [
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "izzybrown",
+    "name": "Izzy Brown",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "diegollorente",
+    "name": "Diego Llorente",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "rubenyanez",
+    "name": "Rubén Yáñez",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "ahmetsahbaz",
+    "name": "Ahmet Sahbaz",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ogulcancaglayan",
+    "name": "Oğulcan Çağlayan",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "umutnayir",
+    "name": "Umut Nayir",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "berkayozcan",
+    "name": "Berkay Özcan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alexanderdjiku",
+    "name": "Alexander Djiku",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "ertugrulersoy",
+    "name": "Ertuğrul Ersoy",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "samedkarakoc",
+    "name": "Samed Karakoc",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ahmethankose",
+    "name": "Ahmethan Köse",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "volkanpala",
+    "name": "Volkan Pala",
+    "criteria": [
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "pablomaffeo",
+    "name": "Pablo Maffeo",
+    "criteria": [
+      "pep_guardiola",
+      "argentina"
+    ]
+  },
+  {
+    "id": "jesusvallejo",
+    "name": "Jesús Vallejo",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "serhanyilmaz",
+    "name": "Serhan Yilmaz",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alvaromedran",
+    "name": "Álvaro Medrán",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "alextelles",
+    "name": "Alex Telles",
+    "criteria": [
+      "galatasaray",
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "deandreyedlin",
+    "name": "DeAndre Yedlin",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "vedatmuriqi",
+    "name": "Vedat Muriqi",
+    "criteria": [
+      "okan_buruk",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "emilaudero",
+    "name": "Emil Audero",
+    "criteria": [
+      "inter",
+      "juventus"
+    ]
+  },
+  {
+    "id": "lukajovic",
+    "name": "Luka Jović",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "gokhansazdagi",
+    "name": "Gökhan Sazdağı",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "renatosanches",
+    "name": "Renato Sanches",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "bayern_munich",
+      "psg"
+    ]
+  },
+  {
+    "id": "tosinadarabioyo",
+    "name": "Tosin Adarabioyo",
+    "criteria": [
+      "pep_guardiola",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "dominicsolanke",
+    "name": "Dominic Solanke",
+    "criteria": [
+      "jose_mourinho",
+      "jurgen_klopp",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "umutbozok",
+    "name": "Umut Bozok",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "radekrunic",
+    "name": "Rade Krunic",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "christianluyindama",
+    "name": "Christian Luyindama",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "sebastianpalacios",
+    "name": "Sebastián Palacios",
+    "criteria": [
+      "fatih_terim",
+      "argentina"
+    ]
+  },
+  {
+    "id": "jeankevinaugustin",
+    "name": "Jean-Kévin Augustin",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "manuellocatelli",
+    "name": "Manuel Locatelli",
+    "criteria": [
+      "ac_milan",
+      "juventus"
+    ]
+  },
+  {
+    "id": "mertiliman",
+    "name": "Mert Iliman",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "lucasontivero",
+    "name": "Lucas Ontivero",
+    "criteria": [
+      "galatasaray",
+      "argentina"
+    ]
+  },
+  {
+    "id": "mbayediagne",
+    "name": "Mbaye Diagne",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "marlon",
+    "name": "Marlon",
+    "criteria": [
+      "barcelona",
+      "brazil"
+    ]
+  },
+  {
+    "id": "wilfredndidi",
+    "name": "Wilfred Ndidi",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "furkanyaman",
+    "name": "Furkan Yaman",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "felixuduokhai",
+    "name": "Felix Uduokhai",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "emreakbaba",
+    "name": "Emre Akbaba",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ryankent",
+    "name": "Ryan Kent",
+    "criteria": [
+      "jose_mourinho",
+      "jurgen_klopp",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "alvaroodriozola",
+    "name": "Álvaro Odriozola",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "kenedy",
+    "name": "Kenedy",
+    "criteria": [
+      "jose_mourinho",
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "lucashernandez",
+    "name": "Lucas Hernández",
+    "criteria": [
+      "diego_simeone",
+      "bayern_munich",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "javimunoz",
+    "name": "Javi Muñoz",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "luismiquezada",
+    "name": "Luismi Quezada",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "sergioreguilon",
+    "name": "Sergio Reguilón",
+    "criteria": [
+      "jose_mourinho",
+      "zinedine_zidane",
+      "diego_simeone",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "ismailcipe",
+    "name": "Ismail Cipe",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muhammedakarslan",
+    "name": "Muhammed Akarslan",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ramazancivelek",
+    "name": "Ramazan Civelek",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "metedemir",
+    "name": "Mete Demir",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "carlesperez",
+    "name": "Carles Pérez",
+    "criteria": [
+      "jose_mourinho",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "inakipena",
+    "name": "Iñaki Peña",
+    "criteria": [
+      "galatasaray",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "lucazidane",
+    "name": "Luca Zidane",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "manuelakanji",
+    "name": "Manuel Akanji",
+    "criteria": [
+      "pep_guardiola",
+      "inter"
+    ]
+  },
+  {
+    "id": "marccucurella",
+    "name": "Marc Cucurella",
+    "criteria": [
+      "barcelona",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "oscarrodriguez",
+    "name": "Óscar Rodríguez",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "ainsleymaitlandniles",
+    "name": "Ainsley Maitland-Niles",
+    "criteria": [
+      "arsene_wenger",
+      "jose_mourinho"
+    ]
+  },
+  {
+    "id": "tarikcetin",
+    "name": "Tarık Çetin",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ericbailly",
+    "name": "Eric Bailly",
+    "criteria": [
+      "jose_mourinho",
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "muhammedalidogan",
+    "name": "Muhammed Ali Dogan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "samadekugbe",
+    "name": "Sam Adekugbe",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "yerrymina",
+    "name": "Yerry Mina",
+    "criteria": [
+      "carlo_ancelotti",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "ozerozdemir",
+    "name": "Özer Özdemir",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alvarotejero",
+    "name": "Álvaro Tejero",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "ferlandmendy",
+    "name": "Ferland Mendy",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "france"
+    ]
+  },
+  {
+    "id": "milotrashica",
+    "name": "Milot Rashica",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "melihokutan",
+    "name": "Melih Okutan",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "amirhadziahmetovic",
+    "name": "Amir Hadziahmetovic",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "cagatayceken",
+    "name": "Cagatay Ceken",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "sametakaydin",
+    "name": "Samet Akaydin",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alexandrucicaldau",
+    "name": "Alexandru Cicâldău",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "borjamayoral",
+    "name": "Borja Mayoral",
+    "criteria": [
+      "jose_mourinho",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "oktayaykurt",
+    "name": "Oktay Aykurt",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "uygarzeybek",
+    "name": "Uygar Zeybek",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "merthakanyandas",
+    "name": "Mert Hakan Yandaş",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "erolalkan",
+    "name": "Erol Alkan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muhammedakyildiz",
+    "name": "Muhammed Akyildiz",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "leoduarte",
+    "name": "Léo Duarte",
+    "criteria": [
+      "okan_buruk",
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "dalbert",
+    "name": "Dalbert",
+    "criteria": [
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "brahimdiaz",
+    "name": "Brahim Díaz",
+    "criteria": [
+      "pep_guardiola",
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "yigithanguveli",
+    "name": "Yigithan Güveli",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "fatihciplak",
+    "name": "Fatih Ciplak",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "daniceballos",
+    "name": "Dani Ceballos",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "irfancanegribayat",
+    "name": "İrfan Can Eğribayat",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "aitorcantalapiedra",
+    "name": "Aitor Cantalapiedra",
+    "criteria": [
+      "fatih_terim",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "jonathanikone",
+    "name": "Jonathan Ikoné",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "yannkaramoh",
+    "name": "Yann Karamoh",
+    "criteria": [
+      "inter",
+      "france"
+    ]
+  },
+  {
+    "id": "jeffreineadelaide",
+    "name": "Jeff Reine-Adélaïde",
+    "criteria": [
+      "arsene_wenger",
+      "france"
+    ]
+  },
+  {
+    "id": "diegocarlos",
+    "name": "Diego Carlos",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ataberkdadakdeniz",
+    "name": "Ataberk Dadakdeniz",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "deniszakaria",
+    "name": "Denis Zakaria",
+    "criteria": [
+      "juventus",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "celilyuksel",
+    "name": "Celil Yüksel",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "fabianbenko",
+    "name": "Fabian Benko",
+    "criteria": [
+      "carlo_ancelotti",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "fatihaksoy",
+    "name": "Fatih Aksoy",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muhammetarslantas",
+    "name": "Muhammet Arslantas",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muratsaglam",
+    "name": "Murat Saglam",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "noalang",
+    "name": "Noa Lang",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "burakkapacak",
+    "name": "Burak Kapacak",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "joewillock",
+    "name": "Joe Willock",
+    "criteria": [
+      "arsene_wenger",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "jaimeseoane",
+    "name": "Jaime Seoane",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "guvenyalcin",
+    "name": "Güven Yalçın",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alperenbabacan",
+    "name": "Alperen Babacan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "frangarcia",
+    "name": "Fran García",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "umutmeras",
+    "name": "Umut Meraş",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "utkuyuvakuran",
+    "name": "Utku Yuvakuran",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "bakhtiyorzaynutdinov",
+    "name": "Bakhtiyor Zaynutdinov",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "malangsarr",
+    "name": "Malang Sarr",
+    "criteria": [
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "michaelcuisance",
+    "name": "Michaël Cuisance",
+    "criteria": [
+      "bayern_munich",
+      "france"
+    ]
+  },
+  {
+    "id": "luanperes",
+    "name": "Luan Peres",
+    "criteria": [
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "nordimukiele",
+    "name": "Nordi Mukiele",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "canerkoca",
+    "name": "Caner Koca",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muslumtalsik",
+    "name": "Müslüm Talsik",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "lincoln",
+    "name": "Lincoln",
+    "criteria": [
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "matheusfernandes",
+    "name": "Matheus Fernandes",
+    "criteria": [
+      "barcelona",
+      "brazil"
+    ]
+  },
+  {
+    "id": "batuhansen",
+    "name": "Batuhan Şen",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "oguzkaganguctekin",
+    "name": "Oguz Kagan Güctekin",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "benjaminpavard",
+    "name": "Benjamin Pavard",
+    "criteria": [
+      "bayern_munich",
+      "inter",
+      "france"
+    ]
+  },
+  {
+    "id": "oytunozdogan",
+    "name": "Oytun Özdogan",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "bahadirozturk",
+    "name": "Bahadır Öztürk",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "amirmurillo",
+    "name": "Amir Murillo",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "axelbakayoko",
+    "name": "Axel Bakayoko",
+    "criteria": [
+      "inter",
+      "france"
+    ]
+  },
+  {
+    "id": "amadoudiawara",
+    "name": "Amadou Diawara",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti"
+    ]
+  },
+  {
+    "id": "barisalici",
+    "name": "Baris Alici",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "diogodalot",
+    "name": "Diogo Dalot",
+    "criteria": [
+      "jose_mourinho",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "brightosayisamuel",
+    "name": "Bright Osayi-Samuel",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "serginodest",
+    "name": "Sergiño Dest",
+    "criteria": [
+      "barcelona",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "berkeozer",
+    "name": "Berke Özer",
+    "criteria": [
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ozankabak",
+    "name": "Ozan Kabak",
+    "criteria": [
+      "fatih_terim",
+      "jurgen_klopp",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hasanaliadiguzel",
+    "name": "Hasan Ali Adigüzel",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "kerematakankesgin",
+    "name": "Kerem Atakan Kesgin",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "lorenzocallegari",
+    "name": "Lorenzo Callegari",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "moisekean",
+    "name": "Moise Kean",
+    "criteria": [
+      "carlo_ancelotti",
+      "juventus",
+      "psg"
+    ]
+  },
+  {
+    "id": "jailson",
+    "name": "Jailson",
+    "criteria": [
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "atakanuner",
+    "name": "Atakan Üner",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "timothyweah",
+    "name": "Timothy Weah",
+    "criteria": [
+      "juventus",
+      "psg"
+    ]
+  },
+  {
+    "id": "stanleynsoki",
+    "name": "Stanley Nsoki",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "wesleygasolina",
+    "name": "Wesley Gasolina",
+    "criteria": [
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "marcelosaracchi",
+    "name": "Marcelo Saracchi",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "henryonyekuru",
+    "name": "Henry Onyekuru",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "danielmancini",
+    "name": "Daniel Mancini",
+    "criteria": [
+      "fatih_terim",
+      "argentina"
+    ]
+  },
+  {
+    "id": "cinartarhan",
+    "name": "Cinar Tarhan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "axeldisasi",
+    "name": "Axel Disasi",
+    "criteria": [
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "leventmercan",
+    "name": "Levent Mercan",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mustafaeskihellac",
+    "name": "Mustafa Eskihellaç",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mertozyildirim",
+    "name": "Mert Özyildirim",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "derrickkohn",
+    "name": "Derrick Köhn",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "nicolozaniolo",
+    "name": "Nicolò Zaniolo",
+    "criteria": [
+      "jose_mourinho",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "timotheetaufflieb",
+    "name": "Timothée Taufflieb",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "mertyilmaz",
+    "name": "Mert Yılmaz",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "batistamendy",
+    "name": "Batista Mendy",
+    "criteria": [
+      "senol_gunes",
+      "france"
+    ]
+  },
+  {
+    "id": "yacineadli",
+    "name": "Yacine Adli",
+    "criteria": [
+      "ac_milan",
+      "psg"
+    ]
+  },
+  {
+    "id": "claudiogomes",
+    "name": "Claudio Gomes",
+    "criteria": [
+      "pep_guardiola",
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "antoinebernede",
+    "name": "Antoine Bernede",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "moussadiaby",
+    "name": "Moussa Diaby",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "huseyinturkmen",
+    "name": "Hüseyin Türkmen",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "javimontero",
+    "name": "Javi Montero",
+    "criteria": [
+      "sergen_yalcin",
+      "diego_simeone",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "ferrantorres",
+    "name": "Ferran Torres",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "eljifelmas",
+    "name": "Eljif Elmas",
+    "criteria": [
+      "carlo_ancelotti",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "andriylunin",
+    "name": "Andriy Lunin",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "canbozdogan",
+    "name": "Can Bozdogan",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "peteretebo",
+    "name": "Peter Etebo",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "rodrigobecao",
+    "name": "Rodrigo Becão",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "brazil"
+    ]
+  },
+  {
+    "id": "caiohenrique",
+    "name": "Caio Henrique",
+    "criteria": [
+      "diego_simeone",
+      "brazil"
+    ]
+  },
+  {
+    "id": "tiagodjalo",
+    "name": "Tiago Djaló",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "juventus"
+    ]
+  },
+  {
+    "id": "umutgunes",
+    "name": "Umut Güneş",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "nahuelmolina",
+    "name": "Nahuel Molina",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "olimpiumorutan",
+    "name": "Olimpiu Moruțan",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "jessesekidika",
+    "name": "Jesse Sekidika",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "marcao",
+    "name": "Marcão",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "brazil"
+    ]
+  },
+  {
+    "id": "perunolaskoain",
+    "name": "Peru Nolaskoain",
+    "criteria": [
+      "diego_simeone",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "juniormessias",
+    "name": "Junior Messias",
+    "criteria": [
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ahmedkutucu",
+    "name": "Ahmed Kutucu",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gokayguney",
+    "name": "Gökay Güney",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "erdembeytas",
+    "name": "Erdem Beytas",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "franchu",
+    "name": "Franchu",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid",
+      "argentina"
+    ]
+  },
+  {
+    "id": "colindagba",
+    "name": "Colin Dagba",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "tijjanireijnders",
+    "name": "Tijjani Reijnders",
+    "criteria": [
+      "pep_guardiola",
+      "ac_milan"
+    ]
+  },
+  {
+    "id": "gustavoassuncao",
+    "name": "Gustavo Assunção",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "brazil"
+    ]
+  },
+  {
+    "id": "erdemsecgin",
+    "name": "Erdem Secgin",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "oguzhanakgun",
+    "name": "Oğuzhan Akgün",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "kartalyilmaz",
+    "name": "Kartal Yılmaz",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mostafamohamed",
+    "name": "Mostafa Mohamed",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "tayyiptalhasanuc",
+    "name": "Tayyip Talha Sanuç",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "lucaschevalier",
+    "name": "Lucas Chevalier",
+    "criteria": [
+      "zinedine_zidane",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "benoitbadiashile",
+    "name": "Benoît Badiashile",
+    "criteria": [
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "loicmbesoh",
+    "name": "Loïc Mbe Soh",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "khephrenthuram",
+    "name": "Khéphren Thuram",
+    "criteria": [
+      "juventus",
+      "france"
+    ]
+  },
+  {
+    "id": "matteoguendouzi",
+    "name": "Mattéo Guendouzi",
+    "criteria": [
+      "zinedine_zidane",
+      "fenerbahce",
+      "france"
+    ]
+  },
+  {
+    "id": "ericgarcia",
+    "name": "Eric García",
+    "criteria": [
+      "pep_guardiola",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "nicogonzalez",
+    "name": "Nico González",
+    "criteria": [
+      "pep_guardiola",
+      "diego_simeone",
+      "barcelona",
+      "juventus",
+      "argentina"
+    ]
+  },
+  {
+    "id": "carloscuesta",
+    "name": "Carlos Cuesta",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "wesleyfofana",
+    "name": "Wesley Fofana",
+    "criteria": [
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "emersonroyal",
+    "name": "Emerson Royal",
+    "criteria": [
+      "barcelona",
+      "ac_milan",
+      "brazil"
+    ]
+  },
+  {
+    "id": "renanlodi",
+    "name": "Renan Lodi",
+    "criteria": [
+      "diego_simeone",
+      "brazil"
+    ]
+  },
+  {
+    "id": "keremkalafat",
+    "name": "Kerem Kalafat",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "aliyavuzkol",
+    "name": "Ali Yavuz Kol",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ryangravenberch",
+    "name": "Ryan Gravenberch",
+    "criteria": [
+      "jurgen_klopp",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "juanfoyth",
+    "name": "Juan Foyth",
+    "criteria": [
+      "jose_mourinho",
+      "argentina"
+    ]
+  },
+  {
+    "id": "conorgallagher",
+    "name": "Conor Gallagher",
+    "criteria": [
+      "diego_simeone",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "serkanasan",
+    "name": "Serkan Asan",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "antonioblanco",
+    "name": "Antonio Blanco",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "victorchust",
+    "name": "Víctor Chust",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "devisvasquez",
+    "name": "Devis Vásquez",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "davidjurasek",
+    "name": "David Jurásek",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "minjaekim",
+    "name": "Min-jae Kim",
+    "criteria": [
+      "fenerbahce",
+      "bayern_munich"
+    ]
+  },
+  {
+    "id": "kaanarslan",
+    "name": "Kaan Arslan",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "bremer",
+    "name": "Bremer",
+    "criteria": [
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "aihenmunoz",
+    "name": "Aihen Muñoz",
+    "criteria": [
+      "real_madrid",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "matheuscunha",
+    "name": "Matheus Cunha",
+    "criteria": [
+      "carlo_ancelotti",
+      "diego_simeone",
+      "brazil"
+    ]
+  },
+  {
+    "id": "rogeribanez",
+    "name": "Roger Ibañez",
+    "criteria": [
+      "jose_mourinho",
+      "carlo_ancelotti",
+      "brazil"
+    ]
+  },
+  {
+    "id": "carlosvinicius",
+    "name": "Carlos Vinícius",
+    "criteria": [
+      "jose_mourinho",
+      "okan_buruk",
+      "galatasaray",
+      "brazil"
+    ]
+  },
+  {
+    "id": "miguelgutierrez",
+    "name": "Miguel Gutiérrez",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "emirhantopcu",
+    "name": "Emirhan Topçu",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hannoahmassengo",
+    "name": "Han-Noah Massengo",
+    "criteria": [
+      "diego_simeone",
+      "france"
+    ]
+  },
+  {
+    "id": "sergioarribas",
+    "name": "Sergio Arribas",
+    "criteria": [
+      "carlo_ancelotti",
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "tanguynianzou",
+    "name": "Tanguy Nianzou",
+    "criteria": [
+      "bayern_munich",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "timotheepembele",
+    "name": "Timothée Pembélé",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "kristjanasllani",
+    "name": "Kristjan Asllani",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "inter"
+    ]
+  },
+  {
+    "id": "yusufdemir",
+    "name": "Yusuf Demir",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "jacksonmuleka",
+    "name": "Jackson Muleka",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "nicolazalewski",
+    "name": "Nicola Zalewski",
+    "criteria": [
+      "jose_mourinho",
+      "inter"
+    ]
+  },
+  {
+    "id": "erdogankaya",
+    "name": "Erdogan Kaya",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "muhammedgumuskaya",
+    "name": "Muhammed Gümüşkaya",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "oguzaydin",
+    "name": "Oğuz Aydın",
+    "criteria": [
+      "jose_mourinho",
+      "sergen_yalcin",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "michaelolise",
+    "name": "Michael Olise",
+    "criteria": [
+      "zinedine_zidane",
+      "bayern_munich",
+      "france"
+    ]
+  },
+  {
+    "id": "lucienagoume",
+    "name": "Lucien Agoumé",
+    "criteria": [
+      "inter",
+      "france"
+    ]
+  },
+  {
+    "id": "youssouffofana",
+    "name": "Youssouf Fofana",
+    "criteria": [
+      "ac_milan",
+      "france"
+    ]
+  },
+  {
+    "id": "muhammedsarikaya",
+    "name": "Muhammed Sarikaya",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hugoduro",
+    "name": "Hugo Duro",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "cemalisertel",
+    "name": "Cemali Sertel",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "thiagoalmada",
+    "name": "Thiago Almada",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "archiebrown",
+    "name": "Archie Brown",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "pierrekalulu",
+    "name": "Pierre Kalulu",
+    "criteria": [
+      "zinedine_zidane",
+      "ac_milan",
+      "juventus",
+      "france"
+    ]
+  },
+  {
+    "id": "arnaudkalimuendo",
+    "name": "Arnaud Kalimuendo",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "carlosaugusto",
+    "name": "Carlos Augusto",
+    "criteria": [
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "omerbeyaz",
+    "name": "Ömer Beyaz",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "bandiougoufadiga",
+    "name": "Bandiougou Fadiga",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "nielsnkounkou",
+    "name": "Niels Nkounkou",
+    "criteria": [
+      "carlo_ancelotti",
+      "france"
+    ]
+  },
+  {
+    "id": "jaydenoosterwolde",
+    "name": "Jayden Oosterwolde",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "marvinpark",
+    "name": "Marvin Park",
+    "criteria": [
+      "zinedine_zidane",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "eyupaydin",
+    "name": "Eyüp Aydın",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "jeanclairtodibo",
+    "name": "Jean-Clair Todibo",
+    "criteria": [
+      "barcelona",
+      "france"
+    ]
+  },
+  {
+    "id": "rayancherki",
+    "name": "Rayan Cherki",
+    "criteria": [
+      "pep_guardiola",
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "liamdelap",
+    "name": "Liam Delap",
+    "criteria": [
+      "pep_guardiola",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "emrebekir",
+    "name": "Emre Bekir",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "cagtaykurukalip",
+    "name": "Çağtay Kurukalıp",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "erenelmali",
+    "name": "Eren Elmalı",
+    "criteria": [
+      "senol_gunes",
+      "okan_buruk",
+      "sergen_yalcin",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "nathanbitumazala",
+    "name": "Nathan Bitumazala",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "kennynagera",
+    "name": "Kenny Nagera",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "metehanbaltaci",
+    "name": "Metehan Baltacı",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "erencanyardimci",
+    "name": "Erencan Yardımcı",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "bunyaminbalci",
+    "name": "Bünyamin Balcı",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "malogusto",
+    "name": "Malo Gusto",
+    "criteria": [
+      "zinedine_zidane",
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "kaiojorge",
+    "name": "Kaio Jorge",
+    "criteria": [
+      "juventus",
+      "brazil"
+    ]
+  },
+  {
+    "id": "eneskarakus",
+    "name": "Enes Karakuş",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "emrenasuh",
+    "name": "Emre Nasuh",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "joaopedro",
+    "name": "João Pedro",
+    "criteria": [
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "hyeongyuoh",
+    "name": "Hyeon-gyu Oh",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "emrekaplan",
+    "name": "Emre Kaplan",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "eliasjelert",
+    "name": "Elias Jelert",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "valentineozornwafor",
+    "name": "Valentine Ozornwafor",
+    "criteria": [
+      "fatih_terim",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "wilfriedsingo",
+    "name": "Wilfried Singo",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "elbilaltoure",
+    "name": "El Bilal Touré",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "jhonduran",
+    "name": "Jhon Durán",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce"
+    ]
+  },
+  {
+    "id": "cherndour",
+    "name": "Cher Ndour",
+    "criteria": [
+      "besiktas",
+      "psg"
+    ]
+  },
+  {
+    "id": "alvarocarrillo",
+    "name": "Álvaro Carrillo",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "ertugrulcetin",
+    "name": "Ertuğrul Çetin",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "raviltagir",
+    "name": "Ravil Tagir",
+    "criteria": [
+      "okan_buruk",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "bartugelmaz",
+    "name": "Bartuğ Elmaz",
+    "criteria": [
+      "fatih_terim",
+      "jose_mourinho",
+      "galatasaray",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "serdarsaatci",
+    "name": "Serdar Saatçı",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "eminbayram",
+    "name": "Emin Bayram",
+    "criteria": [
+      "fatih_terim",
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "jeanonana",
+    "name": "Jean Onana",
+    "criteria": [
+      "senol_gunes",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "warrenbondo",
+    "name": "Warren Bondo",
+    "criteria": [
+      "ac_milan",
+      "france"
+    ]
+  },
+  {
+    "id": "edouardmichut",
+    "name": "Edouard Michut",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "jotasilva",
+    "name": "Jota Silva",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "emirkoksal",
+    "name": "Emir Köksal",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "maximoperrone",
+    "name": "Máximo Perrone",
+    "criteria": [
+      "pep_guardiola",
+      "argentina"
+    ]
+  },
+  {
+    "id": "matiassoule",
+    "name": "Matías Soulé",
+    "criteria": [
+      "juventus",
+      "argentina"
+    ]
+  },
+  {
+    "id": "enzobarrenechea",
+    "name": "Enzo Barrenechea",
+    "criteria": [
+      "jose_mourinho",
+      "juventus",
+      "argentina"
+    ]
+  },
+  {
+    "id": "marleyake",
+    "name": "Marley Aké",
+    "criteria": [
+      "juventus",
+      "france"
+    ]
+  },
+  {
+    "id": "emrecanuzunhan",
+    "name": "Emrecan Uzunhan",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "emmanuelagbadou",
+    "name": "Emmanuel Agbadou",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "luishenrique",
+    "name": "Luis Henrique",
+    "criteria": [
+      "inter",
+      "brazil"
+    ]
+  },
+  {
+    "id": "samuellino",
+    "name": "Samuel Lino",
+    "criteria": [
+      "diego_simeone",
+      "brazil"
+    ]
+  },
+  {
+    "id": "billykoumetio",
+    "name": "Billy Koumetio",
+    "criteria": [
+      "jurgen_klopp",
+      "france"
+    ]
+  },
+  {
+    "id": "kazimcankaratas",
+    "name": "Kazımcan Karataş",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "enisdestan",
+    "name": "Enis Destan",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ardaokankurtulan",
+    "name": "Arda Okan Kurtulan",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hugoekitike",
+    "name": "Hugo Ekitiké",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "lorenzoaguado",
+    "name": "Lorenzo Aguado",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "andydiouf",
+    "name": "Andy Diouf",
+    "criteria": [
+      "zinedine_zidane",
+      "inter",
+      "france"
+    ]
+  },
+  {
+    "id": "lesleyugochukwu",
+    "name": "Lesley Ugochukwu",
+    "criteria": [
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "emirhandelibas",
+    "name": "Emirhan Delibaş",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "berkayvardar",
+    "name": "Berkay Vardar",
+    "criteria": [
+      "senol_gunes",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "emrebilgin",
+    "name": "Emre Bilgin",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hamzaakman",
+    "name": "Hamza Akman",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "igorthiago",
+    "name": "Igor Thiago",
+    "criteria": [
+      "carlo_ancelotti",
+      "brazil"
+    ]
+  },
+  {
+    "id": "giulianosimeone",
+    "name": "Giuliano Simeone",
+    "criteria": [
+      "diego_simeone",
+      "argentina"
+    ]
+  },
+  {
+    "id": "emirhanilkhan",
+    "name": "Emirhan İlkhan",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alisahinyilmaz",
+    "name": "Ali Şahin Yılmaz",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "cihancanak",
+    "name": "Cihan Çanak",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "viniciustobias",
+    "name": "Vinícius Tobias",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid",
+      "brazil"
+    ]
+  },
+  {
+    "id": "savinho",
+    "name": "Savinho",
+    "criteria": [
+      "pep_guardiola",
+      "brazil"
+    ]
+  },
+  {
+    "id": "andreysantos",
+    "name": "Andrey Santos",
+    "criteria": [
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "carlosalcaraz",
+    "name": "Carlos Alcaraz",
+    "criteria": [
+      "juventus",
+      "argentina"
+    ]
+  },
+  {
+    "id": "lukaromero",
+    "name": "Luka Romero",
+    "criteria": [
+      "ac_milan",
+      "argentina"
+    ]
+  },
+  {
+    "id": "marcopellegrino",
+    "name": "Marco Pellegrino",
+    "criteria": [
+      "ac_milan",
+      "argentina"
+    ]
+  },
+  {
+    "id": "azaddemir",
+    "name": "Azad Demir",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "valentincarboni",
+    "name": "Valentín Carboni",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "elchadaillebitshiabu",
+    "name": "El Chadaille Bitshiabu",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "luizhenrique",
+    "name": "Luiz Henrique",
+    "criteria": [
+      "carlo_ancelotti",
+      "brazil"
+    ]
+  },
+  {
+    "id": "arifbosluk",
+    "name": "Arif Boşluk",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mathystel",
+    "name": "Mathys Tel",
+    "criteria": [
+      "bayern_munich",
+      "france"
+    ]
+  },
+  {
+    "id": "renatoveiga",
+    "name": "Renato Veiga",
+    "criteria": [
+      "juventus",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "taylanbulut",
+    "name": "Taylan Bulut",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "emreuzun",
+    "name": "Emre Uzun",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "fatihsanliturk",
+    "name": "Fatih Sanlitürk",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "yaserasprilla",
+    "name": "Yáser Asprilla",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "lucasberaldo",
+    "name": "Lucas Beraldo",
+    "criteria": [
+      "psg",
+      "brazil"
+    ]
+  },
+  {
+    "id": "emrecanterzi",
+    "name": "Emrecan Terzi",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "baranaksaka",
+    "name": "Baran Aksaka",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "demiregetiknaz",
+    "name": "Demir Ege Tıknaz",
+    "criteria": [
+      "senol_gunes",
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gokdenizgurpuz",
+    "name": "Gökdeniz Gürpüz",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "issiakakamate",
+    "name": "Issiaka Kamate",
+    "criteria": [
+      "inter",
+      "france"
+    ]
+  },
+  {
+    "id": "yigitefedemir",
+    "name": "Yiğit Efe Demir",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "deanhuijsen",
+    "name": "Dean Huijsen",
+    "criteria": [
+      "jose_mourinho",
+      "real_madrid",
+      "juventus"
+    ]
+  },
+  {
+    "id": "juniorolaitan",
+    "name": "Junior Olaitan",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas"
+    ]
+  },
+  {
+    "id": "ethanmbappe",
+    "name": "Ethan Mbappé",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "sennymayulu",
+    "name": "Senny Mayulu",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "desiredoue",
+    "name": "Désiré Doué",
+    "criteria": [
+      "zinedine_zidane",
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "gonzalogarcia",
+    "name": "Gonzalo García",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "victormunoz",
+    "name": "Víctor Muñoz",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "raulasencio",
+    "name": "Raúl Asencio",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "ardakilic",
+    "name": "Arda Kılıç",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "marcguiu",
+    "name": "Marc Guiu",
+    "criteria": [
+      "barcelona",
+      "chelsea"
+    ]
+  },
+  {
+    "id": "aliturapbulbul",
+    "name": "Ali Turap Bülbül",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "vitorroque",
+    "name": "Vitor Roque",
+    "criteria": [
+      "barcelona",
+      "brazil"
+    ]
+  },
+  {
+    "id": "salihmalkocoglu",
+    "name": "Salih Malkoçoğlu",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "mariomartin",
+    "name": "Mario Martín",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "alvarorodriguez",
+    "name": "Álvaro Rodríguez",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "jacoboramon",
+    "name": "Jacobo Ramón",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "chemaandres",
+    "name": "Chema Andrés",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "nicopaz",
+    "name": "Nico Paz",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid",
+      "argentina"
+    ]
+  },
+  {
+    "id": "furkanakyuz",
+    "name": "Furkan Akyüz",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "danielyanez",
+    "name": "Daniel Yáñez",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "fahriay",
+    "name": "Fahri Ay",
+    "criteria": [
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "facundobuonanotte",
+    "name": "Facundo Buonanotte",
+    "criteria": [
+      "chelsea",
+      "argentina"
+    ]
+  },
+  {
+    "id": "poyrazyildirim",
+    "name": "Poyraz Yıldırım",
+    "criteria": [
+      "senol_gunes",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "tomaspalacios",
+    "name": "Tomás Palacios",
+    "criteria": [
+      "inter",
+      "argentina"
+    ]
+  },
+  {
+    "id": "claudioecheverri",
+    "name": "Claudio Echeverri",
+    "criteria": [
+      "pep_guardiola",
+      "argentina"
+    ]
+  },
+  {
+    "id": "gianlucaprestianni",
+    "name": "Gianluca Prestianni",
+    "criteria": [
+      "jose_mourinho",
+      "argentina"
+    ]
+  },
+  {
+    "id": "vitorreis",
+    "name": "Vitor Reis",
+    "criteria": [
+      "pep_guardiola",
+      "brazil"
+    ]
+  },
+  {
+    "id": "mathisamougou",
+    "name": "Mathis Amougou",
+    "criteria": [
+      "chelsea",
+      "france"
+    ]
+  },
+  {
+    "id": "rayan",
+    "name": "Rayan",
+    "criteria": [
+      "carlo_ancelotti",
+      "brazil"
+    ]
+  },
+  {
+    "id": "efeakman",
+    "name": "Efe Akman",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "yasinozcan",
+    "name": "Yasin Özcan",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "barandemiroglu",
+    "name": "Baran Demiroğlu",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "yoramzague",
+    "name": "Yoram Zague",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "ardaunyay",
+    "name": "Arda Ünyay",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "quentinndjantou",
+    "name": "Quentin Ndjantou",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "frangonzalez",
+    "name": "Fran González",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "estevao",
+    "name": "Estêvão",
+    "criteria": [
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "francomastantuono",
+    "name": "Franco Mastantuono",
+    "criteria": [
+      "real_madrid",
+      "argentina"
+    ]
+  },
+  {
+    "id": "armandoguner",
+    "name": "Armando Güner",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "argentina"
+    ]
+  },
+  {
+    "id": "mustafahekimoglu",
+    "name": "Mustafa Hekimoğlu",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "drofernandez",
+    "name": "Dro Fernández",
+    "criteria": [
+      "barcelona",
+      "psg"
+    ]
+  },
+  {
+    "id": "beratlus",
+    "name": "Berat Luş",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "axeltape",
+    "name": "Axel Tape",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "noahnsoki",
+    "name": "Noah Nsoki",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "denizofli",
+    "name": "Deniz Ofli",
+    "criteria": [
+      "bayern_munich",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "deividwashington",
+    "name": "Deivid Washington",
+    "criteria": [
+      "chelsea",
+      "brazil"
+    ]
+  },
+  {
+    "id": "yusufakcicek",
+    "name": "Yusuf Akçiçek",
+    "criteria": [
+      "jose_mourinho",
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "aaronanselmino",
+    "name": "Aarón Anselmino",
+    "criteria": [
+      "chelsea",
+      "argentina"
+    ]
+  },
+  {
+    "id": "mathisjangeal",
+    "name": "Mathis Jangéal",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "pierremounguengue",
+    "name": "Pierre Mounguengue",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "diegoaguado",
+    "name": "Diego Aguado",
+    "criteria": [
+      "carlo_ancelotti",
+      "real_madrid"
+    ]
+  },
+  {
+    "id": "adayuzgec",
+    "name": "Ada Yüzgeç",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "haydarkaratas",
+    "name": "Haydar Karataş",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "nohamkamara",
+    "name": "Noham Kamara",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "devrimsahin",
+    "name": "Devrim Şahin",
+    "criteria": [
+      "sergen_yalcin",
+      "besiktas",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alaettinekici",
+    "name": "Alaettin Ekici",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "dimitrilucea",
+    "name": "Dimitri Lucea",
+    "criteria": [
+      "psg",
+      "france"
+    ]
+  },
+  {
+    "id": "mayconcardozo",
+    "name": "Maycon Cardozo",
+    "criteria": [
+      "bayern_munich",
+      "brazil"
+    ]
+  },
+  {
+    "id": "renatonhaga",
+    "name": "Renato Nhaga",
+    "criteria": [
+      "okan_buruk",
+      "galatasaray"
+    ]
+  },
+  {
+    "id": "kamilefeuregen",
+    "name": "Kamil Efe Üregen",
+    "criteria": [
+      "fenerbahce",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "salihozcan",
+    "name": "Salih Özcan",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "canuzun",
+    "name": "Can Uzun",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "serhatoztasdelen",
+    "name": "Serhat Öztaşdelen",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ahmetcankaplan",
+    "name": "Ahmetcan Kaplan",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "aralsimsir",
+    "name": "Aral Şimşir",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "denizgul",
+    "name": "Deniz Gül",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ilhanfakili",
+    "name": "İlhan Fakılı",
+    "criteria": [
+      "sergen_yalcin",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "manukone",
+    "name": "Manu Koné",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "jeremyjacquet",
+    "name": "Jérémy Jacquet",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "adrientruffert",
+    "name": "Adrien Truffert",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "lenyyoro",
+    "name": "Leny Yoro",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "lucasdacunha",
+    "name": "Lucas Da Cunha",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "guillaumerestes",
+    "name": "Guillaume Restes",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "robinrisser",
+    "name": "Robin Risser",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "saelkumbedi",
+    "name": "Saël Kumbedi",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "eliejuniorkroupi",
+    "name": "Elie Junior Kroupi",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  },
+  {
+    "id": "pablopagis",
+    "name": "Pablo Pagis",
+    "criteria": [
+      "zinedine_zidane",
+      "france"
+    ]
+  }
 ]
 
-const normalizeName = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ıİ]/g, 'i').replace(/[şŞ]/g, 's').replace(/[ğĞ]/g, 'g').replace(/[üÜ]/g, 'u').replace(/[öÖ]/g, 'o').replace(/[çÇ]/g, 'c').replace(/[ćĆ]/g, 'c').replace(/[šŠ]/g, 's').replace(/[éÉ]/g, 'e').replace(/[áÁ]/g, 'a').replace(/[óÓ]/g, 'o').toLowerCase().replace(/[^a-z0-9]/g, '')
-const slug = (name) => normalizeName(name).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')
-const addGroup = (criteria, names) => names.split('|').map((name) => name.trim()).filter(Boolean).forEach((name) => rawPlayersData.push(p(slug(name), name, criteria)))
-
-// Additional cross-era players grouped by documented nationality, competition,
-// clubs and managers. The existing entries above retain their more granular tags.
-addGroup('brazil', 'Ronaldo Nazário|Roberto Carlos|Kaká|Cafu|Rivaldo|Marcelo|Casemiro|Vinícius Júnior|Rodrygo|Endrick')
-addGroup('france', 'Zinedine Zidane|Karim Benzema|Raphaël Varane|Aurélien Tchouaméni|Eduardo Camavinga|Kylian Mbappé')
-addGroup('argentina', 'Ángel Di María|Lionel Messi|Julián Álvarez|Rodrigo De Paul')
-addGroup('premier_league arsenal arsene_wenger', 'Robert Pires|Ashley Cole|Sol Campbell|Dennis Bergkamp|Patrick Vieira|Thierry Henry|Cesc Fàbregas|Robin van Persie|Alexis Sánchez|Aaron Ramsey|Olivier Giroud|Theo Walcott|Santi Cazorla|Samir Nasri|Alex Song|Emmanuel Adebayor')
-addGroup('premier_league chelsea', 'Didier Drogba|Claude Makélélé|Frank Lampard|John Terry|Ashley Cole|Eden Hazard|Cesc Fàbregas|Nicolas Anelka|Ricardo Quaresma|Petr Čech|Michael Essien|Florent Malouda|Salomon Kalou|Joe Cole|Branislav Ivanović|Nemanja Matić|Diego Costa|Willian|Oscar|Pedro|Juan Mata|N\u0027Golo Kanté|Jorginho|Mason Mount|Reece James|Cole Palmer|Enzo Fernández|Moisés Caicedo|Nicolas Jackson|Christopher Nkunku')
-addGroup('premier_league', 'David Beckham|Wayne Rooney|Rio Ferdinand|Paul Scholes|Ryan Giggs|Nemanja Vidić|Patrice Evra|Edwin van der Sar|Carlos Tévez|Michael Carrick|Cristiano Ronaldo|Gary Neville|Peter Schmeichel|Roy Keane|Dimitar Berbatov|Robin van Persie|Bruno Fernandes|Marcus Rashford|Casemiro|Lisandro Martínez|Matthijs de Ligt|Mohamed Salah|Sadio Mané|Roberto Firmino|Virgil van Dijk|Trent Alexander-Arnold|Alexis Mac Allister|Dominik Szoboszlai|Luis Díaz|Darwin Núñez|Steven Gerrard|Xabi Alonso|Fernando Torres|Javier Mascherano|Jamie Carragher|Jordan Henderson|Fabinho|James Milner|Gareth Bale|Luka Modrić|Son Heung-min|Harry Kane|Erling Haaland|Kevin De Bruyne|Yaya Touré|David Silva|Vincent Kompany|Rodri|Phil Foden|Bukayo Saka|Declan Rice|Martin Ødegaard|William Saliba|Raheem Sterling|Riyad Mahrez|Kyle Walker|João Cancelo|Ederson|Bernardo Silva|Sergio Agüero|Petr Čech')
-addGroup('la_liga champions_league barcelona', 'Luís Figo|Carles Puyol|Andrés Iniesta|Xavi Hernández|Sergio Busquets|Gerard Piqué|Dani Alves|Jordi Alba|Pedro Rodríguez|David Villa|Samuel Eto\u0027o|Ronaldinho|Neymar|Luis Suárez|Ivan Rakitić|Arturo Vidal|Raphinha|Pedri|Gavi|Jules Koundé|Ronald Araújo|Dani Olmo|Pau Cubarsí|Lamine Yamal|Robert Lewandowski|Antoine Griezmann|Ousmane Dembélé|Rivaldo|Thierry Henry|Zlatan Ibrahimović|Javier Mascherano|Marc-André ter Stegen|Éric Abidal|Yaya Touré|Cesc Fàbregas|Philippe Coutinho|Adriano Correia')
-addGroup('la_liga champions_league real_madrid', 'Raúl González|Iker Casillas|Sergio Ramos|Pepe|Toni Kroos|Luka Modrić|Karim Benzema|Gareth Bale|Marcelo|Cristiano Ronaldo|Ángel Di María|Mesut Özil|Xabi Alonso|Casemiro|Vinícius Júnior|Jude Bellingham|Thibaut Courtois|Antonio Rüdiger|Federico Valverde|Eduardo Camavinga|Aurélien Tchouaméni|Rodrygo|Endrick|David Beckham|Roberto Carlos|Ronaldo Nazário|Zinedine Zidane|Guti|Fernando Hierro|Fabio Cannavaro|Claude Makélélé|Álvaro Morata|Isco|Marco Asensio|Raphaël Varane|Keylor Navas|Álvaro Arbeloa')
-addGroup('serie_a', 'Paolo Maldini|Andrea Pirlo|Gianluigi Buffon|Alessandro Del Piero|Francesco Totti|Pavel Nedvěd|Clarence Seedorf|Filippo Inzaghi|Andriy Shevchenko|Hernán Crespo|Gabriel Batistuta|Javier Zanetti|Esteban Cambiasso|Diego Milito|Adriano|Maicon|Júlio César|Ronaldo Nazário|Cafu|Kaká|Rivaldo|Zlatan Ibrahimović|Thiago Silva|Ronaldinho|Marco Materazzi|Gennaro Gattuso|Alessandro Nesta|Giorgio Chiellini|Leonardo Bonucci|Gonzalo Higuaín|Carlos Tévez|Arturo Vidal|Álvaro Morata|Cristiano Ronaldo|Lautaro Martínez|Nicolò Barella|Alessandro Bastoni|Federico Dimarco|Marcus Thuram|Yann Sommer|Rafael Leão|Theo Hernández|Mike Maignan|Christian Pulisic|Tammy Abraham|Dušan Vlahović|Teun Koopmeiners|Gleison Bremer|Edin Džeko|Romelu Lukaku|Paulo Dybala|Victor Osimhen|Khvicha Kvaratskhelia|Ciro Immobile|Sergej Milinković-Savić|Gianluigi Donnarumma|Gianluca Vialli|Roberto Baggio|Fabio Cannavaro|Lilian Thuram|Patrick Vieira|Zinedine Zidane|David Trezeguet')
-addGroup('bundesliga champions_league bayern_munich', 'Arjen Robben|Franck Ribéry|Thomas Müller|Manuel Neuer|Philipp Lahm|Bastian Schweinsteiger|Robert Lewandowski|David Alaba|Joshua Kimmich|Mats Hummels|Toni Kroos|Mario Götze|Kingsley Coman|Serge Gnabry|Leroy Sané|Alphonso Davies|Kim Min-jae|Dayot Upamecano|Harry Kane|Jamal Musiala|Michael Ballack|Oliver Kahn|Bixente Lizarazu|Lothar Matthäus|Stefan Effenberg|Roy Makaay|Luca Toni|Miroslav Klose|Douglas Costa|Thiago Alcântara|Xabi Alonso|Sadio Mané|Eric Maxim Choupo-Moting|Sven Ulreich|Leon Goretzka|Jérôme Boateng|Mehdi Benatia|Rafinha|Zé Roberto|Willy Sagnol|Hasan Salihamidzic')
-addGroup('serie_a champions_league inter', 'Javier Zanetti|Esteban Cambiasso|Diego Milito|Adriano|Maicon|Júlio César|Wesley Sneijder|Samuel Eto\u0027o|Zlatan Ibrahimović|Lautaro Martínez|Nicolò Barella|Alessandro Bastoni|Federico Dimarco|Marcus Thuram|Yann Sommer|Romelu Lukaku|Christian Eriksen|Ivan Perišić|Mauro Icardi|Ronaldo Nazário|Roberto Carlos|Clarence Seedorf|Hernán Crespo|Patrick Vieira|Luis Figo|Dejan Stanković|Marco Materazzi|Thiago Motta|Achraf Hakimi|Edin Džeko|Hakan Çalhanoğlu')
-addGroup('serie_a champions_league ac_milan', 'Paolo Maldini|Andrea Pirlo|Clarence Seedorf|Filippo Inzaghi|Andriy Shevchenko|Kaká|Cafu|Rivaldo|Ronaldo Nazário|Zlatan Ibrahimović|Ronaldinho|Thiago Silva|Alessandro Nesta|Gennaro Gattuso|Massimo Ambrosini|Dida|Rui Costa|Hernán Crespo|David Beckham|Robinho|Mario Balotelli|Olivier Giroud|Rafael Leão|Theo Hernández|Mike Maignan|Christian Pulisic|Alvaro Morata|Tammy Abraham|Alexis Saelemaekers|Sandro Tonali|Fikayo Tomori|Simon Kjær|Franck Kessié|Pierre-Emerick Aubameyang|Zvonimir Boban|George Weah')
-addGroup('serie_a champions_league juventus', 'Gianluigi Buffon|Alessandro Del Piero|Pavel Nedvěd|Zinedine Zidane|David Trezeguet|Edgar Davids|Lilian Thuram|Fabio Cannavaro|Andrea Pirlo|Giorgio Chiellini|Leonardo Bonucci|Arturo Vidal|Carlos Tévez|Álvaro Morata|Cristiano Ronaldo|Paulo Dybala|Federico Chiesa|Dušan Vlahović|Teun Koopmeiners|Gleison Bremer|Wojciech Szczęsny|Claudio Marchisio|Gianluca Zambrotta|Patrick Vieira|Zlatan Ibrahimović|Michael Laudrup|Roberto Baggio|Filippo Inzaghi|Dani Alves|Sami Khedira|Mario Mandžukić|Juan Cuadrado|Adrien Rabiot|Weston McKennie|Kenan Yıldız|Thiago Motta')
-addGroup('champions_league psg', 'Zlatan Ibrahimović|Thiago Silva|Marco Verratti|Marquinhos|Edinson Cavani|Neymar|Kylian Mbappé|Ángel Di María|Ousmane Dembélé|Achraf Hakimi|Vitinha|Bradley Barcola|Warren Zaïre-Emery|Gianluigi Donnarumma|David Beckham|Ronaldinho|Claude Makélélé|George Weah|Nicolas Anelka|Dani Alves|Lionel Messi|Sergio Ramos|Keylor Navas|Javier Pastore|Thiago Motta|Blaise Matuidi|Presnel Kimpembe|Kingsley Coman|Mamadou Sakho|Lucas Moura|Ezequiel Lavezzi|Kylian Mbappé|Randal Kolo Muani|Fabián Ruiz|Nuno Mendes|Gonçalo Ramos')
-addGroup('super_lig', 'Okan Buruk|Gheorghe Hagi|Alex de Souza|Fernando Muslera|Felipe Melo|Bafétimbi Gomis|Ryan Babel|Talisca|Burak Yılmaz|Selçuk İnan|Hakan Çalhanoğlu|Arda Turan|Emre Belözoğlu|Sergen Yalçın|Nihat Kahveci|Tuncay Şanlı|Rüştü Reçber|Tugay Kerimoğlu|Hasan Şaş|Ümit Davala|Bülent Korkmaz|Ergün Penbe|Hakan Şükür|Gökhan Gönül|Caner Erkin|Volkan Demirel|Nuri Şahin|Hamit Altıntop|Yunus Akgün|Kerem Aktürkoğlu|Abdülkerim Bardakcı|Barış Alper Yılmaz|Victor Osimhen|Mauro Icardi|Dries Mertens|Davinson Sánchez|Lucas Torreira|Gabriel Sara|Roland Sallai|İsmail Jakobs|Semih Kaya|Sabri Sarıoğlu|Hakan Balta|Umut Bulut|Mert Günok|Oğuzhan Özyakup|Necip Uysal|Atiba Hutchinson|Gökhan Töre|Semih Kılıçsoy|Gedson Fernandes|Ernest Muçi|Vincent Aboubakar|Demba Ba|Ricardo Quaresma|Rafa Silva|Ciro Immobile|Tuncay Şanlı|Ümit Karan|Arda Güler|Kenan Yıldız|Ferdi Kadıoğlu|Çağlar Söyüncü|Merih Demiral|İrfan Can Kahveci|İsmail Yüksek|Mert Müldür|Cengiz Ünder|Edin Džeko|Dušan Tadić|Fred|Sebastian Szymański|Youssef En-Nesyri|Sofyan Amrabat|Allan Saint-Maximin|Dominik Livaković|Mesut Özil|Nicolas Anelka|Mateja Kežman|Diego Lugano|Deivid|Moussa Sow|Dirk Kuyt|Raul Meireles|Bruno Alves|Nani')
-addGroup('turkiye', 'Arda Güler|Kenan Yıldız|Hakan Çalhanoğlu|Çağlar Söyüncü|Merih Demiral|Ferdi Kadıoğlu|İrfan Can Kahveci|İsmail Yüksek|Mert Müldür|Cengiz Ünder|Barış Alper Yılmaz|Yunus Akgün|Kerem Aktürkoğlu|Orkun Kökçü|Semih Kılıçsoy|Abdülkerim Bardakcı|Oğuzhan Özyakup|Selçuk İnan|Nuri Şahin|Hamit Altıntop|Emre Belözoğlu|Tugay Kerimoğlu|Rüştü Reçber|Volkan Demirel|Gökhan Gönül|Caner Erkin|Tuncay Şanlı|Nihat Kahveci|Hakan Şükür|Sergen Yalçın|Okan Buruk|Hasan Şaş|Bülent Korkmaz|Ergün Penbe|Ümit Davala|Burak Yılmaz')
-addGroup('brazil', 'Alisson Becker|Ederson|Roberto Firmino|Gabriel Jesus|Gabriel Martinelli|Richarlison|Thiago Silva|Willian|Oscar|Fernandinho|Fabinho|Douglas Luiz|Raphinha|Antony|Casemiro|Fred|Bruno Guimarães|Lucas Paquetá|João Gomes|Andreas Pereira|Gabriel Magalhães|Éder Militão|Marquinhos|Dani Alves|Neymar|Kaká|Ronaldinho|Rivaldo|Cafu|Roberto Carlos|Adriano|Júlio César|Maicon|Juninho Pernambucano|Gilberto Silva|Dida|Lucio|Zico|Romário|Ronaldo Nazário')
-addGroup('france', 'Patrick Vieira|Thierry Henry|Robert Pires|Nicolas Anelka|Claude Makélélé|Olivier Giroud|N\u0027Golo Kanté|Paul Pogba|Eric Cantona|Didier Deschamps|Laurent Blanc|Marcel Desailly|Lilian Thuram|David Trezeguet|Franck Ribéry|Karim Benzema|Antoine Griezmann|Kylian Mbappé|Raphaël Varane|Eduardo Camavinga|Aurélien Tchouaméni|Jules Koundé|Ousmane Dembélé|William Saliba|Ibrahima Konaté|Christopher Nkunku|Bacary Sagna|Patrice Evra|Louis Saha|Sylvain Wiltord|Moussa Sissoko|Sadio Mané|Yaya Touré|Kolo Touré|Riyad Mahrez|Eric Abidal|Kingsley Coman|Mike Maignan')
-addGroup('argentina', 'Lionel Messi|Julián Álvarez|Sergio Agüero|Carlos Tévez|Ángel Di María|Javier Mascherano|Hernán Crespo|Gabriel Batistuta|Diego Maradona|Pablo Zabaleta|Emiliano Martínez|Enzo Fernández|Alexis Mac Allister|Lisandro Martínez|Alejandro Garnacho|Nicolás Otamendi|Rodrigo De Paul|Lautaro Martínez|Paulo Dybala|Mauro Icardi|Gonzalo Higuaín|Juan Sebastián Verón|Javier Zanetti|Esteban Cambiasso|Diego Milito|Walter Samuel|Pablo Aimar|Javier Saviola|Ángel Correa|Giovani Lo Celso|Leandro Paredes|Nicolás Tagliafico|Cristian Romero|Marcos Rojo|Gabriel Heinze')
-addGroup('brazil', 'Vinícius Júnior|Rodrygo|Endrick|Raphinha|Ronaldinho|Neymar|Dani Alves|Marcelo|Casemiro|Roberto Carlos|Ronaldo Nazário|Rivaldo|Cafu|Adriano|Kaká|Éder Militão|Sávio|Giovani|Renato|Sylvinho|Júlio Baptista|Diego Ribas|Philippe Coutinho|Arthur Melo|Douglas|Paulinho|Willian José|Malcom|Luizão|Dida|Belletti|Ramires|Robinho|Raphinha')
-addGroup('bundesliga champions_league borussia_dortmund', 'Marco Reus|Mats Hummels|Robert Lewandowski|Mario Götze|Shinji Kagawa|Jude Bellingham|Erling Haaland|Jadon Sancho|Ousmane Dembélé|Pierre-Emerick Aubameyang|Ilkay Gündoğan|Henrikh Mkhitaryan|Christian Pulisic|Sokratis Papastathopoulos|Raphaël Guerreiro|Thomas Meunier|Karim Adeyemi|Julian Brandt|Nuri Şahin|Łukasz Piszczek|Neven Subotić|Roman Weidenfeller|Kevin Großkreutz|Felipe Santana|Ivan Perišić|Axel Witsel|Mario Mandžukić')
-addGroup('premier_league chelsea', 'Reece James|Cole Palmer|Mason Mount|John Terry|Frank Lampard|Didier Drogba|Eden Hazard|Petr Čech|Michael Essien|Claude Makélélé|N\u0027Golo Kanté|Enzo Fernández|Moisés Caicedo|Nicolas Jackson|Christopher Nkunku|Thiago Silva|Willian|Oscar|Juan Mata|Pedro Rodríguez|Olivier Giroud|Kai Havertz|Ramires|David Luiz|Branislav Ivanović|Ashley Cole|Ricardo Carvalho|Joe Cole|Arjen Robben|Salomon Kalou|Florent Malouda|César Azpilicueta|Diego Costa|Nemanja Matić|Timo Werner|Jorginho|Ruben Loftus-Cheek|Andriy Shevchenko|Fernando Torres|Samuel Eto\u0027o|Alexandre Pato')
-addGroup('premier_league', 'Harry Kane|Son Heung-min|Gareth Bale|Luka Modrić|Dimitar Berbatov|Robbie Keane|Ledley King|Michael Carrick|David Ginola|Teddy Sheringham|Christian Eriksen|Dele Alli|James Maddison|Richarlison|Pedro Porro|Virgil van Dijk|Sadio Mané|Mohamed Salah|Luis Díaz|Darwin Núñez|Alexis Mac Allister|Dominik Szoboszlai|Trent Alexander-Arnold|Steven Gerrard|Fernando Torres|Xabi Alonso|Javier Mascherano|Robbie Fowler|Michael Owen|Jamie Carragher|Jordan Henderson|Roberto Firmino|Andy Robertson|Thiago Alcântara|Wayne Rooney|Cristiano Ronaldo|David Beckham|Ryan Giggs|Paul Scholes|Eric Cantona|Roy Keane|Rio Ferdinand|Nemanja Vidić|Patrice Evra|Edwin van der Sar|Bruno Fernandes|Marcus Rashford|Bukayo Saka|Declan Rice|Martin Ødegaard|William Saliba|Cesc Fàbregas|Thierry Henry|Dennis Bergkamp|Patrick Vieira|Robert Pires|Ashley Cole|Sol Campbell|Robin van Persie|Alexis Sánchez|Aaron Ramsey|Olivier Giroud|Theo Walcott|Santi Cazorla|Samir Nasri|Kevin De Bruyne|Erling Haaland|Sergio Agüero|Bernardo Silva|Rodri|Raheem Sterling|Riyad Mahrez|Kyle Walker|João Cancelo|Ederson|Phil Foden|Yaya Touré|David Silva|Vincent Kompany|Petr Čech|John Terry|Frank Lampard|Didier Drogba|Eden Hazard|Cole Palmer|Reece James|N\u0027Golo Kanté|Claude Makélélé|Michael Essien|Mason Mount|Enzo Fernández|Moisés Caicedo')
-
-addGroup('real_madrid la_liga champions_league zinedine_zidane', 'Karim Benzema|Cristiano Ronaldo|Sergio Ramos|Marcelo|Luka Modrić|Toni Kroos|Casemiro|Raphaël Varane|Gareth Bale|Isco|Dani Carvajal|Keylor Navas|Ángel Di María|Mesut Özil|Pepe|Xabi Alonso|James Rodríguez|Álvaro Morata|Nacho Fernández|Lucas Vázquez|Marco Asensio|Federico Valverde|Vinícius Júnior|Rodrygo|Thibaut Courtois|Eden Hazard')
-addGroup('la_liga champions_league diego_simeone', 'Antoine Griezmann|Julián Álvarez|Jan Oblak|Koke|Rodrigo De Paul|Alexander Sørloth|Fernando Torres|Diego Costa|Diego Godín|Gabi Fernández|Saúl Ñíguez|Yannick Carrasco|Ángel Correa|José Giménez|Thomas Partey|João Félix|Mario Mandžukić|Arda Turan|David Villa|Radamel Falcao|Tiago Mendes|Juanfran Torres|Stefan Savić|Marcos Llorente|Luis Suárez|Geoffrey Kondogbia')
-addGroup('besiktas super_lig sergen_yalcin', 'Mert Günok|Ersin Destanoğlu|Domagoj Vida|Valentin Rosier|Rıdvan Yılmaz|Atiba Hutchinson|Josef de Souza|Dorukhan Toköz|Rachid Ghezzal|Cyle Larin|Vincent Aboubakar|Necip Uysal|Oğuzhan Özyakup|Cenk Tosun|Kevin N’Koudou|Ajdin Hasić|Gökhan Töre|Fabrice N’Sakala|Welinton|Francisco Montero|Michy Batshuayi|Miralem Pjanić|Adem Ljajić|Alex Teixeira|Bernard Mensah')
-addGroup('galatasaray super_lig okan_buruk', 'Fernando Muslera|Mauro Icardi|Dries Mertens|Lucas Torreira|Davinson Sánchez|Hakim Ziyech|Wilfried Zaha|Kerem Aktürkoğlu|Barış Alper Yılmaz|Yunus Akgün|Abdülkerim Bardakcı|Victor Osimhen|Gabriel Sara|Roland Sallai|Ismail Jakobs|Sacha Boey|Victor Nelsson|Kaan Ayhan|Berkan Kutlu|Kerem Demirbay|Tete|Sérgio Oliveira|Bafétimbi Gomis|Ryan Babel')
-addGroup('sergen_yalcin besiktas super_lig premier_league bundesliga champions_league chelsea fenerbahce galatasaray la_liga', 'Michy Batshuayi')
-addGroup('sergen_yalcin besiktas super_lig barcelona la_liga juventus serie_a champions_league', 'Miralem Pjanić')
-addGroup('sergen_yalcin besiktas super_lig premier_league champions_league', 'Rachid Ghezzal')
-addGroup('sergen_yalcin besiktas super_lig champions_league', 'Vincent Aboubakar|Domagoj Vida|Atiba Hutchinson')
-addGroup('sergen_yalcin besiktas super_lig fenerbahce brazil', 'Josef de Souza')
-addGroup('sergen_yalcin besiktas super_lig premier_league champions_league turkiye', 'Cenk Tosun')
-addGroup('sergen_yalcin besiktas super_lig serie_a inter', 'Adem Ljajić')
-addGroup('sergen_yalcin besiktas super_lig premier_league', 'Georges-Kévin N’Koudou')
-addGroup('sergen_yalcin besiktas super_lig france la_liga', 'Valentin Rosier')
-addGroup('sergen_yalcin besiktas super_lig france', 'Fabrice N’Sakala')
-addGroup('sergen_yalcin besiktas super_lig brazil', 'Welinton|Alex Teixeira')
-addGroup('sergen_yalcin besiktas super_lig la_liga diego_simeone champions_league', 'Francisco Montero')
-addGroup('sergen_yalcin besiktas super_lig premier_league bundesliga champions_league jurgen_klopp', 'Loris Karius')
-addGroup('sergen_yalcin besiktas super_lig la_liga diego_simeone', 'Bernard Mensah')
-addGroup('sergen_yalcin super_lig premier_league bundesliga fenerbahce', 'Papiss Cissé')
-addGroup('sergen_yalcin super_lig premier_league fenerbahce', 'Steven Caulker')
-addGroup('sergen_yalcin super_lig champions_league', 'Anastasios Bakasetas')
-addGroup('sergen_yalcin super_lig bundesliga', 'Junior Fernandes')
-addGroup('sergen_yalcin super_lig brazil serie_a', 'Guilherme')
-addGroup('sergen_yalcin super_lig serie_a fenerbahce', 'Salih Uçan')
-addGroup('sergen_yalcin super_lig galatasaray chelsea premier_league', 'Gökhan Töre')
-addGroup('sergen_yalcin super_lig argentina', 'Lucas Villafáñez')
-addGroup('sergen_yalcin inter serie_a', 'Okan Buruk')
-addGroup('sergen_yalcin galatasaray super_lig real_madrid barcelona la_liga champions_league', 'Gheorghe Hagi')
-addGroup('sergen_yalcin okan_buruk super_lig turkiye', 'Mert Günok')
-addGroup('okan_buruk super_lig turkiye premier_league la_liga real_madrid brazil', 'Robinho')
-addGroup('okan_buruk super_lig turkiye premier_league france arsene_wenger pep_guardiola', 'Gaël Clichy')
-addGroup('okan_buruk super_lig turkiye premier_league fenerbahce jurgen_klopp', 'Martin Škrtel')
-addGroup('okan_buruk super_lig turkiye premier_league brazil', 'Rafael da Silva')
-addGroup('okan_buruk super_lig premier_league bundesliga champions_league', 'Demba Ba')
-addGroup('okan_buruk super_lig turkiye champions_league', 'İrfan Can Kahveci|Emre Belözoğlu')
-addGroup('okan_buruk super_lig turkiye la_liga barcelona', 'Arda Turan')
-addGroup('okan_buruk super_lig serie_a lazio champions_league', 'Fernando Muslera')
-addGroup('okan_buruk super_lig serie_a inter psg champions_league argentina', 'Mauro Icardi')
-addGroup('okan_buruk super_lig premier_league champions_league', 'Davinson Sánchez|Lucas Torreira')
-addGroup('okan_buruk super_lig premier_league chelsea champions_league', 'Hakim Ziyech')
-addGroup('okan_buruk super_lig serie_a champions_league', 'Dries Mertens|Victor Osimhen')
-addGroup('okan_buruk super_lig la_liga serie_a real_madrid chelsea champions_league', 'Álvaro Morata')
-addGroup('brazil series_a', 'Guilherme')
-addGroup('jose_mourinho', 'Didier Drogba|Frank Lampard|John Terry|Claude Makélélé|Ricardo Carvalho|Petr Čech|Eden Hazard|Mesut Özil|Cristiano Ronaldo|Sergio Ramos|Ángel Di María|Pepe|Wesley Sneijder|Samuel Eto’o|Javier Zanetti|Esteban Cambiasso|Diego Milito|Zlatan Ibrahimović|Wayne Rooney|Paul Pogba|Nemanja Matić|David de Gea|Son Heung-min|Harry Kane|Dele Alli|Edin Džeko|Dušan Tadić|Fred|Sofyan Amrabat|Çağlar Söyüncü|Youssef En-Nesyri|Mauro Icardi|Alexis Sánchez|Henrikh Mkhitaryan|Romelu Lukaku|Victor Lindelöf')
-addGroup('galatasaray super_lig champions_league real_madrid barcelona la_liga', 'Gheorghe Hagi')
-addGroup('fenerbahce super_lig brazil', 'Alex de Souza')
-addGroup('besiktas super_lig', 'Ernest Muçi')
-addGroup('turkiye', 'Kenan Yıldız')
-addGroup('premier_league la_liga real_madrid champions_league', 'Ruud van Nistelrooy')
-addGroup('bayern_munich bundesliga besiktas super_lig champions_league', 'Mario Gómez')
-addGroup('fenerbahce super_lig', 'Pierre van Hooijdonk')
-addGroup('bundesliga champions_league premier_league', 'Florian Wirtz')
-addGroup('fatih_terim', 'Nihat Kahveci|Tuncay Şanlı|Rüştü Reçber|Emre Belözoğlu|Arda Turan|Hamit Altıntop|Nuri Şahin|Hakan Çalhanoğlu|Burak Yılmaz|Selçuk İnan|Caner Erkin|Gökhan Gönül|Volkan Demirel|Hakan Şükür|Bülent Korkmaz|Hasan Şaş|Ümit Davala|Ergün Penbe|Okan Buruk|Sergen Yalçın|Tugay Kerimoğlu|Hakan Balta|Sabri Sarıoğlu|Semih Kaya|Umut Bulut|Oğuzhan Özyakup|Cengiz Ünder|Çağlar Söyüncü|İrfan Can Kahveci|Merih Demiral|Yunus Akgün|Kerem Aktürkoğlu|Barış Alper Yılmaz|Abdülkerim Bardakcı|Rui Costa|Gabriel Batistuta|Paolo Maldini|Andrea Pirlo|Filippo Inzaghi|Andriy Shevchenko|Clarence Seedorf|Gennaro Gattuso')
-addGroup('senol_gunes', 'Nihat Kahveci|Tuncay Şanlı|Rüştü Reçber|Tugay Kerimoğlu|Emre Belözoğlu|Okan Buruk|Hakan Şükür|Hasan Şaş|Ümit Davala|Bülent Korkmaz|Ergün Penbe|Sergen Yalçın|Hakan Çalhanoğlu|Burak Yılmaz|Selçuk İnan|Cengiz Ünder|Çağlar Söyüncü|Merih Demiral|Orkun Kökçü|Kerem Aktürkoğlu|Barış Alper Yılmaz|Ferdi Kadıoğlu|İrfan Can Kahveci|Mert Günok|Oğuzhan Özyakup|Gökhan Gönül|Caner Erkin|Ricardo Quaresma|Talisca|Vincent Aboubakar|Ryan Babel|Atiba Hutchinson|Demba Ba|Cenk Tosun|Gedson Fernandes|Semih Kılıçsoy|Necip Uysal|Gökhan Töre')
-
-// National-team and club-manager links, merged across duplicate and group records.
-const managerCareerLinks = {
-  fatih_terim: new Set('nihatkahveci tuncaysanli rusturecber emrebelozoglu ardaturan hamitaltintop nurisahin hakancalhanoglu burakyilmaz selcukinan canererkin gokhangonul volkandemirel mehmettopal semihsenturk gokdenizkaradeniz mehmetaurelio colinkazimrichards tugaykerimoglu hakansukur bulentkorkmaz hasansas umitdavala ergunpenbe okanburuk sergenyalcin alpayozalan cenktosun oguzhanozyakup olcaysahan volkansen cengizunder caglarsoyuncu enesunal irfancankahveci yusufyazici merihdemiral kaanayhan okayyokuslu emremor yunusmalli mevluterdinc ruicosta gabrielbatistuta francescotoldo paolomaldini andreapirlo filippoinzaghi andriyshevchenko clarenceseedorf gennarogattuso'.split(/\s+/)),
-  senol_gunes: new Set('nihatkahveci rusturecber tugaykerimoglu yildiraybasturk ilhanmansiz emrebelozoglu okanburuk hakansukur hasansas umitdavala bulentkorkmaz ergunpenbe alpayozalan fatihakyel umitozat tuncaysanli sergenyalcin hakancalhanoglu burakyilmaz cengizunder caglarsoyuncu merihdemiral zekicelik yusuf yazici orkunkokcu keremakturkoglu barisalperyilmaz ferdikadioglu irfancankahveci ozantufan okayyokuslu kaanayhan mertgunok ugurcancakir altaybayindir cenktosun dorukhantokoz enesunal halildervisoglu taylanantalyali ridvanyilmaz ricardoquaresma talisca vincentaboubakar mariogomez pepe ryanbabel adrianocorreia marcelo atibahutchinson fabri josesosa dembaba gokhangonul canererkin selcukinan'.split(/\s+/)),
-}
-const turkeyInternationalNames = new Set('nihatkahveci tuncaysanli rusturecber emrebelozoglu ardaturan hamitaltintop nurisahin hakancalhanoglu burakyilmaz selcukinan canererkin gokhangonul volkandemirel mehmettopal semihsenturk gokdenizkaradeniz mehmetaurelio colinkazimrichards tugaykerimoglu hakansukur bulentkorkmaz hasansas umitdavala ergunpenbe okanburuk sergenyalcin alpayozalan cenktosun oguzhanozyakup olcaysahan volkansen cengizunder caglarsoyuncu enesunal irfancankahveci yusufyazici merihdemiral kaanayhan okayyokuslu emremor yunusmalli mevluterdinc yildiraybasturk ilhanmansiz fatihakyel umitozat zekicelik orkunkokcu keremakturkoglu barisalperyilmaz ferdikadioglu ozantufan mertgunok ugurcancakir altaybayindir dorukhantokoz halildervisoglu taylanantalyali ridvanyilmaz'.split(/\s+/))
-for (const player of rawPlayersData) {
-  const key = normalizeName(player.name)
-  const additions = Object.entries(managerCareerLinks).filter(([, names]) => names.has(key)).map(([manager]) => manager)
-  if (turkeyInternationalNames.has(key)) additions.push('turkiye')
-  if (additions.length) player.criteria = [...new Set([...player.criteria, ...additions])]
-}
-const auditedMissingPlayers = [
-  ['mehmet_topal', 'Mehmet Topal', 'fatih_terim senol_gunes turkiye super_lig'],
-  ['semih_senturk', 'Semih \u015eent\u00fcrk', 'fatih_terim turkiye super_lig'],
-  ['gokdeniz_karadeniz', 'G\u00f6kdeniz Karadeniz', 'fatih_terim turkiye super_lig'],
-  ['mehmet_aurelio', 'Mehmet Aurelio', 'fatih_terim turkiye super_lig'],
-  ['colin_kazim_richards', 'Colin Kaz\u0131m-Richards', 'fatih_terim turkiye super_lig'],
-  ['alpay_ozalan', 'Alpay \u00d6zalan', 'fatih_terim senol_gunes turkiye super_lig'],
-  ['olcay_sahan', 'Olcay \u015eahan', 'fatih_terim turkiye super_lig'],
-  ['volkan_sen', 'Volkan \u015een', 'fatih_terim turkiye super_lig'],
-  ['enes_unal', 'Enes \u00dcnal', 'fatih_terim senol_gunes turkiye super_lig'],
-  ['yusuf_yazici', 'Yusuf Yaz\u0131c\u0131', 'fatih_terim senol_gunes turkiye super_lig'],
-  ['okay_yokuslu', 'Okay Yoku\u015flu', 'fatih_terim senol_gunes turkiye super_lig'],
-  ['emre_mor', 'Emre Mor', 'fatih_terim turkiye super_lig'],
-  ['yunus_malli', 'Yunus Mall\u0131', 'fatih_terim turkiye super_lig'],
-  ['mevlut_erdinc', 'Mevl\u00fct Erdin\u00e7', 'fatih_terim turkiye super_lig'],
-  ['francesco_toldo', 'Francesco Toldo', 'fatih_terim serie_a'],
-  ['yildiray_basturk', 'Y\u0131ld\u0131ray Ba\u015ft\u00fcrk', 'senol_gunes turkiye super_lig'],
-  ['ilhan_mansiz', '\u0130lhan Mans\u0131z', 'senol_gunes turkiye super_lig'],
-  ['fatih_akyel', 'Fatih Akyel', 'senol_gunes turkiye super_lig'],
-  ['umit_ozat', '\u00dcmit \u00d6zat', 'senol_gunes turkiye super_lig'],
-  ['zeki_celik', 'Zeki \u00c7elik', 'senol_gunes turkiye super_lig'],
-  ['ozan_tufan', 'Ozan Tufan', 'senol_gunes turkiye super_lig'],
-  ['ugurcan_cakir', 'U\u011furcan \u00c7ak\u0131r', 'senol_gunes turkiye super_lig'],
-  ['altay_bayindir', 'Altay Bay\u0131nd\u0131r', 'senol_gunes turkiye super_lig'],
-  ['halil_dervisoglu', 'Halil Dervi\u015fo\u011flu', 'senol_gunes turkiye super_lig'],
-  ['taylan_antalyali', 'Taylan Antalyal\u0131', 'senol_gunes turkiye super_lig'],
-  ['fabri', 'Fabri', 'senol_gunes besiktas super_lig'],
-  ['jose_sosa', 'Jos\u00e9 Sosa', 'senol_gunes besiktas super_lig'],
-]
-const existingAuditNames = new Set(rawPlayersData.map(({ name }) => normalizeName(name)))
-for (const [id, name, tags] of auditedMissingPlayers) {
-  if (!existingAuditNames.has(normalizeName(name))) {
-    rawPlayersData.push(p(id, name, tags))
-    existingAuditNames.add(normalizeName(name))
-  }
-}
-
-const mergedPlayers = new Map()
-
-for (const player of rawPlayersData) {
-  const key = normalizeName(player.name)
-  const existing = mergedPlayers.get(key)
-  if (existing) {
-    existing.criteria = [...new Set([...existing.criteria, ...player.criteria])]
-  } else {
-    mergedPlayers.set(key, { ...player })
-  }
-}
-
-export const PLAYERS = [...mergedPlayers.values()]
+export { PLAYERS }
 export const playersData = PLAYERS
 
 export function normalizeSearch(value = '') {
