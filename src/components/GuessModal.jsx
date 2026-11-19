@@ -3,7 +3,7 @@ import { normalizeSearch } from '../data/players.js'
 
 function CriterionVisual({ item }) {
   const [failed, setFailed] = useState(!item.image)
-  const size = 'h-10 w-10 sm:h-16 sm:w-16'
+  const size = 'h-14 w-14 sm:h-16 sm:w-16'
   const manager = item.type === 'MENAJER'
   const shape = manager ? 'rounded-full' : 'rounded-xl'
   const shadow = item.type === 'LİG'
@@ -95,21 +95,21 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
   }
 
   return (
-    <div style={vpStyle} className="fixed inset-x-0 z-50 flex min-h-0 items-center justify-center overflow-y-auto bg-[#020706]/80 px-3 py-3 backdrop-blur-md sm:px-4" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section role="dialog" aria-modal="true" aria-labelledby="guess-title" className="my-auto w-full max-w-md border border-white/10 bg-[linear-gradient(145deg,#14211f,#0b1312)] p-4 shadow-[0_28px_100px_rgba(0,0,0,.65)] sm:p-7">
+    <div style={vpStyle} className="fixed inset-x-0 top-0 z-50 flex min-h-0 items-center justify-center overflow-y-auto px-4 bg-black/70 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <section role="dialog" aria-modal="true" aria-labelledby="guess-title" className="my-0 w-full max-w-md rounded-2xl border border-white/10 bg-[#121722] p-4 shadow-2xl sm:my-4 sm:p-8">
         <div className="mb-5 flex items-start justify-between">
           <div>
-            <p className={`mb-2 text-[10px] font-bold uppercase tracking-[.25em] ${mark === 'X' ? 'text-[#55d8ff]' : 'text-[#ffc15b]'}`}>{isSteal ? 'Kutu çalma' : `Sıra: Oyuncu ${mark}`}</p>
-            <h2 id="guess-title" className="scoreboard-type text-3xl font-bold uppercase leading-none tracking-wide text-white">Futbolcunu seç</h2>
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[.25em] text-sky-400">{isSteal ? 'Kutu çalma' : `Sıra: Oyuncu ${mark}`}</p>
+            <h2 id="guess-title" className="font-display text-3xl font-semibold leading-none text-white">Futbolcunu seç</h2>
           </div>
           <button type="button" onClick={onClose} aria-label="Pencereyi kapat" className="rounded-full p-2 text-white/40 transition hover:bg-white/5 hover:text-white">✕</button>
         </div>
-        <div className="mb-3 flex items-center justify-between gap-2 border border-white/[.08] bg-white/[.035] p-2 sm:mb-5 sm:gap-3 sm:p-3">
+        <div className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-white/5 bg-[#181F2E] p-2 sm:mb-5 sm:gap-3 sm:p-3">
           <div className="flex min-w-0 flex-1 items-center gap-2 text-left">
             <CriterionVisual item={row} />
             <span className="min-w-0 text-xs font-semibold leading-tight text-white sm:text-sm">{row.name}</span>
           </div>
-          <span className="scoreboard-type shrink-0 text-base font-bold text-[#b7f36a]/70">×</span>
+          <span className="shrink-0 text-xs font-bold text-white/25">×</span>
           <div className="flex min-w-0 flex-1 items-center gap-2 text-left">
             <CriterionVisual item={column} />
             <span className="min-w-0 text-xs font-semibold leading-tight text-white sm:text-sm">{column.name}</span>
@@ -154,13 +154,13 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
               spellCheck={false}
               data-lpignore="true"
               data-1p-ignore="true"
-              className="w-full border border-white/15 bg-[#080f0e] px-4 py-3 text-base text-white outline-none transition placeholder:text-white/35 focus:border-[#b7f36a]/75 focus:ring-2 focus:ring-[#b7f36a]/10 sm:py-3.5 sm:text-base"
+              className="w-full rounded-xl border border-white/10 bg-[#0B0E14] px-4 py-3 text-base text-white outline-none transition placeholder:text-white/25 focus:border-sky-400/60 focus:ring-2 focus:ring-sky-400/10 sm:py-3.5 sm:text-sm"
             />
             {showSuggestions && normalizedQuery && (
-              <ul id="player-suggestions" role="listbox" className="absolute left-0 right-0 top-[calc(100%+6px)] z-10 max-h-40 overflow-y-auto border border-white/10 bg-[#14211f] p-1.5 shadow-xl sm:max-h-60">
+              <ul id="player-suggestions" role="listbox" className="absolute left-0 right-0 top-[calc(100%+6px)] z-10 max-h-40 overflow-y-auto rounded-xl border border-white/10 bg-[#181F2E] p-1.5 shadow-xl sm:max-h-60">
                 {suggestions.length ? suggestions.map((player) => (
                   <li key={player.id} role="option" aria-selected={selectedPlayer?.id === player.id}>
-                    <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => choosePlayer(player)} className="w-full px-3 py-3 text-left text-sm text-white/85 transition hover:bg-[#b7f36a]/10 hover:text-[#d3ffa0]">{player.name}</button>
+                    <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => choosePlayer(player)} className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-white/80 transition hover:bg-sky-400/10 hover:text-sky-300">{player.name}</button>
                   </li>
                 )) : <li className="px-3 py-2.5 text-xs text-white/40">Eşleşen futbolcu bulunamadı.</li>}
               </ul>
@@ -168,8 +168,8 @@ export default function GuessModal({ row, column, mark, players, usedPlayerIds, 
           </div>
           {error && <p role="alert" className="mt-2 text-xs font-medium text-rose-300">{error}</p>}
           <div className="mt-3 flex gap-2 sm:mt-5 sm:gap-3">
-            <button type="button" onClick={submit} disabled={!query.trim()} className="min-h-12 flex-1 border border-[#b7f36a]/40 bg-[#b7f36a] px-4 py-3 text-sm font-bold text-[#09110b] transition hover:bg-[#c8ff83] disabled:cursor-not-allowed disabled:opacity-35">Onayla <span aria-hidden="true">↗</span></button>
-            <button type="button" onClick={onPass} className="broadcast-control min-h-12 px-4 py-3 text-sm font-semibold text-white/75">Pas Geç</button>
+            <button type="button" onClick={submit} disabled={!query.trim()} className="flex-1 rounded-xl bg-sky-400 px-4 py-3 text-sm font-bold text-pitch-950 transition hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-35">Onayla <span aria-hidden="true">↗</span></button>
+            <button type="button" onClick={onPass} className="rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-white/65 transition hover:border-white/25 hover:text-white">Pas Geç</button>
           </div>
         </div>
         <p className="mt-5 text-center text-[10px] text-white/30">{isSteal ? 'Çalmak için farklı ve kullanılmamış bir futbolcu seç.' : 'Futbolcu veritabanından ara · Her futbolcu bir kez kullanılabilir'}</p>

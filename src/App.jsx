@@ -11,9 +11,9 @@ function HeaderAsset({ item, label }) {
     ? 'drop-shadow(0 2px 10px rgba(255,255,255,0.12))'
     : 'drop-shadow(0 4px 12px rgba(0,0,0,0.5))'
   const shape = manager ? 'rounded-full' : 'rounded-xl'
-  const imageSize = 'h-8 w-8 sm:h-20 sm:w-20'
+  const imageSize = 'h-12 w-12 sm:h-20 sm:w-20'
   return (
-    <div className="flex h-full min-h-[68px] flex-col items-center justify-center gap-1 p-1 text-center sm:min-h-[158px] sm:gap-2 sm:p-3">
+    <div className="flex h-full min-h-[100px] flex-col items-center justify-center gap-1.5 p-1 text-center sm:min-h-[158px] sm:gap-2 sm:p-3">
       {failed ? (
         <div aria-label={`${item.name} görseli bulunamadı`} className={`flex ${imageSize} items-center justify-center ${shape} border border-white/20 bg-[#181F2E] font-display text-sm font-bold text-white shadow-lg`}>{item.short}</div>
       ) : manager ? (
@@ -193,36 +193,36 @@ export default function App() {
   }
 
   return (
-    <main className="stadium-bg h-full min-h-screen min-h-[100dvh] overflow-x-hidden overflow-y-auto text-white">
-      <div className="pitch-grain pointer-events-none fixed inset-0 opacity-70" />
-      <div className="pointer-events-none fixed -left-40 top-1/4 h-96 w-96 rounded-full bg-emerald-300/[.06] blur-[110px]" />
-      <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-col justify-center gap-2 px-2.5 pt-[max(env(safe-area-inset-top),.5rem)] pb-[max(.5rem,env(safe-area-inset-bottom))] sm:gap-4 sm:px-8 sm:py-7">
+    <main className="h-full min-h-screen min-h-[100dvh] overflow-x-hidden overflow-y-auto bg-pitch-950 text-white">
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,#131824_0%,#0B0E14_66%)]" />
+      <div className="pointer-events-none fixed -left-40 top-1/4 h-96 w-96 rounded-full bg-sky-400/[.06] blur-[110px]" />
+      <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-col justify-center gap-3 px-3 pt-[calc(env(safe-area-inset-top,0px)+2rem)] pb-[max(1rem,env(safe-area-inset-bottom))] sm:gap-4 sm:px-8 sm:py-7">
         <section className="mx-auto flex w-full max-w-5xl flex-col justify-center py-0 sm:py-6">
-          <header className="mb-2 flex items-center justify-between gap-2 border-b border-white/[.12] pb-2 sm:mb-4 sm:pb-4">
+          <header className="mb-3 flex items-center justify-between gap-2 border-b border-white/[.08] pb-2.5 sm:mb-4 sm:pb-4">
           <a href="#" className="flex shrink-0 items-center gap-2 touch-manipulation select-none" aria-label="XOX FOOTBALL">
-            <span className="scoreboard-type flex h-8 w-8 items-center justify-center border border-[#b7f36a]/40 bg-[#b7f36a] text-xs font-black tracking-tight text-[#0b1410] shadow-[0_0_24px_rgba(183,243,106,.16)]">XOX</span>
-            <span className="scoreboard-type text-base font-black tracking-[.08em] sm:text-xl">XOX <span className="text-white/65">FOOTBALL</span></span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#181F2E] font-display text-xs font-black tracking-tight text-sky-400">XOX</span>
+            <span className="font-display text-base font-black tracking-[.03em] sm:text-xl">XOX <span className="text-white/65">FOOTBALL</span></span>
           </a>
           
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => { setTimerEnabled((active) => !active); setSecondsLeft(30) }} className="broadcast-control px-2 py-1.5 text-[9px] font-bold text-white/65 sm:px-2.5 sm:py-2 sm:text-[10px] touch-manipulation select-none">{timerEnabled ? '30 sn' : '∞ Süre'}</button>
-            <button type="button" aria-pressed={stealMode} onClick={() => setStealMode((active) => !active)} className={`broadcast-control px-2 py-1.5 text-[9px] font-bold sm:px-2.5 sm:py-2 sm:text-[10px] touch-manipulation select-none ${stealMode ? 'border-[#ffc15b]/50 bg-[#ffc15b]/10 text-[#ffd48b]' : 'text-white/65'}`}>Çal {stealMode ? 'Açık' : 'Kapalı'}</button>
-            {!isStandalone && <button type="button" onClick={installApp} className="broadcast-control px-2 py-1.5 text-[9px] font-bold text-[#b7f36a] sm:px-3 sm:py-2 sm:text-[10px] touch-manipulation select-none"><span className="sm:hidden">Yükle</span><span className="hidden sm:inline">Uygulamayı Yükle</span></button>}
+            <button type="button" onClick={() => { setTimerEnabled((active) => !active); setSecondsLeft(30) }} className="rounded-lg border border-white/10 px-2 py-1.5 text-[8px] font-bold text-white/65 transition hover:border-sky-400/40 hover:text-white sm:px-2.5 sm:py-2 sm:text-[10px] touch-manipulation select-none">{timerEnabled ? '⏱ 30 sn' : '∞ Süre'}</button>
+            <button type="button" aria-pressed={stealMode} onClick={() => setStealMode((active) => !active)} className={`rounded-lg border px-2 py-1.5 text-[8px] font-bold transition sm:px-2.5 sm:py-2 sm:text-[10px] touch-manipulation select-none ${stealMode ? 'border-amber-300/30 bg-amber-300/10 text-amber-200' : 'border-white/10 text-white/65 hover:border-white/25 hover:text-white'}`}>Çal {stealMode ? 'Açık' : 'Kapalı'}</button>
+            {!isStandalone && <button type="button" onClick={installApp} className="rounded-lg border border-sky-300/25 bg-sky-300/[.08] px-2.5 py-2 text-[9px] font-bold text-sky-200 transition hover:bg-sky-300/[.14] touch-manipulation select-none sm:px-3 sm:text-[10px]"><span className="sm:hidden">⬇ Yükle</span><span className="hidden sm:inline">Uygulamayı Yükle</span></button>}
             <span className="hidden rounded-full border border-white/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[.16em] text-white/40 md:inline-flex">Antrenman modu</span>
           </div>
           </header>
 
-          <div className="broadcast-panel mb-2 flex items-center justify-between border px-3 py-2 sm:mb-3 sm:px-5 sm:py-3">
+          <div className="mb-2 flex items-center justify-between rounded-xl border border-white/[.08] bg-[#121722] px-3 py-2.5 sm:mb-3 sm:px-5 sm:py-3">
             <div className="flex items-center gap-2">
-              <span className={`h-2 w-2 rounded-full ${result ? result.winner ? 'bg-[#b7f36a]' : 'bg-white/40' : 'animate-pulse bg-[#b7f36a]'}`} />
+              <span className={`h-2 w-2 rounded-full ${result ? result.winner ? 'bg-sky-400' : 'bg-white/40' : 'animate-pulse bg-sky-400'}`} />
               <span className="text-[9px] font-bold uppercase tracking-wider text-white/55 sm:text-[10px]">{result?.winner ? <>Oyuncu <b className={result.winner === 'X' ? 'text-sky-400' : 'text-amber-400'}>{result.winner} kazandı</b></> : result ? 'Beraberlik' : givenUp ? 'Pes edildi' : <>Sıra: <b className={turn === 'X' ? 'text-sky-400' : 'text-amber-400'}>Oyuncu {turn}</b></>}</span>
               {timerEnabled && !gameOver && <span className={`font-display text-sm font-bold tabular-nums ${secondsLeft <= 8 ? 'text-rose-300' : 'text-sky-300'}`}>00:{String(secondsLeft).padStart(2, '0')}</span>}
             </div>
-            <div className="scoreboard-type flex items-center gap-2 text-lg font-black sm:gap-4 sm:text-2xl">
-              <span className="text-[#55d8ff]">X <i className="not-italic text-white">{scores.X}</i></span>
+            <div className="flex items-center gap-2 font-display text-base font-black sm:gap-4 sm:text-lg">
+              <span className="text-sky-400">X <i className="not-italic text-white">{scores.X}</i></span>
               <span className="text-[9px] font-bold text-white/35">BER <b className="text-white/75">{scores.draws}</b></span>
-              <span className="text-[#ffc15b]">O <i className="not-italic text-white">{scores.O}</i></span>
-              <button type="button" onClick={() => setScores({ X: 0, O: 0, draws: 0 })} aria-label="Skorları sıfırla" className="broadcast-control h-8 w-8 text-base text-white/60 touch-manipulation select-none">↺</button>
+              <span className="text-amber-400">O <i className="not-italic text-white">{scores.O}</i></span>
+              <button type="button" onClick={() => setScores({ X: 0, O: 0, draws: 0 })} aria-label="Skorları sıfırla" className="rounded p-1 text-xs text-white/35 transition hover:text-white/80 touch-manipulation select-none">↺</button>
             </div>
           </div>
 
@@ -234,10 +234,10 @@ export default function App() {
             </div>
           )}
 
-          <div className="broadcast-panel overflow-hidden border p-0.5 sm:p-2">
+          <div className="overflow-hidden rounded-xl border border-white/[.08] bg-[#121722] p-1 sm:rounded-2xl sm:p-2">
             <div className="grid grid-cols-4">
-                <div className="flex min-h-[72px] flex-col items-center justify-center gap-1 sm:min-h-[158px]">
-                <div className={`scoreboard-type flex h-7 w-7 items-center justify-center border text-sm font-black sm:h-10 sm:w-10 sm:text-xl ${turn === 'X' ? 'border-[#55d8ff]/35 bg-[#55d8ff]/10 text-[#55d8ff]' : 'border-[#ffc15b]/35 bg-[#ffc15b]/10 text-[#ffc15b]'}`}>{result?.winner ?? turn}</div>
+              <div className="flex min-h-[100px] flex-col items-center justify-center gap-1.5 sm:min-h-[158px]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[.08] bg-white/[.025] font-display text-xs font-bold text-sky-400 sm:h-10 sm:w-10 sm:text-sm">{result?.winner ?? turn}</div>
                 <span className="hidden text-[8px] font-semibold uppercase tracking-[.16em] text-white/25 sm:block">Oyuncu</span>
               </div>
               {boardColumns.map((column) => <div key={column.id} className="border-b border-l border-white/[.08]"><HeaderAsset item={column} label={column.type} /></div>)}
@@ -252,7 +252,7 @@ export default function App() {
                     const isRevealed = gameOver && (revealAll || pinnedCell === index || (pinnedCell === null && hoveredCell === index))
                     const answers = matchingAnswers(row, column)
                     return (
-                      <div key={`${row.id}-${column.id}`} className="h-full min-h-[72px] w-full border-l border-t border-white/[.08] sm:min-h-[130px]">
+                      <div key={`${row.id}-${column.id}`} className="h-full min-h-[88px] w-full border-l border-t border-white/[.08] sm:min-h-[130px]">
                         <Cell
                           value={value}
                           isWinning={result?.line.includes(index)}
@@ -279,12 +279,12 @@ export default function App() {
 
           <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5 sm:mt-5 sm:gap-3">
             {gameOver && <p className="w-full text-center font-display text-2xl font-bold uppercase text-sky-400">{givenUp ? 'Maçtan pes edildi' : result?.winner ? 'Maç bitti!' : 'Maç berabere!'}</p>}
-            <button type="button" onClick={reset} className="broadcast-control min-h-[40px] px-2.5 py-2 text-[9px] font-bold uppercase tracking-[.04em] text-white/65 sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Tahtayı Sıfırla <span aria-hidden="true">↻</span></button>
-            <button type="button" onClick={shuffleBoard} className="min-h-[40px] border border-[#b7f36a]/30 bg-[#b7f36a] px-2.5 py-2 text-[9px] font-bold uppercase tracking-[.04em] text-[#0b1410] transition hover:bg-[#c8ff83] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Yeni Kriterler <span aria-hidden="true">↗</span></button>
+            <button type="button" onClick={reset} className="rounded-xl border border-white/10 px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-white/55 transition hover:border-white/25 hover:text-white sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Tahtayı Sıfırla <span aria-hidden="true">↻</span></button>
+            <button type="button" onClick={shuffleBoard} className="rounded-xl bg-white px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-pitch-950 transition hover:bg-slate-200 sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Yeni Kriterler <span aria-hidden="true">⤨</span></button>
             {!gameOver ? (
-              <button type="button" onClick={() => { setGivenUp(true); setActiveCell(null); setRevealAll(true); setPinnedCell(null); setHoveredCell(null) }} className="broadcast-control min-h-[40px] border-rose-300/25 bg-rose-400/[.08] px-2.5 py-2 text-[9px] font-bold uppercase tracking-[.04em] text-rose-200 sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Pes Et &amp; Cevapları Gör</button>
+              <button type="button" onClick={() => { setGivenUp(true); setActiveCell(null); setRevealAll(true); setPinnedCell(null); setHoveredCell(null) }} className="rounded-xl border border-rose-300/25 bg-rose-400/[.08] px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-rose-200 transition hover:bg-rose-400/[.14] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Pes Et &amp; Cevapları Gör</button>
             ) : (
-              <button type="button" aria-pressed={revealAll} onClick={() => { setRevealAll((show) => !show); setPinnedCell(null); setHoveredCell(null) }} className={`broadcast-control min-h-[40px] px-3 py-2 text-[9px] font-bold uppercase tracking-[.04em] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none ${revealAll ? 'border-[#b7f36a]/30 bg-[#b7f36a]/10 text-[#d2ff9b]' : 'text-white/60'}`}>{revealAll ? 'Olası Cevapları Gizle' : 'Olası Cevapları Göster'}</button>
+              <button type="button" aria-pressed={revealAll} onClick={() => { setRevealAll((show) => !show); setPinnedCell(null); setHoveredCell(null) }} className={`rounded-xl border px-3 py-2 text-[8px] font-bold uppercase tracking-[.08em] transition sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none ${revealAll ? 'border-sky-300/30 bg-sky-300/10 text-sky-200' : 'border-white/10 text-white/55 hover:border-white/25 hover:text-white'}`}>{revealAll ? 'Olası Cevapları Gizle' : 'Olası Cevapları Göster'}</button>
             )}
           </div>
           {gameOver && !revealAll && <p className="mt-2 text-center text-[10px] text-white/30">Olası futbolcuları görmek için bir kareye tıkla veya üzerine gel.</p>}
