@@ -18,7 +18,7 @@ if ('serviceWorker' in navigator) {
       window.location.reload()
     })
 
-    navigator.serviceWorker.register('/sw.js?v=27')
+    navigator.serviceWorker.register('/sw.js?v=28')
       .then((registration) => registration.update())
       .catch((error) => {
         console.warn('FUTXO offline support could not be enabled.', error)
