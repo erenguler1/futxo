@@ -87,12 +87,80 @@ function decodePng(filePath) {
   return { width, height, channels, pixels }
 }
 
-function createIcon(size, logo) {
-  const margin = Math.round(size * 0.04)
-  const artworkSize = size - margin * 2
-  const sourceSize = Math.min(logo.width, logo.height)
-  const sourceLeft = (logo.width - sourceSize) / 2
-  const sourceTop = (logo.height - sourceSize) / 2
+function extractMark(logo) {
+  const referenceBackground = [14, 27, 47]
+  const rgba = Buffer.alloc(logo.width * logo.height * 4)
+  let minX = logo.width
+  let minY = logo.height
+  let maxX = -1
+  let maxY = -1
+
+  for (let y = 0; y < logo.height; y += 1) {
+    for (let x = 0; x < logo.width; x += 1) {
+      const source = (y * logo.width + x) * logo.channels
+      const target = (y * logo.width + x) * 4
+      const sourceColor = [logo.pixels[source], logo.pixels[source + 1], logo.pixels[source + 2]]
+      const difference = sourceColor.map((channel, index) => channel - referenceBackground[index])
+      const strongest = Math.max(...difference)
+      if (strongest <= 24) continue
+
+      const spread = Math.max(...difference) - Math.min(...difference)
+      const isWhite = spread < 48
+      const isGold = !isWhite && difference[0] > difference[2] * 1.35
+      const foreground = isWhite ? [255, 255, 255] : isGold ? [210, 194, 139] : [130, 204, 233]
+      const fullDelta = isWhite ? 241 : isGold ? 196 : 186
+      const alpha = Math.max(0, Math.min(1, (strongest - 24) / (fullDelta - 24)))
+      if (alpha < 0.025) continue
+
+      for (let channel = 0; channel < 3; channel += 1) {
+        rgba[target + channel] = Math.max(0, Math.min(255, Math.round((sourceColor[channel] - referenceBackground[channel] * (1 - alpha)) / alpha)))
+      }
+      rgba[target + 3] = Math.round(alpha * 255)
+      if (rgba[target + 3] > 20) {
+        minX = Math.min(minX, x)
+        minY = Math.min(minY, y)
+        maxX = Math.max(maxX, x)
+        maxY = Math.max(maxY, y)
+      }
+    }
+  }
+
+  if (maxX < minX || maxY < minY) throw new Error('Could not isolate FUTXO logo artwork from its dark background.')
+  const padding = 4
+  const left = Math.max(0, minX - padding)
+  const top = Math.max(0, minY - padding)
+  const right = Math.min(logo.width - 1, maxX + padding)
+  const bottom = Math.min(logo.height - 1, maxY + padding)
+  const width = right - left + 1
+  const height = bottom - top + 1
+  const pixels = Buffer.alloc(width * height * 4)
+  for (let y = 0; y < height; y += 1) {
+    const start = ((top + y) * logo.width + left) * 4
+    rgba.copy(pixels, y * width * 4, start, start + width * 4)
+  }
+  return { width, height, channels: 4, pixels }
+}
+
+function encodeRgbaPng(width, height, pixels) {
+  const header = Buffer.alloc(13)
+  header.writeUInt32BE(width, 0)
+  header.writeUInt32BE(height, 4)
+  header[8] = 8
+  header[9] = 6
+  const raw = Buffer.alloc((width * 4 + 1) * height)
+  for (let y = 0; y < height; y += 1) {
+    const row = y * (width * 4 + 1)
+    raw[row] = 0
+    pixels.copy(raw, row + 1, y * width * 4, (y + 1) * width * 4)
+  }
+  return Buffer.concat([signature, chunk('IHDR', header), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))])
+}
+
+function createIcon(size, mark) {
+  const artworkWidth = Math.round(size * 0.82)
+  const artworkHeight = Math.round(artworkWidth * mark.height / mark.width)
+  const left = Math.floor((size - artworkWidth) / 2)
+  const top = Math.floor((size - artworkHeight) / 2)
   const raw = Buffer.alloc((size * 3 + 1) * size)
 
   for (let y = 0; y < size; y += 1) {
@@ -103,31 +171,33 @@ function createIcon(size, logo) {
       raw[target] = background[0]
       raw[target + 1] = background[1]
       raw[target + 2] = background[2]
-      if (x < margin || x >= size - margin || y < margin || y >= size - margin) continue
+      if (x < left || x >= left + artworkWidth || y < top || y >= top + artworkHeight) continue
 
-      const sourceX0 = sourceLeft + ((x - margin) * sourceSize / artworkSize)
-      const sourceX1 = sourceLeft + ((x - margin + 1) * sourceSize / artworkSize)
-      const sourceY0 = sourceTop + ((y - margin) * sourceSize / artworkSize)
-      const sourceY1 = sourceTop + ((y - margin + 1) * sourceSize / artworkSize)
+      const sourceX0 = (x - left) * mark.width / artworkWidth
+      const sourceX1 = (x - left + 1) * mark.width / artworkWidth
+      const sourceY0 = (y - top) * mark.height / artworkHeight
+      const sourceY1 = (y - top + 1) * mark.height / artworkHeight
       const totalWeight = (sourceX1 - sourceX0) * (sourceY1 - sourceY0)
-      const sum = [0, 0, 0]
+      const sum = [0, 0, 0, 0]
 
       for (let sy = Math.floor(sourceY0); sy < Math.ceil(sourceY1); sy += 1) {
         const yWeight = Math.max(0, Math.min(sourceY1, sy + 1) - Math.max(sourceY0, sy))
         for (let sx = Math.floor(sourceX0); sx < Math.ceil(sourceX1); sx += 1) {
           const xWeight = Math.max(0, Math.min(sourceX1, sx + 1) - Math.max(sourceX0, sx))
           const weight = xWeight * yWeight
-          const offset = (sy * logo.width + sx) * logo.channels
-          const alpha = logo.channels === 4 ? logo.pixels[offset + 3] / 255 : 1
+          const offset = (sy * mark.width + sx) * mark.channels
+          const alpha = mark.pixels[offset + 3] / 255
           for (let channel = 0; channel < 3; channel += 1) {
-            sum[channel] += (logo.pixels[offset + channel] * alpha + background[channel] * (1 - alpha)) * weight
+            sum[channel] += mark.pixels[offset + channel] * alpha * weight
           }
+          sum[3] += alpha * weight
         }
       }
 
-      raw[target] = Math.round(sum[0] / totalWeight)
-      raw[target + 1] = Math.round(sum[1] / totalWeight)
-      raw[target + 2] = Math.round(sum[2] / totalWeight)
+      const alpha = sum[3] / totalWeight
+      for (let channel = 0; channel < 3; channel += 1) {
+        raw[target + channel] = Math.round(sum[channel] / totalWeight + background[channel] * (1 - alpha))
+      }
     }
   }
 
@@ -139,8 +209,10 @@ function createIcon(size, logo) {
   return Buffer.concat([signature, chunk('IHDR', header), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))])
 }
 
-const logo = decodePng(sourcePath)
+const logo = extractMark(decodePng(sourcePath))
+fs.writeFileSync(path.join(publicDir, 'futxo-mark.png'), encodeRgbaPng(logo.width, logo.height, logo.pixels))
+console.log(`Created public/futxo-mark.png (${logo.width}×${logo.height}, transparent mark only)`)
 for (const [size, filename] of [[180, 'apple-touch-icon.png'], [192, 'icon-192.png'], [512, 'icon-512.png']]) {
   fs.writeFileSync(path.join(publicDir, filename), createIcon(size, logo))
-  console.log(`Created public/${filename} (${size}×${size}, opaque #060911 corners)`)
+  console.log(`Created public/${filename} (${size}×${size}, full-bleed #060911)`)
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xox-football-v16'
+const CACHE_NAME = 'xox-football-v17'
 const SHELL_FILES = [
   '/',
   '/index.html',
@@ -7,6 +7,7 @@ const SHELL_FILES = [
   '/icon-192.png',
   '/icon-512.png',
   '/futxo-logo.png',
+  '/futxo-mark.png',
   '/assets/ac_milan.png',
   '/assets/argentina.png',
   '/assets/arsene_wenger.png',

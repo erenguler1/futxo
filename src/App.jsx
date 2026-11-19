@@ -203,7 +203,7 @@ export default function App() {
         <section className="mx-auto flex w-full max-w-5xl flex-col justify-center py-0 sm:py-6">
           <header className="mb-3 flex items-center justify-between gap-2 border-b border-white/[.08] pb-2.5 sm:mb-4 sm:pb-4">
           <a href="#" className="flex shrink-0 items-center gap-2 touch-manipulation select-none" aria-label="FUTXO">
-            <img src="/futxo-logo.png" alt="" className="h-9 w-9 rounded-xl object-cover sm:h-10 sm:w-10" />
+            <img src="/futxo-mark.png" alt="" className="h-7 w-12 shrink-0 object-contain sm:h-8 sm:w-14" />
             <span className="font-display text-base font-black tracking-[.08em] sm:text-xl">FUTXO</span>
           </a>
           
@@ -284,14 +284,14 @@ export default function App() {
             <span className="flex items-center gap-1.5"><span className="inline-block h-1.5 w-1.5 rounded-full bg-sky-400" />{board.filter(Boolean).length} / 9 oynandı</span>
           </div>
 
-          <div className="mt-2 grid grid-cols-2 gap-2.5 sm:mt-5 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
-            {gameOver && <p className="col-span-2 w-full text-center font-display text-2xl font-bold uppercase text-sky-400">{givenUp ? 'Maçtan pes edildi' : result?.winner ? 'Maç bitti!' : 'Maç berabere!'}</p>}
-            <LiquidMetalButton type="button" onClick={shuffleBoard} className="primary-action col-span-2 w-full min-h-[48px] px-4 py-3 sm:col-span-1 sm:w-auto sm:px-5">Yeni Kriterler <span aria-hidden="true">⤨</span></LiquidMetalButton>
-            <button type="button" onClick={reset} className="action-secondary h-11 min-h-11 w-full min-w-0 whitespace-nowrap border border-white/10 bg-white/[.035] px-1.5 text-center font-display text-[10px] font-bold uppercase leading-none tracking-[.01em] text-white/70 transition hover:border-white/25 hover:text-white sm:w-auto sm:px-5 sm:text-[10px] sm:tracking-[.08em] touch-manipulation select-none">Tahtayı Sıfırla</button>
+          {gameOver && <p className="mt-2 text-center font-display text-2xl font-bold uppercase text-sky-400">{givenUp ? 'Maçtan pes edildi' : result?.winner ? 'Maç bitti!' : 'Maç berabere!'}</p>}
+          <div className="mt-2 flex items-center justify-center gap-1.5 sm:mt-5 sm:gap-3">
+            <button type="button" onClick={reset} className="action-secondary h-11 min-h-11 min-w-0 flex-[1.25] whitespace-nowrap border border-white/10 bg-white/[.035] px-1 text-center font-display text-[8px] font-bold uppercase leading-none tracking-tight text-white/70 transition hover:border-white/25 hover:text-white sm:flex-none sm:px-5 sm:text-[10px] sm:tracking-[.08em] touch-manipulation select-none">Tahtayı Sıfırla</button>
+            <LiquidMetalButton type="button" onClick={shuffleBoard} className="primary-action compact-mobile min-h-[48px] min-w-0 flex-[1.5] sm:flex-none sm:px-5">Yeni Kriterler <span aria-hidden="true">⤨</span></LiquidMetalButton>
             {!gameOver ? (
-              <button type="button" onClick={() => { setGivenUp(true); setActiveCell(null); setRevealAll(true); setPinnedCell(null); setHoveredCell(null) }} className="action-secondary h-11 min-h-11 w-full min-w-0 whitespace-nowrap border border-rose-300/25 bg-rose-400/[.08] px-1.5 text-center font-display text-[10px] font-bold uppercase leading-none tracking-[.01em] text-rose-200 transition hover:bg-rose-400/[.14] sm:w-auto sm:px-5 sm:text-[10px] sm:tracking-[.08em] touch-manipulation select-none">Pes Et &amp; Cevapları Gör</button>
+              <button type="button" onClick={() => { setGivenUp(true); setActiveCell(null); setRevealAll(true); setPinnedCell(null); setHoveredCell(null) }} className="action-secondary h-11 min-h-11 min-w-0 flex-[1.75] whitespace-nowrap border border-rose-300/25 bg-rose-400/[.08] px-1 text-center font-display text-[8px] font-bold uppercase leading-none tracking-tight text-rose-200 transition hover:bg-rose-400/[.14] sm:flex-none sm:px-5 sm:text-[10px] sm:tracking-[.08em] touch-manipulation select-none">Pes Et &amp; Cevapları Gör</button>
             ) : (
-              <button type="button" aria-pressed={revealAll} onClick={() => { setRevealAll((show) => !show); setPinnedCell(null); setHoveredCell(null) }} className="action-secondary h-11 min-h-11 w-full min-w-0 whitespace-nowrap border border-white/10 bg-white/[.035] px-1.5 text-center font-display text-[10px] font-bold uppercase leading-none tracking-[.01em] text-white/70 transition hover:border-white/25 hover:text-white sm:w-auto sm:px-5 sm:text-[10px] sm:tracking-[.08em] touch-manipulation select-none">{revealAll ? 'Olası Cevapları Gizle' : 'Olası Cevapları Göster'}</button>
+              <button type="button" aria-pressed={revealAll} onClick={() => { setRevealAll((show) => !show); setPinnedCell(null); setHoveredCell(null) }} className="action-secondary h-11 min-h-11 min-w-0 flex-[1.75] whitespace-nowrap border border-white/10 bg-white/[.035] px-1 text-center font-display text-[8px] font-bold uppercase leading-none tracking-tight text-white/70 transition hover:border-white/25 hover:text-white sm:flex-none sm:px-5 sm:text-[10px] sm:tracking-[.08em] touch-manipulation select-none">{revealAll ? 'Olası Cevapları Gizle' : 'Olası Cevapları Göster'}</button>
             )}
           </div>
           {gameOver && !revealAll && <p className="mt-2 text-center text-[10px] text-white/30">Olası futbolcuları görmek için bir kareye tıkla veya üzerine gel.</p>}
