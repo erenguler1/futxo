@@ -35,7 +35,30 @@ CLUB_ALIASES = {
     "juventus": ["Juventus", "Juventus FC"],
     "chelsea": ["Chelsea", "Chelsea FC"],
     "psg": ["PSG", "Paris Saint-Germain", "Paris Saint Germain"],
+    "manchester_united": ["Manchester United", "Manchester United FC", "Man Utd"],
+    "manchester_city": ["Manchester City", "Manchester City FC", "Man City"],
+    "tottenham": ["Tottenham Hotspur", "Tottenham Hotspur FC", "Tottenham"],
+    "liverpool": ["Liverpool FC", "Liverpool"],
+    "arsenal": ["Arsenal FC", "Arsenal"],
+    "napoli": ["SSC Napoli", "Napoli"],
+    "roma": ["Associazione Sportiva Roma", "AS Roma", "Roma"],
+    "trabzonspor": ["Trabzonspor", "Trabzonspor A.Ş."],
+    "borussia_dortmund": ["Borussia Dortmund", "Borussia Dortmund GmbH & Co. KGaA"],
+    "lyon": ["Olympique Lyon", "Olympique Lyonnais"],
+    "marseille": ["Olympique Marseille", "Olympique de Marseille"],
+    "lille": ["LOSC Lille", "Lille OSC", "Lille"],
+    "atletico_madrid": ["Atlético de Madrid", "Atlético Madrid", "Atletico Madrid"],
+    "aston_villa": ["Aston Villa", "Aston Villa FC"],
+    "porto": ["FC Porto", "Porto"],
+    "benfica": ["SL Benfica", "Benfica"],
+    "sporting_cp": ["Sporting CP", "Sporting Clube de Portugal", "Sporting Lisbon"],
 }
+
+ADDED_CLUB_IDS = [
+    "manchester_united", "manchester_city", "tottenham", "liverpool", "arsenal",
+    "napoli", "roma", "trabzonspor", "borussia_dortmund", "lyon", "marseille",
+    "lille", "atletico_madrid", "aston_villa", "porto", "benfica", "sporting_cp",
+]
 
 NATION_ALIASES = {
     "turkiye": ["Turkey", "Türkiye"],
@@ -139,10 +162,10 @@ def read_criteria():
         source,
     ):
         criteria.append({"id": match.group(1), "name": match.group(2), "type": match.group(3)})
-    expected = {"MENAJER": 11, "TAKIM": 11, "ULUS": 4}
+    expected = {"MENAJER": 11, "TAKIM": 28, "ULUS": 4}
     counts = {kind: sum(item["type"] == kind for item in criteria) for kind in expected}
-    if counts != expected or len(criteria) != 26:
-        raise RuntimeError(f"Expected exactly 26 supported criteria (11/11/4); parsed {counts}.")
+    if counts != expected or len(criteria) != 43:
+        raise RuntimeError(f"Expected exactly 43 supported criteria (11/28/4); parsed {counts}.")
     return criteria
 
 
@@ -375,6 +398,11 @@ def main():
     for item in criteria:
         if item["id"] in club_ids:
             print(f"  {item['id']}: {club_ids[item['id']]}")
+    print("\nNew club player counts:")
+    for club_id in ADDED_CLUB_IDS:
+        item = by_id[club_id]
+        count = sum(club_id in player["criteria"] for player in merged)
+        print(f"  {item['name']}: {count}")
     print("\nBefore / after:")
     print(f"  Total players: {len(existing)} -> {len(merged)}")
     print(f"  Eligible Kaggle records (2+ criteria): {len(kaggle)}")

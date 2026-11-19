@@ -24,6 +24,23 @@ const clubs = [
   { id: 'juventus', name: 'Juventus', image: '/assets/juventus.png', short: 'JUV', type: 'TAKIM' },
   { id: 'chelsea', name: 'Chelsea', image: '/assets/chelsea.png', short: 'CHE', type: 'TAKIM' },
   { id: 'psg', name: 'PSG', image: '/assets/psg.png', short: 'PSG', type: 'TAKIM' },
+  { id: 'manchester_united', name: 'Manchester United', image: '/assets/man-united.png', short: 'MUN', type: 'TAKIM' },
+  { id: 'manchester_city', name: 'Manchester City', image: '/assets/man-city.png', short: 'MCI', type: 'TAKIM' },
+  { id: 'tottenham', name: 'Tottenham Hotspur', image: '/assets/tottenham.png', short: 'TOT', type: 'TAKIM' },
+  { id: 'liverpool', name: 'Liverpool', image: '/assets/liverpool.png', short: 'LIV', type: 'TAKIM' },
+  { id: 'arsenal', name: 'Arsenal', image: '/assets/arsenal.png', short: 'ARS', type: 'TAKIM' },
+  { id: 'napoli', name: 'Napoli', image: '/assets/napoli.png', short: 'NAP', type: 'TAKIM' },
+  { id: 'roma', name: 'Roma', image: '/assets/roma.png', short: 'ROM', type: 'TAKIM' },
+  { id: 'trabzonspor', name: 'Trabzonspor', image: '/assets/trabzonspor.png', short: 'TS', type: 'TAKIM' },
+  { id: 'borussia_dortmund', name: 'Borussia Dortmund', image: '/assets/dortmund.png', short: 'BVB', type: 'TAKIM' },
+  { id: 'lyon', name: 'Olympique Lyonnais', image: '/assets/lyon.png', short: 'OL', type: 'TAKIM' },
+  { id: 'marseille', name: 'Olympique de Marseille', image: '/assets/marseille.png', short: 'OM', type: 'TAKIM' },
+  { id: 'lille', name: 'Lille', image: '/assets/lille.png', short: 'LOSC', type: 'TAKIM' },
+  { id: 'atletico_madrid', name: 'Atlético Madrid', image: '/assets/atletico-madrid.png', short: 'ATM', type: 'TAKIM' },
+  { id: 'aston_villa', name: 'Aston Villa', image: '/assets/aston-villa.png', short: 'AVL', type: 'TAKIM' },
+  { id: 'porto', name: 'Porto', image: '/assets/porto.png', short: 'FCP', type: 'TAKIM' },
+  { id: 'benfica', name: 'Benfica', image: '/assets/benfica.png', short: 'SLB', type: 'TAKIM' },
+  { id: 'sporting_cp', name: 'Sporting CP', image: '/assets/sporting-lisbon.png', short: 'SCP', type: 'TAKIM' },
 ]
 
 const nations = [

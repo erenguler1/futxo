@@ -21,7 +21,8 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "fenerbahce",
-      "real_madrid"
+      "real_madrid",
+      "arsenal"
     ]
   },
   {
@@ -32,7 +33,9 @@ const PLAYERS = [
       "jurgen_klopp",
       "okan_buruk",
       "galatasaray",
-      "barcelona"
+      "barcelona",
+      "manchester_city",
+      "borussia_dortmund"
     ]
   },
   {
@@ -56,6 +59,7 @@ const PLAYERS = [
       "diego_simeone",
       "galatasaray",
       "barcelona",
+      "atletico_madrid",
       "turkiye"
     ]
   },
@@ -69,6 +73,8 @@ const PLAYERS = [
       "galatasaray",
       "besiktas",
       "fenerbahce",
+      "trabzonspor",
+      "lille",
       "turkiye"
     ]
   },
@@ -95,6 +101,7 @@ const PLAYERS = [
       "senol_gunes",
       "diego_simeone",
       "fenerbahce",
+      "atletico_madrid",
       "turkiye"
     ]
   },
@@ -126,7 +133,9 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "fenerbahce",
-      "inter"
+      "inter",
+      "manchester_city",
+      "roma"
     ]
   },
   {
@@ -143,6 +152,7 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "fenerbahce",
+      "manchester_united",
       "brazil"
     ]
   },
@@ -151,7 +161,8 @@ const PLAYERS = [
     "name": "Sofyan Amrabat",
     "criteria": [
       "jose_mourinho",
-      "fenerbahce"
+      "fenerbahce",
+      "manchester_united"
     ]
   },
   {
@@ -168,7 +179,9 @@ const PLAYERS = [
     "name": "Victor Osimhen",
     "criteria": [
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "napoli",
+      "lille"
     ]
   },
   {
@@ -189,7 +202,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "napoli"
     ]
   },
   {
@@ -198,7 +212,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "tottenham"
     ]
   },
   {
@@ -219,7 +234,9 @@ const PLAYERS = [
       "galatasaray",
       "besiktas",
       "fenerbahce",
-      "chelsea"
+      "chelsea",
+      "borussia_dortmund",
+      "marseille"
     ]
   },
   {
@@ -228,7 +245,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "sergen_yalcin",
-      "besiktas"
+      "besiktas",
+      "benfica"
     ]
   },
   {
@@ -236,7 +254,8 @@ const PLAYERS = [
     "name": "Ciro Immobile",
     "criteria": [
       "jurgen_klopp",
-      "besiktas"
+      "besiktas",
+      "borussia_dortmund"
     ]
   },
   {
@@ -247,7 +266,9 @@ const PLAYERS = [
       "jose_mourinho",
       "senol_gunes",
       "galatasaray",
-      "besiktas"
+      "besiktas",
+      "tottenham",
+      "benfica"
     ]
   },
   {
@@ -257,7 +278,9 @@ const PLAYERS = [
       "arsene_wenger",
       "senol_gunes",
       "jurgen_klopp",
-      "besiktas"
+      "besiktas",
+      "liverpool",
+      "arsenal"
     ]
   },
   {
@@ -276,6 +299,8 @@ const PLAYERS = [
       "sergen_yalcin",
       "diego_simeone",
       "besiktas",
+      "arsenal",
+      "atletico_madrid",
       "brazil"
     ]
   },
@@ -285,7 +310,8 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "sergen_yalcin",
-      "besiktas"
+      "besiktas",
+      "porto"
     ]
   },
   {
@@ -294,7 +320,8 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "besiktas",
-      "chelsea"
+      "chelsea",
+      "porto"
     ]
   },
   {
@@ -306,7 +333,9 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "besiktas",
-      "real_madrid"
+      "real_madrid",
+      "porto",
+      "brazil"
     ]
   },
   {
@@ -345,14 +374,17 @@ const PLAYERS = [
     "name": "Robin van Persie",
     "criteria": [
       "arsene_wenger",
-      "fenerbahce"
+      "fenerbahce",
+      "manchester_united"
     ]
   },
   {
     "id": "nani",
     "name": "Nani",
     "criteria": [
-      "fenerbahce"
+      "fenerbahce",
+      "manchester_united",
+      "sporting_cp"
     ]
   },
   {
@@ -380,6 +412,7 @@ const PLAYERS = [
       "diego_simeone",
       "galatasaray",
       "fenerbahce",
+      "atletico_madrid",
       "turkiye"
     ]
   },
@@ -454,6 +487,8 @@ const PLAYERS = [
       "fatih_terim",
       "jurgen_klopp",
       "real_madrid",
+      "liverpool",
+      "borussia_dortmund",
       "turkiye"
     ]
   },
@@ -526,7 +561,8 @@ const PLAYERS = [
     "criteria": [
       "arsene_wenger",
       "galatasaray",
-      "inter"
+      "inter",
+      "arsenal"
     ]
   },
   {
@@ -536,6 +572,8 @@ const PLAYERS = [
       "fatih_terim",
       "okan_buruk",
       "galatasaray",
+      "lyon",
+      "marseille",
       "france"
     ]
   },
@@ -546,7 +584,8 @@ const PLAYERS = [
       "jose_mourinho",
       "okan_buruk",
       "galatasaray",
-      "chelsea"
+      "chelsea",
+      "manchester_united"
     ]
   },
   {
@@ -554,7 +593,9 @@ const PLAYERS = [
     "name": "Wilfried Zaha",
     "criteria": [
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "manchester_united",
+      "lyon"
     ]
   },
   {
@@ -564,6 +605,9 @@ const PLAYERS = [
       "jose_mourinho",
       "okan_buruk",
       "galatasaray",
+      "tottenham",
+      "napoli",
+      "lyon",
       "france"
     ]
   },
@@ -574,7 +618,8 @@ const PLAYERS = [
       "jose_mourinho",
       "okan_buruk",
       "galatasaray",
-      "psg"
+      "psg",
+      "tottenham"
     ]
   },
   {
@@ -594,7 +639,8 @@ const PLAYERS = [
     "criteria": [
       "arsene_wenger",
       "sergen_yalcin",
-      "besiktas"
+      "besiktas",
+      "arsenal"
     ]
   },
   {
@@ -645,7 +691,10 @@ const PLAYERS = [
       "arsene_wenger",
       "jose_mourinho",
       "barcelona",
-      "inter"
+      "inter",
+      "manchester_united",
+      "arsenal",
+      "marseille"
     ]
   },
   {
@@ -653,7 +702,8 @@ const PLAYERS = [
     "name": "Aaron Ramsey",
     "criteria": [
       "arsene_wenger",
-      "juventus"
+      "juventus",
+      "arsenal"
     ]
   },
   {
@@ -663,6 +713,8 @@ const PLAYERS = [
       "arsene_wenger",
       "ac_milan",
       "chelsea",
+      "arsenal",
+      "lille",
       "france"
     ]
   },
@@ -671,14 +723,16 @@ const PLAYERS = [
     "name": "Theo Walcott",
     "criteria": [
       "arsene_wenger",
-      "carlo_ancelotti"
+      "carlo_ancelotti",
+      "arsenal"
     ]
   },
   {
     "id": "santi_cazorla",
     "name": "Santi Cazorla",
     "criteria": [
-      "arsene_wenger"
+      "arsene_wenger",
+      "arsenal"
     ]
   },
   {
@@ -687,6 +741,7 @@ const PLAYERS = [
     "criteria": [
       "arsene_wenger",
       "pep_guardiola",
+      "manchester_city",
       "france"
     ]
   },
@@ -721,7 +776,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "fatih_terim",
-      "galatasaray"
+      "galatasaray",
+      "lyon"
     ]
   },
   {
@@ -730,7 +786,9 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "manchester_city",
+      "roma"
     ]
   },
   {
@@ -740,7 +798,8 @@ const PLAYERS = [
       "pep_guardiola",
       "okan_buruk",
       "galatasaray",
-      "bayern_munich"
+      "bayern_munich",
+      "manchester_city"
     ]
   },
   {
@@ -759,14 +818,18 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "manchester_city",
+      "napoli"
     ]
   },
   {
     "id": "erling_haaland",
     "name": "Erling Haaland",
     "criteria": [
-      "pep_guardiola"
+      "pep_guardiola",
+      "manchester_city",
+      "borussia_dortmund"
     ]
   },
   {
@@ -774,6 +837,7 @@ const PLAYERS = [
     "name": "Sergio Agüero",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
       "argentina"
     ]
   },
@@ -781,7 +845,9 @@ const PLAYERS = [
     "id": "bernardo_silva",
     "name": "Bernardo Silva",
     "criteria": [
-      "pep_guardiola"
+      "pep_guardiola",
+      "manchester_city",
+      "benfica"
     ]
   },
   {
@@ -789,7 +855,9 @@ const PLAYERS = [
     "name": "Rodri",
     "criteria": [
       "pep_guardiola",
-      "diego_simeone"
+      "diego_simeone",
+      "manchester_city",
+      "atletico_madrid"
     ]
   },
   {
@@ -797,7 +865,10 @@ const PLAYERS = [
     "name": "Raheem Sterling",
     "criteria": [
       "pep_guardiola",
-      "chelsea"
+      "chelsea",
+      "manchester_city",
+      "liverpool",
+      "arsenal"
     ]
   },
   {
@@ -805,6 +876,7 @@ const PLAYERS = [
     "name": "Riyad Mahrez",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
       "france"
     ]
   },
@@ -813,7 +885,9 @@ const PLAYERS = [
     "name": "Kyle Walker",
     "criteria": [
       "pep_guardiola",
-      "ac_milan"
+      "ac_milan",
+      "manchester_city",
+      "tottenham"
     ]
   },
   {
@@ -824,7 +898,9 @@ const PLAYERS = [
       "barcelona",
       "bayern_munich",
       "inter",
-      "juventus"
+      "juventus",
+      "manchester_city",
+      "benfica"
     ]
   },
   {
@@ -834,6 +910,8 @@ const PLAYERS = [
       "pep_guardiola",
       "carlo_ancelotti",
       "fenerbahce",
+      "manchester_city",
+      "benfica",
       "brazil"
     ]
   },
@@ -841,14 +919,16 @@ const PLAYERS = [
     "id": "phil_foden",
     "name": "Phil Foden",
     "criteria": [
-      "pep_guardiola"
+      "pep_guardiola",
+      "manchester_city"
     ]
   },
   {
     "id": "david_silva",
     "name": "David Silva",
     "criteria": [
-      "pep_guardiola"
+      "pep_guardiola",
+      "manchester_city"
     ]
   },
   {
@@ -857,6 +937,7 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "barcelona",
+      "manchester_city",
       "france"
     ]
   },
@@ -937,7 +1018,8 @@ const PLAYERS = [
       "ac_milan",
       "inter",
       "juventus",
-      "psg"
+      "psg",
+      "manchester_united"
     ]
   },
   {
@@ -947,7 +1029,8 @@ const PLAYERS = [
       "pep_guardiola",
       "jose_mourinho",
       "barcelona",
-      "chelsea"
+      "chelsea",
+      "roma"
     ]
   },
   {
@@ -956,7 +1039,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "diego_simeone",
-      "barcelona"
+      "barcelona",
+      "atletico_madrid"
     ]
   },
   {
@@ -1000,7 +1084,8 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "real_madrid",
-      "juventus"
+      "juventus",
+      "manchester_united"
     ]
   },
   {
@@ -1010,7 +1095,8 @@ const PLAYERS = [
       "jose_mourinho",
       "carlo_ancelotti",
       "zinedine_zidane",
-      "real_madrid"
+      "real_madrid",
+      "tottenham"
     ]
   },
   {
@@ -1034,6 +1120,8 @@ const PLAYERS = [
       "zinedine_zidane",
       "besiktas",
       "real_madrid",
+      "lyon",
+      "sporting_cp",
       "brazil"
     ]
   },
@@ -1045,6 +1133,7 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "real_madrid",
+      "manchester_united",
       "brazil"
     ]
   },
@@ -1063,7 +1152,8 @@ const PLAYERS = [
     "name": "Jude Bellingham",
     "criteria": [
       "carlo_ancelotti",
-      "real_madrid"
+      "real_madrid",
+      "borussia_dortmund"
     ]
   },
   {
@@ -1082,7 +1172,11 @@ const PLAYERS = [
     "name": "Luis Suárez",
     "criteria": [
       "diego_simeone",
-      "barcelona"
+      "barcelona",
+      "liverpool",
+      "marseille",
+      "atletico_madrid",
+      "sporting_cp"
     ]
   },
   {
@@ -1101,7 +1195,9 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "jurgen_klopp",
-      "chelsea"
+      "chelsea",
+      "liverpool",
+      "roma"
     ]
   },
   {
@@ -1110,6 +1206,7 @@ const PLAYERS = [
     "criteria": [
       "jurgen_klopp",
       "bayern_munich",
+      "liverpool",
       "france"
     ]
   },
@@ -1118,6 +1215,7 @@ const PLAYERS = [
     "name": "Roberto Firmino",
     "criteria": [
       "jurgen_klopp",
+      "liverpool",
       "brazil"
     ]
   },
@@ -1125,7 +1223,8 @@ const PLAYERS = [
     "id": "virgil_van_dijk",
     "name": "Virgil van Dijk",
     "criteria": [
-      "jurgen_klopp"
+      "jurgen_klopp",
+      "liverpool"
     ]
   },
   {
@@ -1133,7 +1232,8 @@ const PLAYERS = [
     "name": "Trent Alexander-Arnold",
     "criteria": [
       "jurgen_klopp",
-      "real_madrid"
+      "real_madrid",
+      "liverpool"
     ]
   },
   {
@@ -1142,6 +1242,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "jurgen_klopp",
+      "liverpool",
+      "roma",
       "brazil"
     ]
   },
@@ -1152,7 +1254,8 @@ const PLAYERS = [
       "pep_guardiola",
       "jurgen_klopp",
       "bayern_munich",
-      "inter"
+      "inter",
+      "liverpool"
     ]
   },
   {
@@ -1160,7 +1263,9 @@ const PLAYERS = [
     "name": "Divock Origi",
     "criteria": [
       "jurgen_klopp",
-      "ac_milan"
+      "ac_milan",
+      "liverpool",
+      "lille"
     ]
   },
   {
@@ -1170,14 +1275,16 @@ const PLAYERS = [
       "senol_gunes",
       "jurgen_klopp",
       "sergen_yalcin",
-      "besiktas"
+      "besiktas",
+      "liverpool"
     ]
   },
   {
     "id": "jordan_henderson",
     "name": "Jordan Henderson",
     "criteria": [
-      "jurgen_klopp"
+      "jurgen_klopp",
+      "liverpool"
     ]
   },
   {
@@ -1188,6 +1295,7 @@ const PLAYERS = [
       "carlo_ancelotti",
       "jurgen_klopp",
       "real_madrid",
+      "liverpool",
       "brazil"
     ]
   },
@@ -1195,7 +1303,9 @@ const PLAYERS = [
     "id": "james_milner",
     "name": "James Milner",
     "criteria": [
-      "jurgen_klopp"
+      "jurgen_klopp",
+      "manchester_city",
+      "liverpool"
     ]
   },
   {
@@ -1206,7 +1316,8 @@ const PLAYERS = [
       "carlo_ancelotti",
       "jurgen_klopp",
       "barcelona",
-      "bayern_munich"
+      "bayern_munich",
+      "borussia_dortmund"
     ]
   },
   {
@@ -1215,14 +1326,17 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "jurgen_klopp",
-      "bayern_munich"
+      "bayern_munich",
+      "roma",
+      "borussia_dortmund"
     ]
   },
   {
     "id": "marco_reus",
     "name": "Marco Reus",
     "criteria": [
-      "jurgen_klopp"
+      "jurgen_klopp",
+      "borussia_dortmund"
     ]
   },
   {
@@ -1231,7 +1345,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "jurgen_klopp",
-      "bayern_munich"
+      "bayern_munich",
+      "borussia_dortmund"
     ]
   },
   {
@@ -1240,7 +1355,9 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "jurgen_klopp",
-      "besiktas"
+      "besiktas",
+      "manchester_united",
+      "borussia_dortmund"
     ]
   },
   {
@@ -1248,7 +1365,8 @@ const PLAYERS = [
     "name": "Frank Lampard",
     "criteria": [
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "manchester_city"
     ]
   },
   {
@@ -1263,7 +1381,8 @@ const PLAYERS = [
     "id": "wayne_rooney",
     "name": "Wayne Rooney",
     "criteria": [
-      "jose_mourinho"
+      "jose_mourinho",
+      "manchester_united"
     ]
   },
   {
@@ -1307,7 +1426,8 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "real_madrid",
-      "bayern_munich"
+      "bayern_munich",
+      "porto"
     ]
   },
   {
@@ -1385,6 +1505,8 @@ const PLAYERS = [
       "real_madrid",
       "juventus",
       "psg",
+      "manchester_united",
+      "benfica",
       "argentina"
     ]
   },
@@ -1394,7 +1516,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "carlo_ancelotti",
-      "real_madrid"
+      "real_madrid",
+      "porto"
     ]
   },
   {
@@ -1404,7 +1527,8 @@ const PLAYERS = [
       "jose_mourinho",
       "carlo_ancelotti",
       "zinedine_zidane",
-      "real_madrid"
+      "real_madrid",
+      "sporting_cp"
     ]
   },
   {
@@ -1415,6 +1539,7 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "real_madrid",
+      "manchester_united",
       "france"
     ]
   },
@@ -1445,7 +1570,8 @@ const PLAYERS = [
       "jose_mourinho",
       "diego_simeone",
       "ac_milan",
-      "chelsea"
+      "chelsea",
+      "atletico_madrid"
     ]
   },
   {
@@ -1456,6 +1582,8 @@ const PLAYERS = [
       "barcelona",
       "bayern_munich",
       "inter",
+      "liverpool",
+      "aston_villa",
       "brazil"
     ]
   },
@@ -1467,7 +1595,8 @@ const PLAYERS = [
       "carlo_ancelotti",
       "jurgen_klopp",
       "barcelona",
-      "bayern_munich"
+      "bayern_munich",
+      "liverpool"
     ]
   },
   {
@@ -1476,7 +1605,9 @@ const PLAYERS = [
     "criteria": [
       "jurgen_klopp",
       "bayern_munich",
-      "juventus"
+      "juventus",
+      "liverpool",
+      "borussia_dortmund"
     ]
   },
   {
@@ -1597,6 +1728,7 @@ const PLAYERS = [
       "senol_gunes",
       "besiktas",
       "fenerbahce",
+      "benfica",
       "brazil"
     ]
   },
@@ -1677,6 +1809,7 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "real_madrid",
+      "lyon",
       "brazil"
     ]
   },
@@ -1715,6 +1848,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "diego_simeone",
+      "manchester_city",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -1723,6 +1858,7 @@ const PLAYERS = [
     "name": "Rodrigo De Paul",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -1740,7 +1876,8 @@ const PLAYERS = [
     "criteria": [
       "arsene_wenger",
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "roma"
     ]
   },
   {
@@ -1767,7 +1904,8 @@ const PLAYERS = [
     "criteria": [
       "arsene_wenger",
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "arsenal"
     ]
   },
   {
@@ -1784,7 +1922,9 @@ const PLAYERS = [
     "id": "florentmalouda",
     "name": "Florent Malouda",
     "criteria": [
-      "chelsea"
+      "chelsea",
+      "trabzonspor",
+      "france"
     ]
   },
   {
@@ -1798,7 +1938,9 @@ const PLAYERS = [
     "id": "joecole",
     "name": "Joe Cole",
     "criteria": [
-      "chelsea"
+      "chelsea",
+      "liverpool",
+      "aston_villa"
     ]
   },
   {
@@ -1814,7 +1956,11 @@ const PLAYERS = [
     "name": "Nemanja Matić",
     "criteria": [
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "manchester_united",
+      "roma",
+      "lyon",
+      "benfica"
     ]
   },
   {
@@ -1823,7 +1969,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "diego_simeone",
-      "chelsea"
+      "chelsea",
+      "atletico_madrid"
     ]
   },
   {
@@ -1832,6 +1979,7 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "chelsea",
+      "arsenal",
       "brazil"
     ]
   },
@@ -1857,14 +2005,17 @@ const PLAYERS = [
     "id": "jorginho",
     "name": "Jorginho",
     "criteria": [
-      "chelsea"
+      "chelsea",
+      "arsenal",
+      "napoli"
     ]
   },
   {
     "id": "masonmount",
     "name": "Mason Mount",
     "criteria": [
-      "chelsea"
+      "chelsea",
+      "manchester_united"
     ]
   },
   {
@@ -1879,7 +2030,8 @@ const PLAYERS = [
     "name": "Cole Palmer",
     "criteria": [
       "pep_guardiola",
-      "chelsea"
+      "chelsea",
+      "manchester_city"
     ]
   },
   {
@@ -1887,6 +2039,7 @@ const PLAYERS = [
     "name": "Enzo Fernández",
     "criteria": [
       "chelsea",
+      "benfica",
       "argentina"
     ]
   },
@@ -1933,13 +2086,18 @@ const PLAYERS = [
   {
     "id": "nemanjavidic",
     "name": "Nemanja Vidić",
-    "criteria": []
+    "criteria": [
+      "inter",
+      "manchester_united"
+    ]
   },
   {
     "id": "patriceevra",
     "name": "Patrice Evra",
     "criteria": [
       "juventus",
+      "manchester_united",
+      "marseille",
       "france"
     ]
   },
@@ -1953,13 +2111,17 @@ const PLAYERS = [
     "name": "Carlos Tévez",
     "criteria": [
       "juventus",
+      "manchester_city",
       "argentina"
     ]
   },
   {
     "id": "michaelcarrick",
     "name": "Michael Carrick",
-    "criteria": []
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united"
+    ]
   },
   {
     "id": "garyneville",
@@ -1984,20 +2146,26 @@ const PLAYERS = [
   {
     "id": "brunofernandes",
     "name": "Bruno Fernandes",
-    "criteria": []
+    "criteria": [
+      "manchester_united",
+      "sporting_cp"
+    ]
   },
   {
     "id": "marcusrashford",
     "name": "Marcus Rashford",
     "criteria": [
       "jose_mourinho",
-      "barcelona"
+      "barcelona",
+      "manchester_united",
+      "aston_villa"
     ]
   },
   {
     "id": "lisandromartinez",
     "name": "Lisandro Martínez",
     "criteria": [
+      "manchester_united",
       "argentina"
     ]
   },
@@ -2006,7 +2174,8 @@ const PLAYERS = [
     "name": "Matthijs de Ligt",
     "criteria": [
       "bayern_munich",
-      "juventus"
+      "juventus",
+      "manchester_united"
     ]
   },
   {
@@ -2014,26 +2183,36 @@ const PLAYERS = [
     "name": "Alexis Mac Allister",
     "criteria": [
       "jurgen_klopp",
+      "liverpool",
       "argentina"
     ]
   },
   {
     "id": "dominikszoboszlai",
     "name": "Dominik Szoboszlai",
-    "criteria": []
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
   },
   {
     "id": "luisdiaz",
     "name": "Luis Díaz",
     "criteria": [
       "jurgen_klopp",
-      "bayern_munich"
+      "bayern_munich",
+      "liverpool",
+      "porto"
     ]
   },
   {
     "id": "darwinnunez",
     "name": "Darwin Núñez",
-    "criteria": []
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "benfica"
+    ]
   },
   {
     "id": "stevengerrard",
@@ -2065,13 +2244,17 @@ const PLAYERS = [
     "name": "Harry Kane",
     "criteria": [
       "jose_mourinho",
-      "bayern_munich"
+      "bayern_munich",
+      "tottenham"
     ]
   },
   {
     "id": "vincentkompany",
     "name": "Vincent Kompany",
-    "criteria": []
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
   },
   {
     "id": "bukayosaka",
@@ -2089,7 +2272,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "zinedine_zidane",
-      "real_madrid"
+      "real_madrid",
+      "arsenal"
     ]
   },
   {
@@ -2097,6 +2281,8 @@ const PLAYERS = [
     "name": "William Saliba",
     "criteria": [
       "zinedine_zidane",
+      "arsenal",
+      "marseille",
       "france"
     ]
   },
@@ -2174,6 +2360,7 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "barcelona",
+      "sporting_cp",
       "brazil"
     ]
   },
@@ -2234,6 +2421,7 @@ const PLAYERS = [
     "criteria": [
       "diego_simeone",
       "barcelona",
+      "atletico_madrid",
       "france"
     ]
   },
@@ -2244,6 +2432,7 @@ const PLAYERS = [
       "zinedine_zidane",
       "barcelona",
       "psg",
+      "borussia_dortmund",
       "france"
     ]
   },
@@ -2278,7 +2467,8 @@ const PLAYERS = [
       "zinedine_zidane",
       "diego_simeone",
       "real_madrid",
-      "chelsea"
+      "chelsea",
+      "atletico_madrid"
     ]
   },
   {
@@ -2287,7 +2477,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "real_madrid",
-      "chelsea"
+      "chelsea",
+      "roma"
     ]
   },
   {
@@ -2327,7 +2518,8 @@ const PLAYERS = [
       "real_madrid",
       "ac_milan",
       "juventus",
-      "chelsea"
+      "chelsea",
+      "atletico_madrid"
     ]
   },
   {
@@ -2347,7 +2539,8 @@ const PLAYERS = [
       "zinedine_zidane",
       "fenerbahce",
       "real_madrid",
-      "psg"
+      "psg",
+      "aston_villa"
     ]
   },
   {
@@ -2486,6 +2679,9 @@ const PLAYERS = [
       "fatih_terim",
       "galatasaray",
       "inter",
+      "manchester_city",
+      "roma",
+      "porto",
       "brazil"
     ]
   },
@@ -2494,6 +2690,7 @@ const PLAYERS = [
     "name": "Júlio César",
     "criteria": [
       "inter",
+      "benfica",
       "brazil"
     ]
   },
@@ -2505,6 +2702,7 @@ const PLAYERS = [
       "ac_milan",
       "chelsea",
       "psg",
+      "porto",
       "brazil"
     ]
   },
@@ -2548,6 +2746,7 @@ const PLAYERS = [
       "ac_milan",
       "juventus",
       "chelsea",
+      "napoli",
       "argentina"
     ]
   },
@@ -2601,7 +2800,9 @@ const PLAYERS = [
     "id": "rafaelleao",
     "name": "Rafael Leão",
     "criteria": [
-      "ac_milan"
+      "ac_milan",
+      "lille",
+      "sporting_cp"
     ]
   },
   {
@@ -2620,6 +2821,7 @@ const PLAYERS = [
     "criteria": [
       "zinedine_zidane",
       "ac_milan",
+      "lille",
       "france"
     ]
   },
@@ -2628,7 +2830,8 @@ const PLAYERS = [
     "name": "Christian Pulisic",
     "criteria": [
       "ac_milan",
-      "chelsea"
+      "chelsea",
+      "borussia_dortmund"
     ]
   },
   {
@@ -2639,7 +2842,9 @@ const PLAYERS = [
       "sergen_yalcin",
       "besiktas",
       "ac_milan",
-      "chelsea"
+      "chelsea",
+      "roma",
+      "aston_villa"
     ]
   },
   {
@@ -2669,7 +2874,10 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "inter",
-      "chelsea"
+      "chelsea",
+      "manchester_united",
+      "napoli",
+      "roma"
     ]
   },
   {
@@ -2678,13 +2886,17 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "juventus",
+      "roma",
       "argentina"
     ]
   },
   {
     "id": "khvichakvaratskhelia",
     "name": "Khvicha Kvaratskhelia",
-    "criteria": []
+    "criteria": [
+      "psg",
+      "napoli"
+    ]
   },
   {
     "id": "sergejmilinkovicsavic",
@@ -2697,7 +2909,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "ac_milan",
-      "psg"
+      "psg",
+      "manchester_city"
     ]
   },
   {
@@ -2774,7 +2987,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "jose_mourinho",
-      "bayern_munich"
+      "bayern_munich",
+      "manchester_united"
     ]
   },
   {
@@ -2813,7 +3027,8 @@ const PLAYERS = [
     "name": "Serge Gnabry",
     "criteria": [
       "arsene_wenger",
-      "bayern_munich"
+      "bayern_munich",
+      "arsenal"
     ]
   },
   {
@@ -2944,7 +3159,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "carlo_ancelotti",
-      "bayern_munich"
+      "bayern_munich",
+      "lyon"
     ]
   },
   {
@@ -2993,7 +3209,9 @@ const PLAYERS = [
     "name": "Christian Eriksen",
     "criteria": [
       "jose_mourinho",
-      "inter"
+      "inter",
+      "manchester_united",
+      "tottenham"
     ]
   },
   {
@@ -3002,7 +3220,9 @@ const PLAYERS = [
     "criteria": [
       "jurgen_klopp",
       "bayern_munich",
-      "inter"
+      "inter",
+      "tottenham",
+      "borussia_dortmund"
     ]
   },
   {
@@ -3029,7 +3249,8 @@ const PLAYERS = [
       "zinedine_zidane",
       "real_madrid",
       "inter",
-      "psg"
+      "psg",
+      "borussia_dortmund"
     ]
   },
   {
@@ -3070,14 +3291,18 @@ const PLAYERS = [
     "id": "mariobalotelli",
     "name": "Mario Balotelli",
     "criteria": [
-      "ac_milan"
+      "ac_milan",
+      "manchester_city",
+      "liverpool",
+      "marseille"
     ]
   },
   {
     "id": "alexissaelemaekers",
     "name": "Alexis Saelemaekers",
     "criteria": [
-      "ac_milan"
+      "ac_milan",
+      "roma"
     ]
   },
   {
@@ -3100,7 +3325,8 @@ const PLAYERS = [
     "name": "Simon Kjær",
     "criteria": [
       "fenerbahce",
-      "ac_milan"
+      "ac_milan",
+      "lille"
     ]
   },
   {
@@ -3119,7 +3345,10 @@ const PLAYERS = [
       "jurgen_klopp",
       "barcelona",
       "ac_milan",
-      "chelsea"
+      "chelsea",
+      "arsenal",
+      "borussia_dortmund",
+      "marseille"
     ]
   },
   {
@@ -3151,7 +3380,8 @@ const PLAYERS = [
     "id": "federicochiesa",
     "name": "Federico Chiesa",
     "criteria": [
-      "juventus"
+      "juventus",
+      "liverpool"
     ]
   },
   {
@@ -3160,7 +3390,9 @@ const PLAYERS = [
     "criteria": [
       "arsene_wenger",
       "barcelona",
-      "juventus"
+      "juventus",
+      "arsenal",
+      "roma"
     ]
   },
   {
@@ -3216,6 +3448,7 @@ const PLAYERS = [
       "ac_milan",
       "juventus",
       "psg",
+      "marseille",
       "france"
     ]
   },
@@ -3249,6 +3482,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "psg",
+      "arsenal",
+      "roma",
       "brazil"
     ]
   },
@@ -3256,14 +3491,17 @@ const PLAYERS = [
     "id": "edinsoncavani",
     "name": "Edinson Cavani",
     "criteria": [
-      "psg"
+      "psg",
+      "manchester_united",
+      "napoli"
     ]
   },
   {
     "id": "vitinha",
     "name": "Vitinha",
     "criteria": [
-      "psg"
+      "psg",
+      "porto"
     ]
   },
   {
@@ -3272,6 +3510,7 @@ const PLAYERS = [
     "criteria": [
       "zinedine_zidane",
       "psg",
+      "lyon",
       "france"
     ]
   },
@@ -3290,6 +3529,7 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "psg",
+      "roma",
       "argentina"
     ]
   },
@@ -3318,6 +3558,7 @@ const PLAYERS = [
       "carlo_ancelotti",
       "jurgen_klopp",
       "psg",
+      "liverpool",
       "france"
     ]
   },
@@ -3328,6 +3569,7 @@ const PLAYERS = [
       "jose_mourinho",
       "carlo_ancelotti",
       "psg",
+      "tottenham",
       "brazil"
     ]
   },
@@ -3347,6 +3589,7 @@ const PLAYERS = [
       "zinedine_zidane",
       "juventus",
       "psg",
+      "tottenham",
       "france"
     ]
   },
@@ -3355,21 +3598,24 @@ const PLAYERS = [
     "name": "Fabián Ruiz",
     "criteria": [
       "carlo_ancelotti",
-      "psg"
+      "psg",
+      "napoli"
     ]
   },
   {
     "id": "nunomendes",
     "name": "Nuno Mendes",
     "criteria": [
-      "psg"
+      "psg",
+      "sporting_cp"
     ]
   },
   {
     "id": "goncaloramos",
     "name": "Gonçalo Ramos",
     "criteria": [
-      "psg"
+      "psg",
+      "benfica"
     ]
   },
   {
@@ -3430,6 +3676,7 @@ const PLAYERS = [
       "sergen_yalcin",
       "galatasaray",
       "fenerbahce",
+      "benfica",
       "turkiye"
     ]
   },
@@ -3462,7 +3709,9 @@ const PLAYERS = [
     "criteria": [
       "okan_buruk",
       "diego_simeone",
-      "galatasaray"
+      "galatasaray",
+      "arsenal",
+      "atletico_madrid"
     ]
   },
   {
@@ -3517,7 +3766,8 @@ const PLAYERS = [
     "name": "Ernest Muçi",
     "criteria": [
       "sergen_yalcin",
-      "besiktas"
+      "besiktas",
+      "trabzonspor"
     ]
   },
   {
@@ -3568,6 +3818,8 @@ const PLAYERS = [
       "sergen_yalcin",
       "besiktas",
       "fenerbahce",
+      "roma",
+      "marseille",
       "turkiye"
     ]
   },
@@ -3627,6 +3879,7 @@ const PLAYERS = [
       "senol_gunes",
       "sergen_yalcin",
       "besiktas",
+      "benfica",
       "turkiye"
     ]
   },
@@ -3642,6 +3895,8 @@ const PLAYERS = [
     "name": "Gabriel Jesus",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
+      "arsenal",
       "brazil"
     ]
   },
@@ -3650,6 +3905,7 @@ const PLAYERS = [
     "name": "Gabriel Martinelli",
     "criteria": [
       "carlo_ancelotti",
+      "arsenal",
       "brazil"
     ]
   },
@@ -3658,6 +3914,7 @@ const PLAYERS = [
     "name": "Richarlison",
     "criteria": [
       "carlo_ancelotti",
+      "tottenham",
       "brazil"
     ]
   },
@@ -3666,6 +3923,7 @@ const PLAYERS = [
     "name": "Fernandinho",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
       "brazil"
     ]
   },
@@ -3674,6 +3932,7 @@ const PLAYERS = [
     "name": "Douglas Luiz",
     "criteria": [
       "juventus",
+      "aston_villa",
       "brazil"
     ]
   },
@@ -3681,6 +3940,7 @@ const PLAYERS = [
     "id": "antony",
     "name": "Antony",
     "criteria": [
+      "manchester_united",
       "brazil"
     ]
   },
@@ -3689,6 +3949,7 @@ const PLAYERS = [
     "name": "Bruno Guimarães",
     "criteria": [
       "carlo_ancelotti",
+      "lyon",
       "brazil"
     ]
   },
@@ -3698,6 +3959,7 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "ac_milan",
+      "lyon",
       "brazil"
     ]
   },
@@ -3713,6 +3975,7 @@ const PLAYERS = [
     "name": "Andreas Pereira",
     "criteria": [
       "jose_mourinho",
+      "manchester_united",
       "brazil"
     ]
   },
@@ -3730,6 +3993,7 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "real_madrid",
+      "porto",
       "brazil"
     ]
   },
@@ -3778,6 +4042,7 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "juventus",
+      "manchester_united",
       "france"
     ]
   },
@@ -3815,6 +4080,7 @@ const PLAYERS = [
     "criteria": [
       "jurgen_klopp",
       "zinedine_zidane",
+      "liverpool",
       "france"
     ]
   },
@@ -3824,6 +4090,8 @@ const PLAYERS = [
     "criteria": [
       "arsene_wenger",
       "pep_guardiola",
+      "manchester_city",
+      "arsenal",
       "france"
     ]
   },
@@ -3846,6 +4114,7 @@ const PLAYERS = [
     "name": "Moussa Sissoko",
     "criteria": [
       "jose_mourinho",
+      "tottenham",
       "france"
     ]
   },
@@ -3853,6 +4122,9 @@ const PLAYERS = [
     "id": "kolotoure",
     "name": "Kolo Touré",
     "criteria": [
+      "jurgen_klopp",
+      "manchester_city",
+      "liverpool",
       "france"
     ]
   },
@@ -3868,6 +4140,7 @@ const PLAYERS = [
     "name": "Pablo Zabaleta",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
       "argentina"
     ]
   },
@@ -3876,6 +4149,8 @@ const PLAYERS = [
     "name": "Emiliano Martínez",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
+      "aston_villa",
       "argentina"
     ]
   },
@@ -3884,6 +4159,7 @@ const PLAYERS = [
     "name": "Alejandro Garnacho",
     "criteria": [
       "chelsea",
+      "manchester_united",
       "argentina"
     ]
   },
@@ -3893,6 +4169,9 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "jose_mourinho",
+      "manchester_city",
+      "porto",
+      "benfica",
       "argentina"
     ]
   },
@@ -3915,6 +4194,7 @@ const PLAYERS = [
     "id": "pabloaimar",
     "name": "Pablo Aimar",
     "criteria": [
+      "benfica",
       "argentina"
     ]
   },
@@ -3932,6 +4212,7 @@ const PLAYERS = [
     "name": "Ángel Correa",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -3941,6 +4222,7 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "psg",
+      "tottenham",
       "argentina"
     ]
   },
@@ -3951,6 +4233,7 @@ const PLAYERS = [
       "jose_mourinho",
       "juventus",
       "psg",
+      "roma",
       "argentina"
     ]
   },
@@ -3958,6 +4241,7 @@ const PLAYERS = [
     "id": "nicolastagliafico",
     "name": "Nicolás Tagliafico",
     "criteria": [
+      "lyon",
       "argentina"
     ]
   },
@@ -3965,6 +4249,7 @@ const PLAYERS = [
     "id": "cristianromero",
     "name": "Cristian Romero",
     "criteria": [
+      "tottenham",
       "argentina"
     ]
   },
@@ -3973,6 +4258,8 @@ const PLAYERS = [
     "name": "Marcos Rojo",
     "criteria": [
       "jose_mourinho",
+      "manchester_united",
+      "sporting_cp",
       "argentina"
     ]
   },
@@ -4032,6 +4319,7 @@ const PLAYERS = [
       "jurgen_klopp",
       "barcelona",
       "juventus",
+      "liverpool",
       "brazil"
     ]
   },
@@ -4041,6 +4329,9 @@ const PLAYERS = [
     "criteria": [
       "besiktas",
       "barcelona",
+      "trabzonspor",
+      "benfica",
+      "sporting_cp",
       "brazil"
     ]
   },
@@ -4049,6 +4340,8 @@ const PLAYERS = [
     "name": "Paulinho",
     "criteria": [
       "barcelona",
+      "tottenham",
+      "porto",
       "brazil"
     ]
   },
@@ -4095,7 +4388,12 @@ const PLAYERS = [
   {
     "id": "jadonsancho",
     "name": "Jadon Sancho",
-    "criteria": []
+    "criteria": [
+      "chelsea",
+      "manchester_united",
+      "borussia_dortmund",
+      "aston_villa"
+    ]
   },
   {
     "id": "henrikhmkhitaryan",
@@ -4104,23 +4402,39 @@ const PLAYERS = [
       "arsene_wenger",
       "jose_mourinho",
       "jurgen_klopp",
-      "inter"
+      "inter",
+      "manchester_united",
+      "arsenal",
+      "roma",
+      "borussia_dortmund"
     ]
   },
   {
     "id": "sokratispapastathopoulos",
     "name": "Sokratis Papastathopoulos",
-    "criteria": []
+    "criteria": [
+      "jurgen_klopp",
+      "arsenal",
+      "borussia_dortmund"
+    ]
   },
   {
     "id": "raphaelguerreiro",
     "name": "Raphaël Guerreiro",
-    "criteria": []
+    "criteria": [
+      "bayern_munich",
+      "borussia_dortmund"
+    ]
   },
   {
     "id": "thomasmeunier",
     "name": "Thomas Meunier",
-    "criteria": []
+    "criteria": [
+      "psg",
+      "trabzonspor",
+      "borussia_dortmund",
+      "lille"
+    ]
   },
   {
     "id": "karimadeyemi",
@@ -4140,36 +4454,52 @@ const PLAYERS = [
   {
     "id": "nevensubotic",
     "name": "Neven Subotić",
-    "criteria": []
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
   },
   {
     "id": "romanweidenfeller",
     "name": "Roman Weidenfeller",
-    "criteria": []
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
   },
   {
     "id": "kevingrokreutz",
     "name": "Kevin Großkreutz",
-    "criteria": []
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
   },
   {
     "id": "felipesantana",
     "name": "Felipe Santana",
     "criteria": [
       "jurgen_klopp",
+      "borussia_dortmund",
       "brazil"
     ]
   },
   {
     "id": "axelwitsel",
     "name": "Axel Witsel",
-    "criteria": []
+    "criteria": [
+      "diego_simeone",
+      "borussia_dortmund",
+      "atletico_madrid",
+      "benfica"
+    ]
   },
   {
     "id": "kaihavertz",
     "name": "Kai Havertz",
     "criteria": [
-      "chelsea"
+      "chelsea",
+      "arsenal"
     ]
   },
   {
@@ -4179,6 +4509,7 @@ const PLAYERS = [
       "jose_mourinho",
       "chelsea",
       "psg",
+      "arsenal",
       "brazil"
     ]
   },
@@ -4197,14 +4528,17 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "diego_simeone",
-      "chelsea"
+      "chelsea",
+      "marseille",
+      "atletico_madrid"
     ]
   },
   {
     "id": "timowerner",
     "name": "Timo Werner",
     "criteria": [
-      "chelsea"
+      "chelsea",
+      "tottenham"
     ]
   },
   {
@@ -4251,7 +4585,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "senol_gunes",
-      "besiktas"
+      "besiktas",
+      "tottenham"
     ]
   },
   {
@@ -4262,7 +4597,10 @@ const PLAYERS = [
   {
     "id": "pedroporro",
     "name": "Pedro Porro",
-    "criteria": []
+    "criteria": [
+      "tottenham",
+      "sporting_cp"
+    ]
   },
   {
     "id": "robbiefowler",
@@ -4310,21 +4648,26 @@ const PLAYERS = [
     "id": "janoblak",
     "name": "Jan Oblak",
     "criteria": [
-      "diego_simeone"
+      "diego_simeone",
+      "atletico_madrid",
+      "benfica"
     ]
   },
   {
     "id": "koke",
     "name": "Koke",
     "criteria": [
-      "diego_simeone"
+      "diego_simeone",
+      "atletico_madrid"
     ]
   },
   {
     "id": "alexandersrloth",
     "name": "Alexander Sørloth",
     "criteria": [
-      "diego_simeone"
+      "diego_simeone",
+      "trabzonspor",
+      "atletico_madrid"
     ]
   },
   {
@@ -4332,7 +4675,8 @@ const PLAYERS = [
     "name": "Diego Godín",
     "criteria": [
       "diego_simeone",
-      "inter"
+      "inter",
+      "atletico_madrid"
     ]
   },
   {
@@ -4347,14 +4691,16 @@ const PLAYERS = [
     "name": "Saúl Ñíguez",
     "criteria": [
       "diego_simeone",
-      "chelsea"
+      "chelsea",
+      "atletico_madrid"
     ]
   },
   {
     "id": "yannickcarrasco",
     "name": "Yannick Carrasco",
     "criteria": [
-      "diego_simeone"
+      "diego_simeone",
+      "atletico_madrid"
     ]
   },
   {
@@ -4368,7 +4714,9 @@ const PLAYERS = [
     "id": "thomaspartey",
     "name": "Thomas Partey",
     "criteria": [
-      "diego_simeone"
+      "diego_simeone",
+      "arsenal",
+      "atletico_madrid"
     ]
   },
   {
@@ -4378,7 +4726,9 @@ const PLAYERS = [
       "diego_simeone",
       "barcelona",
       "ac_milan",
-      "chelsea"
+      "chelsea",
+      "atletico_madrid",
+      "benfica"
     ]
   },
   {
@@ -4389,21 +4739,25 @@ const PLAYERS = [
       "jose_mourinho",
       "diego_simeone",
       "galatasaray",
-      "chelsea"
+      "chelsea",
+      "manchester_united",
+      "atletico_madrid"
     ]
   },
   {
     "id": "tiagomendes",
     "name": "Tiago Mendes",
     "criteria": [
-      "diego_simeone"
+      "diego_simeone",
+      "atletico_madrid"
     ]
   },
   {
     "id": "juanfrantorres",
     "name": "Juanfran Torres",
     "criteria": [
-      "diego_simeone"
+      "diego_simeone",
+      "atletico_madrid"
     ]
   },
   {
@@ -4411,7 +4765,10 @@ const PLAYERS = [
     "name": "Stefan Savić",
     "criteria": [
       "senol_gunes",
-      "diego_simeone"
+      "diego_simeone",
+      "manchester_city",
+      "trabzonspor",
+      "atletico_madrid"
     ]
   },
   {
@@ -4420,7 +4777,8 @@ const PLAYERS = [
     "criteria": [
       "zinedine_zidane",
       "diego_simeone",
-      "real_madrid"
+      "real_madrid",
+      "atletico_madrid"
     ]
   },
   {
@@ -4428,7 +4786,9 @@ const PLAYERS = [
     "name": "Geoffrey Kondogbia",
     "criteria": [
       "diego_simeone",
-      "inter"
+      "inter",
+      "marseille",
+      "atletico_madrid"
     ]
   },
   {
@@ -4457,6 +4817,7 @@ const PLAYERS = [
       "senol_gunes",
       "sergen_yalcin",
       "besiktas",
+      "sporting_cp",
       "france"
     ]
   },
@@ -4487,6 +4848,7 @@ const PLAYERS = [
       "senol_gunes",
       "sergen_yalcin",
       "besiktas",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -4496,7 +4858,8 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "sergen_yalcin",
-      "besiktas"
+      "besiktas",
+      "lyon"
     ]
   },
   {
@@ -4559,7 +4922,8 @@ const PLAYERS = [
       "sergen_yalcin",
       "besiktas",
       "barcelona",
-      "juventus"
+      "juventus",
+      "roma"
     ]
   },
   {
@@ -4569,7 +4933,8 @@ const PLAYERS = [
       "senol_gunes",
       "sergen_yalcin",
       "besiktas",
-      "inter"
+      "inter",
+      "roma"
     ]
   },
   {
@@ -4607,7 +4972,8 @@ const PLAYERS = [
     "criteria": [
       "fatih_terim",
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "roma"
     ]
   },
   {
@@ -4646,6 +5012,7 @@ const PLAYERS = [
     "criteria": [
       "okan_buruk",
       "galatasaray",
+      "lyon",
       "brazil"
     ]
   },
@@ -4655,7 +5022,9 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "roma",
+      "porto"
     ]
   },
   {
@@ -4664,7 +5033,9 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "sergen_yalcin",
-      "besiktas"
+      "besiktas",
+      "tottenham",
+      "marseille"
     ]
   },
   {
@@ -4681,14 +5052,18 @@ const PLAYERS = [
     "criteria": [
       "jurgen_klopp",
       "sergen_yalcin",
-      "fenerbahce"
+      "fenerbahce",
+      "tottenham",
+      "liverpool"
     ]
   },
   {
     "id": "anastasiosbakasetas",
     "name": "Anastasios Bakasetas",
     "criteria": [
-      "sergen_yalcin"
+      "fatih_terim",
+      "sergen_yalcin",
+      "trabzonspor"
     ]
   },
   {
@@ -4703,6 +5078,7 @@ const PLAYERS = [
     "name": "Guilherme",
     "criteria": [
       "sergen_yalcin",
+      "trabzonspor",
       "brazil"
     ]
   },
@@ -4714,6 +5090,7 @@ const PLAYERS = [
       "sergen_yalcin",
       "besiktas",
       "fenerbahce",
+      "roma",
       "turkiye"
     ]
   },
@@ -4732,6 +5109,7 @@ const PLAYERS = [
       "arsene_wenger",
       "pep_guardiola",
       "okan_buruk",
+      "manchester_city",
       "turkiye",
       "france"
     ]
@@ -4743,6 +5121,7 @@ const PLAYERS = [
       "jurgen_klopp",
       "okan_buruk",
       "fenerbahce",
+      "liverpool",
       "turkiye"
     ]
   },
@@ -4759,14 +5138,18 @@ const PLAYERS = [
     "id": "daviddegea",
     "name": "David de Gea",
     "criteria": [
-      "jose_mourinho"
+      "jose_mourinho",
+      "manchester_united"
     ]
   },
   {
     "id": "victorlindelof",
     "name": "Victor Lindelöf",
     "criteria": [
-      "jose_mourinho"
+      "jose_mourinho",
+      "manchester_united",
+      "aston_villa",
+      "benfica"
     ]
   },
   {
@@ -4859,6 +5242,7 @@ const PLAYERS = [
       "fatih_terim",
       "senol_gunes",
       "besiktas",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -4870,6 +5254,7 @@ const PLAYERS = [
       "senol_gunes",
       "sergen_yalcin",
       "fenerbahce",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -4889,6 +5274,8 @@ const PLAYERS = [
     "criteria": [
       "fatih_terim",
       "senol_gunes",
+      "trabzonspor",
+      "lille",
       "turkiye"
     ]
   },
@@ -4899,6 +5286,7 @@ const PLAYERS = [
       "fatih_terim",
       "senol_gunes",
       "sergen_yalcin",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -4909,6 +5297,7 @@ const PLAYERS = [
       "fatih_terim",
       "galatasaray",
       "fenerbahce",
+      "borussia_dortmund",
       "turkiye"
     ]
   },
@@ -4917,6 +5306,7 @@ const PLAYERS = [
     "name": "Yunus Mallı",
     "criteria": [
       "fatih_terim",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -4975,6 +5365,8 @@ const PLAYERS = [
       "jose_mourinho",
       "senol_gunes",
       "sergen_yalcin",
+      "roma",
+      "lille",
       "turkiye"
     ]
   },
@@ -4985,6 +5377,7 @@ const PLAYERS = [
       "senol_gunes",
       "sergen_yalcin",
       "fenerbahce",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -4996,6 +5389,7 @@ const PLAYERS = [
       "okan_buruk",
       "sergen_yalcin",
       "galatasaray",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -5006,6 +5400,7 @@ const PLAYERS = [
       "senol_gunes",
       "sergen_yalcin",
       "fenerbahce",
+      "manchester_united",
       "turkiye"
     ]
   },
@@ -5048,6 +5443,8 @@ const PLAYERS = [
       "besiktas",
       "fenerbahce",
       "ac_milan",
+      "trabzonspor",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -5081,6 +5478,7 @@ const PLAYERS = [
     "name": "Halil Altintop",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -5099,6 +5497,7 @@ const PLAYERS = [
     "criteria": [
       "fatih_terim",
       "galatasaray",
+      "lyon",
       "brazil"
     ]
   },
@@ -5133,6 +5532,7 @@ const PLAYERS = [
     "criteria": [
       "diego_simeone",
       "fenerbahce",
+      "atletico_madrid",
       "brazil"
     ]
   },
@@ -5158,7 +5558,8 @@ const PLAYERS = [
     "name": "Nigel de Jong",
     "criteria": [
       "galatasaray",
-      "ac_milan"
+      "ac_milan",
+      "manchester_city"
     ]
   },
   {
@@ -5174,6 +5575,7 @@ const PLAYERS = [
     "name": "Sébastien Squillaci",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
       "france"
     ]
   },
@@ -5191,6 +5593,7 @@ const PLAYERS = [
     "name": "Jérémy Mathieu",
     "criteria": [
       "barcelona",
+      "sporting_cp",
       "france"
     ]
   },
@@ -5301,6 +5704,7 @@ const PLAYERS = [
     "name": "Serkan Balci",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -5351,7 +5755,10 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "bayern_munich",
-      "ac_milan"
+      "ac_milan",
+      "liverpool",
+      "napoli",
+      "aston_villa"
     ]
   },
   {
@@ -5386,6 +5793,7 @@ const PLAYERS = [
       "senol_gunes",
       "okan_buruk",
       "galatasaray",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -5419,6 +5827,7 @@ const PLAYERS = [
     "criteria": [
       "fenerbahce",
       "bayern_munich",
+      "marseille",
       "brazil"
     ]
   },
@@ -5459,7 +5868,8 @@ const PLAYERS = [
     "name": "Daley Blind",
     "criteria": [
       "jose_mourinho",
-      "bayern_munich"
+      "bayern_munich",
+      "manchester_united"
     ]
   },
   {
@@ -5467,7 +5877,9 @@ const PLAYERS = [
     "name": "Ashley Young",
     "criteria": [
       "jose_mourinho",
-      "inter"
+      "inter",
+      "manchester_united",
+      "aston_villa"
     ]
   },
   {
@@ -5487,7 +5899,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "carlo_ancelotti",
-      "real_madrid"
+      "real_madrid",
+      "napoli"
     ]
   },
   {
@@ -5511,7 +5924,9 @@ const PLAYERS = [
     "name": "Thomas Vermaelen",
     "criteria": [
       "arsene_wenger",
-      "barcelona"
+      "barcelona",
+      "arsenal",
+      "roma"
     ]
   },
   {
@@ -5545,6 +5960,7 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "besiktas",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -5583,6 +5999,8 @@ const PLAYERS = [
     "criteria": [
       "diego_simeone",
       "inter",
+      "atletico_madrid",
+      "porto",
       "brazil"
     ]
   },
@@ -5616,6 +6034,7 @@ const PLAYERS = [
     "criteria": [
       "arsene_wenger",
       "ac_milan",
+      "arsenal",
       "france"
     ]
   },
@@ -5633,6 +6052,8 @@ const PLAYERS = [
     "name": "Hugo Lloris",
     "criteria": [
       "jose_mourinho",
+      "tottenham",
+      "lyon",
       "france"
     ]
   },
@@ -5658,7 +6079,8 @@ const PLAYERS = [
     "name": "Álvaro Negredo",
     "criteria": [
       "senol_gunes",
-      "besiktas"
+      "besiktas",
+      "manchester_city"
     ]
   },
   {
@@ -5675,6 +6097,7 @@ const PLAYERS = [
     "name": "Hatem Ben Arfa",
     "criteria": [
       "psg",
+      "lille",
       "france"
     ]
   },
@@ -5684,7 +6107,8 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "okan_buruk",
-      "besiktas"
+      "besiktas",
+      "napoli"
     ]
   },
   {
@@ -5701,6 +6125,7 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "chelsea",
+      "manchester_city",
       "argentina"
     ]
   },
@@ -5736,6 +6161,7 @@ const PLAYERS = [
       "jose_mourinho",
       "diego_simeone",
       "chelsea",
+      "atletico_madrid",
       "brazil"
     ]
   },
@@ -5744,7 +6170,8 @@ const PLAYERS = [
     "name": "Alessio Cerci",
     "criteria": [
       "diego_simeone",
-      "ac_milan"
+      "ac_milan",
+      "atletico_madrid"
     ]
   },
   {
@@ -5752,6 +6179,7 @@ const PLAYERS = [
     "name": "Hugo Campagnaro",
     "criteria": [
       "inter",
+      "napoli",
       "argentina"
     ]
   },
@@ -5772,6 +6200,7 @@ const PLAYERS = [
       "jose_mourinho",
       "real_madrid",
       "psg",
+      "marseille",
       "france"
     ]
   },
@@ -5830,6 +6259,8 @@ const PLAYERS = [
     "name": "Abou Diaby",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
+      "marseille",
       "france"
     ]
   },
@@ -5855,6 +6286,8 @@ const PLAYERS = [
     "name": "Mathieu Debuchy",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
+      "lille",
       "france"
     ]
   },
@@ -5865,6 +6298,7 @@ const PLAYERS = [
       "carlo_ancelotti",
       "diego_simeone",
       "psg",
+      "atletico_madrid",
       "france"
     ]
   },
@@ -5890,6 +6324,7 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "psg",
+      "lyon",
       "france"
     ]
   },
@@ -5957,6 +6392,7 @@ const PLAYERS = [
     "name": "Sergio Romero",
     "criteria": [
       "jose_mourinho",
+      "manchester_united",
       "argentina"
     ]
   },
@@ -5965,7 +6401,8 @@ const PLAYERS = [
     "name": "Mikel John Obi",
     "criteria": [
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "trabzonspor"
     ]
   },
   {
@@ -5973,6 +6410,7 @@ const PLAYERS = [
     "name": "Renato Civelli",
     "criteria": [
       "senol_gunes",
+      "lille",
       "argentina"
     ]
   },
@@ -5991,6 +6429,7 @@ const PLAYERS = [
       "fatih_terim",
       "senol_gunes",
       "galatasaray",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -6008,6 +6447,7 @@ const PLAYERS = [
     "criteria": [
       "diego_simeone",
       "inter",
+      "atletico_madrid",
       "brazil"
     ]
   },
@@ -6084,7 +6524,8 @@ const PLAYERS = [
     "name": "Nicklas Bendtner",
     "criteria": [
       "arsene_wenger",
-      "juventus"
+      "juventus",
+      "arsenal"
     ]
   },
   {
@@ -6100,6 +6541,7 @@ const PLAYERS = [
     "name": "Deniz Yilmaz",
     "criteria": [
       "okan_buruk",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -6108,7 +6550,9 @@ const PLAYERS = [
     "name": "Konstantinos Mitroglou",
     "criteria": [
       "fatih_terim",
-      "galatasaray"
+      "galatasaray",
+      "marseille",
+      "benfica"
     ]
   },
   {
@@ -6149,7 +6593,9 @@ const PLAYERS = [
     "name": "Fernando Llorente",
     "criteria": [
       "carlo_ancelotti",
-      "juventus"
+      "juventus",
+      "tottenham",
+      "napoli"
     ]
   },
   {
@@ -6157,7 +6603,9 @@ const PLAYERS = [
     "name": "Nikola Kalinic",
     "criteria": [
       "diego_simeone",
-      "ac_milan"
+      "ac_milan",
+      "roma",
+      "atletico_madrid"
     ]
   },
   {
@@ -6165,6 +6613,7 @@ const PLAYERS = [
     "name": "Alanzinho",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "brazil"
     ]
   },
@@ -6191,7 +6640,9 @@ const PLAYERS = [
     "name": "Daniel Osvaldo",
     "criteria": [
       "inter",
-      "juventus"
+      "juventus",
+      "roma",
+      "porto"
     ]
   },
   {
@@ -6216,6 +6667,7 @@ const PLAYERS = [
     "name": "Ferhat Öztorun",
     "criteria": [
       "sergen_yalcin",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -6224,6 +6676,7 @@ const PLAYERS = [
     "name": "Aykut Akgün",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -6267,6 +6720,11 @@ const PLAYERS = [
     "name": "Émerson",
     "criteria": [
       "senol_gunes",
+      "chelsea",
+      "roma",
+      "trabzonspor",
+      "lyon",
+      "marseille",
       "brazil"
     ]
   },
@@ -6275,6 +6733,7 @@ const PLAYERS = [
     "name": "Cata Díaz",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -6299,6 +6758,7 @@ const PLAYERS = [
     "name": "Augusto Fernández",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -6315,6 +6775,7 @@ const PLAYERS = [
     "name": "Mehmet Ekici",
     "criteria": [
       "fenerbahce",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -6323,7 +6784,8 @@ const PLAYERS = [
     "name": "Marek Sapara",
     "criteria": [
       "senol_gunes",
-      "sergen_yalcin"
+      "sergen_yalcin",
+      "trabzonspor"
     ]
   },
   {
@@ -6331,7 +6793,9 @@ const PLAYERS = [
     "name": "Joe Hart",
     "criteria": [
       "pep_guardiola",
-      "jose_mourinho"
+      "jose_mourinho",
+      "manchester_city",
+      "tottenham"
     ]
   },
   {
@@ -6339,7 +6803,8 @@ const PLAYERS = [
     "name": "Claudio Bravo",
     "criteria": [
       "pep_guardiola",
-      "barcelona"
+      "barcelona",
+      "manchester_city"
     ]
   },
   {
@@ -6347,6 +6812,7 @@ const PLAYERS = [
     "name": "Gustavo Colman",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "argentina"
     ]
   },
@@ -6355,7 +6821,8 @@ const PLAYERS = [
     "name": "Ryan Bertrand",
     "criteria": [
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "aston_villa"
     ]
   },
   {
@@ -6371,6 +6838,8 @@ const PLAYERS = [
     "name": "Mathieu Valbuena",
     "criteria": [
       "fenerbahce",
+      "lyon",
+      "marseille",
       "france"
     ]
   },
@@ -6379,6 +6848,7 @@ const PLAYERS = [
     "name": "Lucas Leiva",
     "criteria": [
       "jurgen_klopp",
+      "liverpool",
       "brazil"
     ]
   },
@@ -6387,7 +6857,9 @@ const PLAYERS = [
     "name": "Toby Alderweireld",
     "criteria": [
       "jose_mourinho",
-      "diego_simeone"
+      "diego_simeone",
+      "tottenham",
+      "atletico_madrid"
     ]
   },
   {
@@ -6404,6 +6876,7 @@ const PLAYERS = [
     "name": "Ömer Toprak",
     "criteria": [
       "sergen_yalcin",
+      "borussia_dortmund",
       "turkiye"
     ]
   },
@@ -6412,7 +6885,8 @@ const PLAYERS = [
     "name": "Mauricio Isla",
     "criteria": [
       "fenerbahce",
-      "juventus"
+      "juventus",
+      "marseille"
     ]
   },
   {
@@ -6430,7 +6904,9 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "diego_simeone",
-      "real_madrid"
+      "real_madrid",
+      "atletico_madrid",
+      "sporting_cp"
     ]
   },
   {
@@ -6438,6 +6914,8 @@ const PLAYERS = [
     "name": "Guilherme Siqueira",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
+      "benfica",
       "brazil"
     ]
   },
@@ -6446,7 +6924,8 @@ const PLAYERS = [
     "name": "Sebastian Rode",
     "criteria": [
       "pep_guardiola",
-      "bayern_munich"
+      "bayern_munich",
+      "borussia_dortmund"
     ]
   },
   {
@@ -6498,6 +6977,7 @@ const PLAYERS = [
     "name": "Özer Hurmaci",
     "criteria": [
       "okan_buruk",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -6507,6 +6987,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "chelsea",
+      "marseille",
+      "lille",
       "france"
     ]
   },
@@ -6516,7 +6998,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "bayern_munich",
-      "juventus"
+      "juventus",
+      "roma"
     ]
   },
   {
@@ -6606,6 +7089,8 @@ const PLAYERS = [
     "name": "Emiliano Insúa",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
+      "sporting_cp",
       "argentina"
     ]
   },
@@ -6615,7 +7100,8 @@ const PLAYERS = [
     "criteria": [
       "fatih_terim",
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "lille"
     ]
   },
   {
@@ -6631,7 +7117,9 @@ const PLAYERS = [
     "name": "Aleksandar Kolarov",
     "criteria": [
       "pep_guardiola",
-      "inter"
+      "inter",
+      "manchester_city",
+      "roma"
     ]
   },
   {
@@ -6639,7 +7127,9 @@ const PLAYERS = [
     "name": "Daniel Sturridge",
     "criteria": [
       "jurgen_klopp",
-      "chelsea"
+      "chelsea",
+      "liverpool",
+      "trabzonspor"
     ]
   },
   {
@@ -6689,7 +7179,9 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "jurgen_klopp",
-      "psg"
+      "psg",
+      "liverpool",
+      "roma"
     ]
   },
   {
@@ -6722,7 +7214,9 @@ const PLAYERS = [
     "name": "Fabian Delph",
     "criteria": [
       "pep_guardiola",
-      "carlo_ancelotti"
+      "carlo_ancelotti",
+      "manchester_city",
+      "aston_villa"
     ]
   },
   {
@@ -6763,7 +7257,8 @@ const PLAYERS = [
     "name": "Chicharito",
     "criteria": [
       "carlo_ancelotti",
-      "real_madrid"
+      "real_madrid",
+      "manchester_united"
     ]
   },
   {
@@ -6772,6 +7267,7 @@ const PLAYERS = [
     "criteria": [
       "fenerbahce",
       "ac_milan",
+      "marseille",
       "france"
     ]
   },
@@ -6782,6 +7278,8 @@ const PLAYERS = [
       "pep_guardiola",
       "fatih_terim",
       "galatasaray",
+      "manchester_city",
+      "porto",
       "brazil"
     ]
   },
@@ -6793,7 +7291,8 @@ const PLAYERS = [
       "zinedine_zidane",
       "real_madrid",
       "inter",
-      "chelsea"
+      "chelsea",
+      "manchester_city"
     ]
   },
   {
@@ -6844,6 +7343,7 @@ const PLAYERS = [
       "okan_buruk",
       "sergen_yalcin",
       "besiktas",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -6852,6 +7352,7 @@ const PLAYERS = [
     "name": "Güray Vural",
     "criteria": [
       "sergen_yalcin",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -6886,6 +7387,7 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "okan_buruk",
+      "trabzonspor",
       "brazil"
     ]
   },
@@ -6903,6 +7405,7 @@ const PLAYERS = [
     "name": "Kadir Keles",
     "criteria": [
       "okan_buruk",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -6963,6 +7466,7 @@ const PLAYERS = [
     "name": "André Santos",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
       "brazil"
     ]
   },
@@ -6989,7 +7493,8 @@ const PLAYERS = [
     "name": "Matteo Darmian",
     "criteria": [
       "jose_mourinho",
-      "inter"
+      "inter",
+      "manchester_united"
     ]
   },
   {
@@ -6997,6 +7502,7 @@ const PLAYERS = [
     "name": "Diego Perotti",
     "criteria": [
       "fenerbahce",
+      "roma",
       "argentina"
     ]
   },
@@ -7047,6 +7553,7 @@ const PLAYERS = [
     "name": "Alper Uludağ",
     "criteria": [
       "okan_buruk",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7072,6 +7579,7 @@ const PLAYERS = [
     "name": "Giray Kacar",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7104,6 +7612,7 @@ const PLAYERS = [
     "name": "Onur Kivrak",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7121,6 +7630,7 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "carlo_ancelotti",
+      "manchester_united",
       "france"
     ]
   },
@@ -7170,7 +7680,8 @@ const PLAYERS = [
     "name": "André Schürrle",
     "criteria": [
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "borussia_dortmund"
     ]
   },
   {
@@ -7247,7 +7758,8 @@ const PLAYERS = [
       "jose_mourinho",
       "fenerbahce",
       "inter",
-      "chelsea"
+      "chelsea",
+      "liverpool"
     ]
   },
   {
@@ -7263,6 +7775,7 @@ const PLAYERS = [
     "name": "Emre Güral",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7289,7 +7802,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "carlo_ancelotti",
-      "real_madrid"
+      "real_madrid",
+      "napoli"
     ]
   },
   {
@@ -7305,6 +7819,8 @@ const PLAYERS = [
     "name": "Rafael",
     "criteria": [
       "okan_buruk",
+      "manchester_united",
+      "lyon",
       "brazil"
     ]
   },
@@ -7398,7 +7914,8 @@ const PLAYERS = [
     "name": "Josué",
     "criteria": [
       "senol_gunes",
-      "galatasaray"
+      "galatasaray",
+      "porto"
     ]
   },
   {
@@ -7406,7 +7923,9 @@ const PLAYERS = [
     "name": "David Ospina",
     "criteria": [
       "arsene_wenger",
-      "carlo_ancelotti"
+      "carlo_ancelotti",
+      "arsenal",
+      "napoli"
     ]
   },
   {
@@ -7424,6 +7943,7 @@ const PLAYERS = [
     "criteria": [
       "fatih_terim",
       "galatasaray",
+      "roma",
       "france"
     ]
   },
@@ -7435,6 +7955,7 @@ const PLAYERS = [
       "sergen_yalcin",
       "besiktas",
       "fenerbahce",
+      "tottenham",
       "brazil"
     ]
   },
@@ -7445,6 +7966,7 @@ const PLAYERS = [
       "senol_gunes",
       "besiktas",
       "fenerbahce",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7461,6 +7983,7 @@ const PLAYERS = [
     "name": "Francis Coquelin",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
       "france"
     ]
   },
@@ -7469,6 +7992,9 @@ const PLAYERS = [
     "name": "Nico Gaitán",
     "criteria": [
       "diego_simeone",
+      "lille",
+      "atletico_madrid",
+      "benfica",
       "argentina"
     ]
   },
@@ -7477,7 +8003,8 @@ const PLAYERS = [
     "name": "Sime Vrsaljko",
     "criteria": [
       "diego_simeone",
-      "inter"
+      "inter",
+      "atletico_madrid"
     ]
   },
   {
@@ -7494,6 +8021,7 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "okan_buruk",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7502,6 +8030,7 @@ const PLAYERS = [
     "name": "Laurent Koscielny",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
       "france"
     ]
   },
@@ -7568,6 +8097,9 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "ac_milan",
+      "arsenal",
+      "napoli",
+      "lille",
       "brazil"
     ]
   },
@@ -7577,7 +8109,8 @@ const PLAYERS = [
     "criteria": [
       "fatih_terim",
       "galatasaray",
-      "inter"
+      "inter",
+      "marseille"
     ]
   },
   {
@@ -7586,6 +8119,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "juventus",
+      "lille",
+      "porto",
       "brazil"
     ]
   },
@@ -7634,6 +8169,7 @@ const PLAYERS = [
     "name": "Muhammet Demir",
     "criteria": [
       "sergen_yalcin",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7669,6 +8205,7 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "okan_buruk",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7711,7 +8248,8 @@ const PLAYERS = [
     "name": "Mattia De Sciglio",
     "criteria": [
       "ac_milan",
-      "juventus"
+      "juventus",
+      "lyon"
     ]
   },
   {
@@ -7727,6 +8265,8 @@ const PLAYERS = [
     "name": "Eliaquim Mangala",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
+      "porto",
       "france"
     ]
   },
@@ -7752,7 +8292,8 @@ const PLAYERS = [
     "name": "Joshua King",
     "criteria": [
       "carlo_ancelotti",
-      "fenerbahce"
+      "fenerbahce",
+      "manchester_united"
     ]
   },
   {
@@ -7794,7 +8335,8 @@ const PLAYERS = [
     "name": "Kalidou Koulibaly",
     "criteria": [
       "carlo_ancelotti",
-      "chelsea"
+      "chelsea",
+      "napoli"
     ]
   },
   {
@@ -7802,6 +8344,7 @@ const PLAYERS = [
     "name": "Josuha Guilavogui",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "france"
     ]
   },
@@ -7810,6 +8353,8 @@ const PLAYERS = [
     "name": "Alexandre Lacazette",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
+      "lyon",
       "france"
     ]
   },
@@ -7836,7 +8381,8 @@ const PLAYERS = [
     "name": "Stephan El Shaarawy",
     "criteria": [
       "jose_mourinho",
-      "ac_milan"
+      "ac_milan",
+      "roma"
     ]
   },
   {
@@ -7860,6 +8406,7 @@ const PLAYERS = [
     "name": "Mustafa Akbas",
     "criteria": [
       "sergen_yalcin",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7868,6 +8415,7 @@ const PLAYERS = [
     "name": "Zeki Yavru",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7884,6 +8432,7 @@ const PLAYERS = [
     "name": "Serdar Gürler",
     "criteria": [
       "okan_buruk",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -7900,7 +8449,8 @@ const PLAYERS = [
     "name": "Ander Herrera",
     "criteria": [
       "jose_mourinho",
-      "psg"
+      "psg",
+      "manchester_united"
     ]
   },
   {
@@ -7933,6 +8483,7 @@ const PLAYERS = [
     "name": "Dodô",
     "criteria": [
       "inter",
+      "roma",
       "brazil"
     ]
   },
@@ -7941,7 +8492,8 @@ const PLAYERS = [
     "name": "Edin Visca",
     "criteria": [
       "senol_gunes",
-      "okan_buruk"
+      "okan_buruk",
+      "trabzonspor"
     ]
   },
   {
@@ -7949,7 +8501,8 @@ const PLAYERS = [
     "name": "Haris Seferovic",
     "criteria": [
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "benfica"
     ]
   },
   {
@@ -7974,6 +8527,8 @@ const PLAYERS = [
     "name": "Erik Lamela",
     "criteria": [
       "jose_mourinho",
+      "tottenham",
+      "roma",
       "argentina"
     ]
   },
@@ -7983,6 +8538,7 @@ const PLAYERS = [
     "criteria": [
       "barcelona",
       "juventus",
+      "arsenal",
       "brazil"
     ]
   },
@@ -8076,7 +8632,8 @@ const PLAYERS = [
     "name": "Koray Günter",
     "criteria": [
       "jurgen_klopp",
-      "galatasaray"
+      "galatasaray",
+      "borussia_dortmund"
     ]
   },
   {
@@ -8102,7 +8659,9 @@ const PLAYERS = [
     "name": "Leonardo Spinazzola",
     "criteria": [
       "jose_mourinho",
-      "juventus"
+      "juventus",
+      "napoli",
+      "roma"
     ]
   },
   {
@@ -8154,6 +8713,8 @@ const PLAYERS = [
     "name": "Juan Jesus",
     "criteria": [
       "inter",
+      "napoli",
+      "roma",
       "brazil"
     ]
   },
@@ -8187,6 +8748,8 @@ const PLAYERS = [
     "name": "Lisandro López",
     "criteria": [
       "inter",
+      "lyon",
+      "benfica",
       "argentina"
     ]
   },
@@ -8211,6 +8774,7 @@ const PLAYERS = [
     "name": "Allan",
     "criteria": [
       "carlo_ancelotti",
+      "napoli",
       "brazil"
     ]
   },
@@ -8219,6 +8783,8 @@ const PLAYERS = [
     "name": "Samuel Umtiti",
     "criteria": [
       "barcelona",
+      "lyon",
+      "lille",
       "france"
     ]
   },
@@ -8229,6 +8795,9 @@ const PLAYERS = [
       "carlo_ancelotti",
       "barcelona",
       "psg",
+      "roma",
+      "lille",
+      "aston_villa",
       "france"
     ]
   },
@@ -8245,6 +8814,8 @@ const PLAYERS = [
     "name": "Kévin Malcuit",
     "criteria": [
       "carlo_ancelotti",
+      "napoli",
+      "lille",
       "france"
     ]
   },
@@ -8255,7 +8826,8 @@ const PLAYERS = [
       "pep_guardiola",
       "carlo_ancelotti",
       "bayern_munich",
-      "psg"
+      "psg",
+      "benfica"
     ]
   },
   {
@@ -8264,7 +8836,8 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "marseille"
     ]
   },
   {
@@ -8272,6 +8845,7 @@ const PLAYERS = [
     "name": "Benjamin Stambouli",
     "criteria": [
       "psg",
+      "tottenham",
       "france"
     ]
   },
@@ -8280,6 +8854,7 @@ const PLAYERS = [
     "name": "Yaya Sanogo",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
       "france"
     ]
   },
@@ -8312,7 +8887,8 @@ const PLAYERS = [
     "name": "Alessandro Florenzi",
     "criteria": [
       "ac_milan",
-      "psg"
+      "psg",
+      "roma"
     ]
   },
   {
@@ -8336,7 +8912,9 @@ const PLAYERS = [
     "name": "Bertrand Traoré",
     "criteria": [
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "lyon",
+      "aston_villa"
     ]
   },
   {
@@ -8355,7 +8933,8 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "real_madrid",
-      "psg"
+      "psg",
+      "sporting_cp"
     ]
   },
   {
@@ -8411,6 +8990,7 @@ const PLAYERS = [
     "name": "Marçal",
     "criteria": [
       "sergen_yalcin",
+      "lyon",
       "brazil"
     ]
   },
@@ -8439,7 +9019,9 @@ const PLAYERS = [
       "fatih_terim",
       "jose_mourinho",
       "galatasaray",
-      "fenerbahce"
+      "fenerbahce",
+      "benfica",
+      "sporting_cp"
     ]
   },
   {
@@ -8475,6 +9057,8 @@ const PLAYERS = [
       "zinedine_zidane",
       "real_madrid",
       "juventus",
+      "manchester_city",
+      "porto",
       "brazil"
     ]
   },
@@ -8519,7 +9103,9 @@ const PLAYERS = [
     "name": "Abdoulay Diaby",
     "criteria": [
       "sergen_yalcin",
-      "besiktas"
+      "besiktas",
+      "lille",
+      "sporting_cp"
     ]
   },
   {
@@ -8543,6 +9129,7 @@ const PLAYERS = [
     "name": "Naldo",
     "criteria": [
       "sergen_yalcin",
+      "sporting_cp",
       "brazil"
     ]
   },
@@ -8561,7 +9148,11 @@ const PLAYERS = [
     "criteria": [
       "sergen_yalcin",
       "besiktas",
-      "inter"
+      "inter",
+      "juventus",
+      "porto",
+      "benfica",
+      "sporting_cp"
     ]
   },
   {
@@ -8569,6 +9160,7 @@ const PLAYERS = [
     "name": "Vitor Hugo",
     "criteria": [
       "fatih_terim",
+      "trabzonspor",
       "brazil"
     ]
   },
@@ -8610,6 +9202,8 @@ const PLAYERS = [
     "name": "Benjamin Mendy",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
+      "marseille",
       "france"
     ]
   },
@@ -8627,6 +9221,7 @@ const PLAYERS = [
     "name": "Caner Osmanpaşa",
     "criteria": [
       "okan_buruk",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -8652,6 +9247,7 @@ const PLAYERS = [
     "criteria": [
       "fatih_terim",
       "galatasaray",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -8686,6 +9282,7 @@ const PLAYERS = [
     "name": "Djibril Sidibé",
     "criteria": [
       "carlo_ancelotti",
+      "lille",
       "france"
     ]
   },
@@ -8694,7 +9291,8 @@ const PLAYERS = [
     "name": "Raúl de Tomás",
     "criteria": [
       "carlo_ancelotti",
-      "real_madrid"
+      "real_madrid",
+      "benfica"
     ]
   },
   {
@@ -8702,6 +9300,10 @@ const PLAYERS = [
     "name": "Jordan Veretout",
     "criteria": [
       "jose_mourinho",
+      "roma",
+      "lyon",
+      "marseille",
+      "aston_villa",
       "france"
     ]
   },
@@ -8718,6 +9320,8 @@ const PLAYERS = [
     "name": "Soualiho Meïté",
     "criteria": [
       "ac_milan",
+      "lille",
+      "benfica",
       "france"
     ]
   },
@@ -8745,7 +9349,8 @@ const PLAYERS = [
     "name": "Niklas Süle",
     "criteria": [
       "carlo_ancelotti",
-      "bayern_munich"
+      "bayern_munich",
+      "borussia_dortmund"
     ]
   },
   {
@@ -8754,7 +9359,9 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "jose_mourinho",
-      "bayern_munich"
+      "bayern_munich",
+      "tottenham",
+      "marseille"
     ]
   },
   {
@@ -8763,7 +9370,10 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "diego_simeone",
-      "barcelona"
+      "barcelona",
+      "manchester_united",
+      "lyon",
+      "atletico_madrid"
     ]
   },
   {
@@ -8826,7 +9436,8 @@ const PLAYERS = [
       "fatih_terim",
       "okan_buruk",
       "galatasaray",
-      "juventus"
+      "juventus",
+      "marseille"
     ]
   },
   {
@@ -8850,7 +9461,9 @@ const PLAYERS = [
     "name": "Matt Doherty",
     "criteria": [
       "jose_mourinho",
-      "diego_simeone"
+      "diego_simeone",
+      "tottenham",
+      "atletico_madrid"
     ]
   },
   {
@@ -8891,6 +9504,7 @@ const PLAYERS = [
     "name": "Helton Leite",
     "criteria": [
       "sergen_yalcin",
+      "benfica",
       "brazil"
     ]
   },
@@ -8899,7 +9513,9 @@ const PLAYERS = [
     "name": "Eric Dier",
     "criteria": [
       "jose_mourinho",
-      "bayern_munich"
+      "bayern_munich",
+      "tottenham",
+      "sporting_cp"
     ]
   },
   {
@@ -8957,6 +9573,7 @@ const PLAYERS = [
     "name": "Salih Dursun",
     "criteria": [
       "galatasaray",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -8982,7 +9599,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "manchester_city"
     ]
   },
   {
@@ -9014,7 +9632,8 @@ const PLAYERS = [
     "name": "Piotr Zielinski",
     "criteria": [
       "carlo_ancelotti",
-      "inter"
+      "inter",
+      "napoli"
     ]
   },
   {
@@ -9048,6 +9667,7 @@ const PLAYERS = [
     "criteria": [
       "ac_milan",
       "chelsea",
+      "napoli",
       "france"
     ]
   },
@@ -9056,6 +9676,8 @@ const PLAYERS = [
     "name": "Anthony Martial",
     "criteria": [
       "jose_mourinho",
+      "manchester_united",
+      "lyon",
       "france"
     ]
   },
@@ -9065,6 +9687,9 @@ const PLAYERS = [
     "criteria": [
       "diego_simeone",
       "barcelona",
+      "tottenham",
+      "atletico_madrid",
+      "aston_villa",
       "france"
     ]
   },
@@ -9116,6 +9741,7 @@ const PLAYERS = [
     "name": "Lucas Ocampos",
     "criteria": [
       "ac_milan",
+      "marseille",
       "argentina"
     ]
   },
@@ -9125,6 +9751,7 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "bayern_munich",
+      "lyon",
       "france"
     ]
   },
@@ -9141,7 +9768,9 @@ const PLAYERS = [
     "name": "Héctor Bellerín",
     "criteria": [
       "arsene_wenger",
-      "barcelona"
+      "barcelona",
+      "arsenal",
+      "sporting_cp"
     ]
   },
   {
@@ -9149,7 +9778,9 @@ const PLAYERS = [
     "name": "Arkadiusz Milik",
     "criteria": [
       "carlo_ancelotti",
-      "juventus"
+      "juventus",
+      "napoli",
+      "marseille"
     ]
   },
   {
@@ -9158,7 +9789,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "real_madrid",
-      "chelsea"
+      "chelsea",
+      "arsenal"
     ]
   },
   {
@@ -9174,6 +9806,7 @@ const PLAYERS = [
     "name": "Paulo Gazzaniga",
     "criteria": [
       "jose_mourinho",
+      "tottenham",
       "argentina"
     ]
   },
@@ -9209,7 +9842,8 @@ const PLAYERS = [
     "name": "Lewis Baker",
     "criteria": [
       "jose_mourinho",
-      "chelsea"
+      "chelsea",
+      "trabzonspor"
     ]
   },
   {
@@ -9217,7 +9851,9 @@ const PLAYERS = [
     "name": "Bryan Cristante",
     "criteria": [
       "jose_mourinho",
-      "ac_milan"
+      "ac_milan",
+      "roma",
+      "benfica"
     ]
   },
   {
@@ -9297,6 +9933,7 @@ const PLAYERS = [
     "name": "Thomas Lemar",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "france"
     ]
   },
@@ -9341,6 +9978,7 @@ const PLAYERS = [
       "fatih_terim",
       "okan_buruk",
       "galatasaray",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -9358,7 +9996,8 @@ const PLAYERS = [
     "name": "Badou Ndiaye",
     "criteria": [
       "fatih_terim",
-      "galatasaray"
+      "galatasaray",
+      "trabzonspor"
     ]
   },
   {
@@ -9382,6 +10021,8 @@ const PLAYERS = [
     "name": "Luciano Vietto",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
+      "sporting_cp",
       "argentina"
     ]
   },
@@ -9442,6 +10083,7 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "real_madrid",
+      "marseille",
       "brazil"
     ]
   },
@@ -9458,7 +10100,9 @@ const PLAYERS = [
     "name": "André Gomes",
     "criteria": [
       "carlo_ancelotti",
-      "barcelona"
+      "barcelona",
+      "lille",
+      "benfica"
     ]
   },
   {
@@ -9482,6 +10126,7 @@ const PLAYERS = [
     "name": "Léo Baptistão",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "brazil"
     ]
   },
@@ -9515,7 +10160,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "zinedine_zidane",
-      "real_madrid"
+      "real_madrid",
+      "lyon"
     ]
   },
   {
@@ -9539,6 +10185,7 @@ const PLAYERS = [
     "name": "Joaquín Correa",
     "criteria": [
       "inter",
+      "marseille",
       "argentina"
     ]
   },
@@ -9563,7 +10210,8 @@ const PLAYERS = [
     "name": "Wout Weghorst",
     "criteria": [
       "senol_gunes",
-      "besiktas"
+      "besiktas",
+      "manchester_united"
     ]
   },
   {
@@ -9571,6 +10219,8 @@ const PLAYERS = [
     "name": "Moussa Dembélé",
     "criteria": [
       "diego_simeone",
+      "lyon",
+      "atletico_madrid",
       "france"
     ]
   },
@@ -9580,7 +10230,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "fenerbahce",
-      "barcelona"
+      "barcelona",
+      "benfica"
     ]
   },
   {
@@ -9607,6 +10258,7 @@ const PLAYERS = [
     "criteria": [
       "okan_buruk",
       "galatasaray",
+      "lyon",
       "france"
     ]
   },
@@ -9615,6 +10267,7 @@ const PLAYERS = [
     "name": "Axel Werner",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -9631,6 +10284,7 @@ const PLAYERS = [
     "name": "Matías Kranevitter",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -9655,6 +10309,7 @@ const PLAYERS = [
     "name": "Juan Musso",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -9663,7 +10318,8 @@ const PLAYERS = [
     "name": "Alex Iwobi",
     "criteria": [
       "arsene_wenger",
-      "carlo_ancelotti"
+      "carlo_ancelotti",
+      "arsenal"
     ]
   },
   {
@@ -9671,6 +10327,7 @@ const PLAYERS = [
     "name": "Gabriel Barbosa",
     "criteria": [
       "inter",
+      "benfica",
       "brazil"
     ]
   },
@@ -9688,7 +10345,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "carlo_ancelotti",
-      "real_madrid"
+      "real_madrid",
+      "roma"
     ]
   },
   {
@@ -9725,6 +10383,7 @@ const PLAYERS = [
       "sergen_yalcin",
       "besiktas",
       "fenerbahce",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -9781,6 +10440,7 @@ const PLAYERS = [
     "name": "Pablo Maffeo",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
       "argentina"
     ]
   },
@@ -9815,6 +10475,8 @@ const PLAYERS = [
     "criteria": [
       "galatasaray",
       "inter",
+      "manchester_united",
+      "porto",
       "brazil"
     ]
   },
@@ -9823,7 +10485,8 @@ const PLAYERS = [
     "name": "DeAndre Yedlin",
     "criteria": [
       "fatih_terim",
-      "galatasaray"
+      "galatasaray",
+      "tottenham"
     ]
   },
   {
@@ -9849,7 +10512,8 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "real_madrid",
-      "ac_milan"
+      "ac_milan",
+      "benfica"
     ]
   },
   {
@@ -9868,7 +10532,10 @@ const PLAYERS = [
       "jose_mourinho",
       "carlo_ancelotti",
       "bayern_munich",
-      "psg"
+      "psg",
+      "roma",
+      "lille",
+      "benfica"
     ]
   },
   {
@@ -9876,7 +10543,8 @@ const PLAYERS = [
     "name": "Tosin Adarabioyo",
     "criteria": [
       "pep_guardiola",
-      "chelsea"
+      "chelsea",
+      "manchester_city"
     ]
   },
   {
@@ -9885,7 +10553,9 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "jurgen_klopp",
-      "chelsea"
+      "chelsea",
+      "tottenham",
+      "liverpool"
     ]
   },
   {
@@ -9893,6 +10563,7 @@ const PLAYERS = [
     "name": "Umut Bozok",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -9966,6 +10637,7 @@ const PLAYERS = [
     "name": "Marlon",
     "criteria": [
       "barcelona",
+      "trabzonspor",
       "brazil"
     ]
   },
@@ -10010,7 +10682,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "jurgen_klopp",
-      "fenerbahce"
+      "fenerbahce",
+      "liverpool"
     ]
   },
   {
@@ -10039,6 +10712,7 @@ const PLAYERS = [
       "diego_simeone",
       "bayern_munich",
       "psg",
+      "atletico_madrid",
       "france"
     ]
   },
@@ -10065,7 +10739,10 @@ const PLAYERS = [
       "jose_mourinho",
       "zinedine_zidane",
       "diego_simeone",
-      "real_madrid"
+      "real_madrid",
+      "manchester_united",
+      "tottenham",
+      "atletico_madrid"
     ]
   },
   {
@@ -10106,7 +10783,8 @@ const PLAYERS = [
     "name": "Carles Pérez",
     "criteria": [
       "jose_mourinho",
-      "barcelona"
+      "barcelona",
+      "roma"
     ]
   },
   {
@@ -10130,7 +10808,9 @@ const PLAYERS = [
     "name": "Manuel Akanji",
     "criteria": [
       "pep_guardiola",
-      "inter"
+      "inter",
+      "manchester_city",
+      "borussia_dortmund"
     ]
   },
   {
@@ -10154,7 +10834,10 @@ const PLAYERS = [
     "name": "Ainsley Maitland-Niles",
     "criteria": [
       "arsene_wenger",
-      "jose_mourinho"
+      "jose_mourinho",
+      "arsenal",
+      "roma",
+      "lyon"
     ]
   },
   {
@@ -10171,7 +10854,9 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "senol_gunes",
-      "besiktas"
+      "besiktas",
+      "manchester_united",
+      "marseille"
     ]
   },
   {
@@ -10221,6 +10906,7 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "real_madrid",
+      "lyon",
       "france"
     ]
   },
@@ -10284,7 +10970,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "zinedine_zidane",
-      "real_madrid"
+      "real_madrid",
+      "roma"
     ]
   },
   {
@@ -10353,7 +11040,8 @@ const PLAYERS = [
       "carlo_ancelotti",
       "zinedine_zidane",
       "real_madrid",
-      "ac_milan"
+      "ac_milan",
+      "manchester_city"
     ]
   },
   {
@@ -10378,7 +11066,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "zinedine_zidane",
-      "real_madrid"
+      "real_madrid",
+      "arsenal"
     ]
   },
   {
@@ -10403,6 +11092,7 @@ const PLAYERS = [
     "name": "Jonathan Ikoné",
     "criteria": [
       "psg",
+      "lille",
       "france"
     ]
   },
@@ -10411,6 +11101,7 @@ const PLAYERS = [
     "name": "Yann Karamoh",
     "criteria": [
       "inter",
+      "porto",
       "france"
     ]
   },
@@ -10419,6 +11110,8 @@ const PLAYERS = [
     "name": "Jeff Reine-Adélaïde",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
+      "lyon",
       "france"
     ]
   },
@@ -10428,6 +11121,7 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "fenerbahce",
+      "aston_villa",
       "brazil"
     ]
   },
@@ -10494,7 +11188,8 @@ const PLAYERS = [
     "name": "Noa Lang",
     "criteria": [
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "napoli"
     ]
   },
   {
@@ -10511,7 +11206,8 @@ const PLAYERS = [
     "name": "Joe Willock",
     "criteria": [
       "arsene_wenger",
-      "chelsea"
+      "chelsea",
+      "arsenal"
     ]
   },
   {
@@ -10581,6 +11277,7 @@ const PLAYERS = [
     "name": "Malang Sarr",
     "criteria": [
       "chelsea",
+      "porto",
       "france"
     ]
   },
@@ -10589,6 +11286,7 @@ const PLAYERS = [
     "name": "Michaël Cuisance",
     "criteria": [
       "bayern_munich",
+      "marseille",
       "france"
     ]
   },
@@ -10597,6 +11295,7 @@ const PLAYERS = [
     "name": "Luan Peres",
     "criteria": [
       "fenerbahce",
+      "marseille",
       "brazil"
     ]
   },
@@ -10663,6 +11362,8 @@ const PLAYERS = [
     "criteria": [
       "bayern_munich",
       "inter",
+      "marseille",
+      "lille",
       "france"
     ]
   },
@@ -10687,7 +11388,8 @@ const PLAYERS = [
     "name": "Amir Murillo",
     "criteria": [
       "sergen_yalcin",
-      "besiktas"
+      "besiktas",
+      "marseille"
     ]
   },
   {
@@ -10703,7 +11405,9 @@ const PLAYERS = [
     "name": "Amadou Diawara",
     "criteria": [
       "jose_mourinho",
-      "carlo_ancelotti"
+      "carlo_ancelotti",
+      "napoli",
+      "roma"
     ]
   },
   {
@@ -10719,7 +11423,9 @@ const PLAYERS = [
     "name": "Diogo Dalot",
     "criteria": [
       "jose_mourinho",
-      "ac_milan"
+      "ac_milan",
+      "manchester_united",
+      "porto"
     ]
   },
   {
@@ -10744,6 +11450,7 @@ const PLAYERS = [
     "criteria": [
       "sergen_yalcin",
       "fenerbahce",
+      "lille",
       "turkiye"
     ]
   },
@@ -10755,6 +11462,7 @@ const PLAYERS = [
       "jurgen_klopp",
       "sergen_yalcin",
       "galatasaray",
+      "liverpool",
       "turkiye"
     ]
   },
@@ -10814,7 +11522,9 @@ const PLAYERS = [
     "name": "Timothy Weah",
     "criteria": [
       "juventus",
-      "psg"
+      "psg",
+      "marseille",
+      "lille"
     ]
   },
   {
@@ -10870,6 +11580,7 @@ const PLAYERS = [
     "name": "Axel Disasi",
     "criteria": [
       "chelsea",
+      "aston_villa",
       "france"
     ]
   },
@@ -10888,6 +11599,7 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "sergen_yalcin",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -10913,7 +11625,9 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "okan_buruk",
-      "galatasaray"
+      "galatasaray",
+      "roma",
+      "aston_villa"
     ]
   },
   {
@@ -10937,6 +11651,7 @@ const PLAYERS = [
     "name": "Batista Mendy",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "france"
     ]
   },
@@ -10954,6 +11669,7 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "chelsea",
+      "manchester_city",
       "france"
     ]
   },
@@ -10970,6 +11686,7 @@ const PLAYERS = [
     "name": "Moussa Diaby",
     "criteria": [
       "psg",
+      "aston_villa",
       "france"
     ]
   },
@@ -10978,6 +11695,7 @@ const PLAYERS = [
     "name": "Hüseyin Türkmen",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -10987,7 +11705,8 @@ const PLAYERS = [
     "criteria": [
       "sergen_yalcin",
       "diego_simeone",
-      "besiktas"
+      "besiktas",
+      "atletico_madrid"
     ]
   },
   {
@@ -10995,7 +11714,8 @@ const PLAYERS = [
     "name": "Ferran Torres",
     "criteria": [
       "pep_guardiola",
-      "barcelona"
+      "barcelona",
+      "manchester_city"
     ]
   },
   {
@@ -11003,7 +11723,8 @@ const PLAYERS = [
     "name": "Eljif Elmas",
     "criteria": [
       "carlo_ancelotti",
-      "fenerbahce"
+      "fenerbahce",
+      "napoli"
     ]
   },
   {
@@ -11045,6 +11766,7 @@ const PLAYERS = [
     "name": "Caio Henrique",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "brazil"
     ]
   },
@@ -11054,7 +11776,9 @@ const PLAYERS = [
     "criteria": [
       "sergen_yalcin",
       "besiktas",
-      "juventus"
+      "juventus",
+      "lille",
+      "porto"
     ]
   },
   {
@@ -11062,6 +11786,7 @@ const PLAYERS = [
     "name": "Umut Güneş",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -11070,6 +11795,7 @@ const PLAYERS = [
     "name": "Nahuel Molina",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -11104,7 +11830,8 @@ const PLAYERS = [
     "name": "Peru Nolaskoain",
     "criteria": [
       "diego_simeone",
-      "barcelona"
+      "barcelona",
+      "atletico_madrid"
     ]
   },
   {
@@ -11163,7 +11890,8 @@ const PLAYERS = [
     "name": "Tijjani Reijnders",
     "criteria": [
       "pep_guardiola",
-      "ac_milan"
+      "ac_milan",
+      "manchester_city"
     ]
   },
   {
@@ -11224,6 +11952,7 @@ const PLAYERS = [
     "criteria": [
       "zinedine_zidane",
       "psg",
+      "lille",
       "france"
     ]
   },
@@ -11257,6 +11986,8 @@ const PLAYERS = [
     "criteria": [
       "zinedine_zidane",
       "fenerbahce",
+      "arsenal",
+      "marseille",
       "france"
     ]
   },
@@ -11265,7 +11996,8 @@ const PLAYERS = [
     "name": "Eric García",
     "criteria": [
       "pep_guardiola",
-      "barcelona"
+      "barcelona",
+      "manchester_city"
     ]
   },
   {
@@ -11276,6 +12008,9 @@ const PLAYERS = [
       "diego_simeone",
       "barcelona",
       "juventus",
+      "manchester_city",
+      "atletico_madrid",
+      "porto",
       "argentina"
     ]
   },
@@ -11301,6 +12036,7 @@ const PLAYERS = [
     "criteria": [
       "barcelona",
       "ac_milan",
+      "tottenham",
       "brazil"
     ]
   },
@@ -11309,6 +12045,8 @@ const PLAYERS = [
     "name": "Renan Lodi",
     "criteria": [
       "diego_simeone",
+      "marseille",
+      "atletico_madrid",
       "brazil"
     ]
   },
@@ -11334,7 +12072,8 @@ const PLAYERS = [
     "name": "Ryan Gravenberch",
     "criteria": [
       "jurgen_klopp",
-      "bayern_munich"
+      "bayern_munich",
+      "liverpool"
     ]
   },
   {
@@ -11342,6 +12081,7 @@ const PLAYERS = [
     "name": "Juan Foyth",
     "criteria": [
       "jose_mourinho",
+      "tottenham",
       "argentina"
     ]
   },
@@ -11350,7 +12090,9 @@ const PLAYERS = [
     "name": "Conor Gallagher",
     "criteria": [
       "diego_simeone",
-      "chelsea"
+      "chelsea",
+      "tottenham",
+      "atletico_madrid"
     ]
   },
   {
@@ -11358,6 +12100,7 @@ const PLAYERS = [
     "name": "Serkan Asan",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -11390,7 +12133,8 @@ const PLAYERS = [
     "name": "David Jurásek",
     "criteria": [
       "sergen_yalcin",
-      "besiktas"
+      "besiktas",
+      "benfica"
     ]
   },
   {
@@ -11398,7 +12142,8 @@ const PLAYERS = [
     "name": "Min-jae Kim",
     "criteria": [
       "fenerbahce",
-      "bayern_munich"
+      "bayern_munich",
+      "napoli"
     ]
   },
   {
@@ -11432,6 +12177,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "diego_simeone",
+      "manchester_united",
+      "atletico_madrid",
       "brazil"
     ]
   },
@@ -11441,6 +12188,7 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "carlo_ancelotti",
+      "roma",
       "brazil"
     ]
   },
@@ -11451,6 +12199,8 @@ const PLAYERS = [
       "jose_mourinho",
       "okan_buruk",
       "galatasaray",
+      "tottenham",
+      "benfica",
       "brazil"
     ]
   },
@@ -11460,7 +12210,8 @@ const PLAYERS = [
     "criteria": [
       "carlo_ancelotti",
       "zinedine_zidane",
-      "real_madrid"
+      "real_madrid",
+      "napoli"
     ]
   },
   {
@@ -11477,6 +12228,8 @@ const PLAYERS = [
     "name": "Han-Noah Massengo",
     "criteria": [
       "diego_simeone",
+      "lyon",
+      "atletico_madrid",
       "france"
     ]
   },
@@ -11536,7 +12289,8 @@ const PLAYERS = [
     "name": "Nicola Zalewski",
     "criteria": [
       "jose_mourinho",
-      "inter"
+      "inter",
+      "roma"
     ]
   },
   {
@@ -11621,6 +12375,8 @@ const PLAYERS = [
     "name": "Thiago Almada",
     "criteria": [
       "diego_simeone",
+      "lyon",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -11712,6 +12468,7 @@ const PLAYERS = [
     "name": "Jean-Clair Todibo",
     "criteria": [
       "barcelona",
+      "benfica",
       "france"
     ]
   },
@@ -11721,6 +12478,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "zinedine_zidane",
+      "manchester_city",
+      "lyon",
       "france"
     ]
   },
@@ -11729,7 +12488,8 @@ const PLAYERS = [
     "name": "Liam Delap",
     "criteria": [
       "pep_guardiola",
-      "chelsea"
+      "chelsea",
+      "manchester_city"
     ]
   },
   {
@@ -11756,6 +12516,7 @@ const PLAYERS = [
       "okan_buruk",
       "sergen_yalcin",
       "galatasaray",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -11807,6 +12568,7 @@ const PLAYERS = [
     "criteria": [
       "zinedine_zidane",
       "chelsea",
+      "lyon",
       "france"
     ]
   },
@@ -11839,6 +12601,7 @@ const PLAYERS = [
     "name": "João Pedro",
     "criteria": [
       "chelsea",
+      "porto",
       "brazil"
     ]
   },
@@ -11895,7 +12658,8 @@ const PLAYERS = [
     "name": "Jhon Durán",
     "criteria": [
       "jose_mourinho",
-      "fenerbahce"
+      "fenerbahce",
+      "aston_villa"
     ]
   },
   {
@@ -11903,7 +12667,8 @@ const PLAYERS = [
     "name": "Cher Ndour",
     "criteria": [
       "besiktas",
-      "psg"
+      "psg",
+      "benfica"
     ]
   },
   {
@@ -11949,6 +12714,7 @@ const PLAYERS = [
       "senol_gunes",
       "sergen_yalcin",
       "besiktas",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -11967,7 +12733,9 @@ const PLAYERS = [
     "name": "Jean Onana",
     "criteria": [
       "senol_gunes",
-      "besiktas"
+      "besiktas",
+      "marseille",
+      "lille"
     ]
   },
   {
@@ -12007,6 +12775,7 @@ const PLAYERS = [
     "name": "Máximo Perrone",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
       "argentina"
     ]
   },
@@ -12015,6 +12784,7 @@ const PLAYERS = [
     "name": "Matías Soulé",
     "criteria": [
       "juventus",
+      "roma",
       "argentina"
     ]
   },
@@ -12024,6 +12794,7 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "juventus",
+      "benfica",
       "argentina"
     ]
   },
@@ -12032,6 +12803,7 @@ const PLAYERS = [
     "name": "Marley Aké",
     "criteria": [
       "juventus",
+      "marseille",
       "france"
     ]
   },
@@ -12057,6 +12829,7 @@ const PLAYERS = [
     "name": "Luis Henrique",
     "criteria": [
       "inter",
+      "marseille",
       "brazil"
     ]
   },
@@ -12065,6 +12838,7 @@ const PLAYERS = [
     "name": "Samuel Lino",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "brazil"
     ]
   },
@@ -12073,6 +12847,7 @@ const PLAYERS = [
     "name": "Billy Koumetio",
     "criteria": [
       "jurgen_klopp",
+      "liverpool",
       "france"
     ]
   },
@@ -12090,6 +12865,7 @@ const PLAYERS = [
     "name": "Enis Destan",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -12106,6 +12882,7 @@ const PLAYERS = [
     "name": "Hugo Ekitiké",
     "criteria": [
       "psg",
+      "liverpool",
       "france"
     ]
   },
@@ -12181,6 +12958,7 @@ const PLAYERS = [
     "name": "Giuliano Simeone",
     "criteria": [
       "diego_simeone",
+      "atletico_madrid",
       "argentina"
     ]
   },
@@ -12197,6 +12975,7 @@ const PLAYERS = [
     "name": "Ali Şahin Yılmaz",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -12205,6 +12984,7 @@ const PLAYERS = [
     "name": "Cihan Çanak",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -12222,6 +13002,7 @@ const PLAYERS = [
     "name": "Savinho",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
       "brazil"
     ]
   },
@@ -12270,6 +13051,7 @@ const PLAYERS = [
     "name": "Valentín Carboni",
     "criteria": [
       "inter",
+      "marseille",
       "argentina"
     ]
   },
@@ -12294,6 +13076,7 @@ const PLAYERS = [
     "name": "Arif Boşluk",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -12302,6 +13085,7 @@ const PLAYERS = [
     "name": "Mathys Tel",
     "criteria": [
       "bayern_munich",
+      "tottenham",
       "france"
     ]
   },
@@ -12412,7 +13196,8 @@ const PLAYERS = [
     "criteria": [
       "jose_mourinho",
       "real_madrid",
-      "juventus"
+      "juventus",
+      "roma"
     ]
   },
   {
@@ -12428,6 +13213,7 @@ const PLAYERS = [
     "name": "Ethan Mbappé",
     "criteria": [
       "psg",
+      "lille",
       "france"
     ]
   },
@@ -12510,6 +13296,7 @@ const PLAYERS = [
     "name": "Salih Malkoçoğlu",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -12591,6 +13378,7 @@ const PLAYERS = [
     "name": "Poyraz Yıldırım",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -12607,6 +13395,7 @@ const PLAYERS = [
     "name": "Claudio Echeverri",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
       "argentina"
     ]
   },
@@ -12615,6 +13404,7 @@ const PLAYERS = [
     "name": "Gianluca Prestianni",
     "criteria": [
       "jose_mourinho",
+      "benfica",
       "argentina"
     ]
   },
@@ -12623,6 +13413,7 @@ const PLAYERS = [
     "name": "Vitor Reis",
     "criteria": [
       "pep_guardiola",
+      "manchester_city",
       "brazil"
     ]
   },
@@ -12799,6 +13590,7 @@ const PLAYERS = [
     "name": "Aarón Anselmino",
     "criteria": [
       "chelsea",
+      "borussia_dortmund",
       "argentina"
     ]
   },
@@ -12848,6 +13640,7 @@ const PLAYERS = [
     "name": "Noham Kamara",
     "criteria": [
       "psg",
+      "lyon",
       "france"
     ]
   },
@@ -12905,6 +13698,7 @@ const PLAYERS = [
     "name": "Salih Özcan",
     "criteria": [
       "sergen_yalcin",
+      "borussia_dortmund",
       "turkiye"
     ]
   },
@@ -12929,6 +13723,7 @@ const PLAYERS = [
     "name": "Ahmetcan Kaplan",
     "criteria": [
       "sergen_yalcin",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -12945,6 +13740,7 @@ const PLAYERS = [
     "name": "Deniz Gül",
     "criteria": [
       "sergen_yalcin",
+      "porto",
       "turkiye"
     ]
   },
@@ -12961,6 +13757,7 @@ const PLAYERS = [
     "name": "Manu Koné",
     "criteria": [
       "zinedine_zidane",
+      "roma",
       "france"
     ]
   },
@@ -12985,6 +13782,8 @@ const PLAYERS = [
     "name": "Leny Yoro",
     "criteria": [
       "zinedine_zidane",
+      "manchester_united",
+      "lille",
       "france"
     ]
   },
@@ -13017,6 +13816,7 @@ const PLAYERS = [
     "name": "Saël Kumbedi",
     "criteria": [
       "zinedine_zidane",
+      "lyon",
       "france"
     ]
   },
@@ -13058,6 +13858,7720 @@ const PLAYERS = [
     "criteria": [
       "real_madrid",
       "barcelona"
+    ]
+  },
+  {
+    "id": "tomasrosicky",
+    "name": "Tomas Rosicky",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "sebastiankehl",
+    "name": "Sebastian Kehl",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "manuelfriedrich",
+    "name": "Manuel Friedrich",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "oliverkirch",
+    "name": "Oliver Kirch",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "stephanlichtsteiner",
+    "name": "Stephan Lichtsteiner",
+    "criteria": [
+      "juventus",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "martindemichelis",
+    "name": "Martín Demichelis",
+    "criteria": [
+      "manchester_city",
+      "argentina"
+    ]
+  },
+  {
+    "id": "williamgallas",
+    "name": "William Gallas",
+    "criteria": [
+      "tottenham",
+      "france"
+    ]
+  },
+  {
+    "id": "nicolasburdisso",
+    "name": "Nicolás Burdisso",
+    "criteria": [
+      "roma",
+      "argentina"
+    ]
+  },
+  {
+    "id": "robertvittek",
+    "name": "Robert Vittek",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "steedmalbranque",
+    "name": "Steed Malbranque",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "mickaellandreau",
+    "name": "Mickaël Landreau",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "kimkallstrom",
+    "name": "Kim Källström",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "joleonlescott",
+    "name": "Joleon Lescott",
+    "criteria": [
+      "manchester_city",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "remyvercoutre",
+    "name": "Rémy Vercoutre",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "florentbalmont",
+    "name": "Florent Balmont",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "benoitpedretti",
+    "name": "Benoît Pedretti",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "gaeldanic",
+    "name": "Gaël Danic",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "rodfanni",
+    "name": "Rod Fanni",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "benoitcheyrou",
+    "name": "Benoît Cheyrou",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "anthonyreveillere",
+    "name": "Anthony Réveillère",
+    "criteria": [
+      "napoli",
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "morgandesanctis",
+    "name": "Morgan De Sanctis",
+    "criteria": [
+      "napoli",
+      "roma"
+    ]
+  },
+  {
+    "id": "yohannpele",
+    "name": "Yohann Pelé",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "permertesacker",
+    "name": "Per Mertesacker",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "henribedimo",
+    "name": "Henri Bedimo",
+    "criteria": [
+      "lyon",
+      "marseille"
+    ]
+  },
+  {
+    "id": "jonashofmann",
+    "name": "Jonas Hofmann",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "mikelarteta",
+    "name": "Mikel Arteta",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "victorvaldes",
+    "name": "Víctor Valdés",
+    "criteria": [
+      "barcelona",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "danielaranzubia",
+    "name": "Daniel Aranzubia",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "marcjanko",
+    "name": "Marc Janko",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "ruifonte",
+    "name": "Rui Fonte",
+    "criteria": [
+      "lille",
+      "benfica"
+    ]
+  },
+  {
+    "id": "maratizmailov",
+    "name": "Marat Izmailov",
+    "criteria": [
+      "porto",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "blerimdzemaili",
+    "name": "Blerim Dzemaili",
+    "criteria": [
+      "galatasaray",
+      "napoli"
+    ]
+  },
+  {
+    "id": "franckberia",
+    "name": "Franck Béria",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "michelbastos",
+    "name": "Michel Bastos",
+    "criteria": [
+      "roma",
+      "lyon",
+      "brazil"
+    ]
+  },
+  {
+    "id": "goranpandev",
+    "name": "Goran Pandev",
+    "criteria": [
+      "galatasaray",
+      "napoli"
+    ]
+  },
+  {
+    "id": "joaopereira",
+    "name": "João Pereira",
+    "criteria": [
+      "trabzonspor",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "luisao",
+    "name": "Luisão",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "didierzokora",
+    "name": "Didier Zokora",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "helton",
+    "name": "Helton",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "scottcarson",
+    "name": "Scott Carson",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "riomavuba",
+    "name": "Rio Mavuba",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "rodrigotaddei",
+    "name": "Rodrigo Taddei",
+    "criteria": [
+      "roma",
+      "brazil"
+    ]
+  },
+  {
+    "id": "andreyarshavin",
+    "name": "Andrey Arshavin",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "jesusnavas",
+    "name": "Jesús Navas",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "orestiskarnezis",
+    "name": "Orestis Karnezis",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "hakanarikan",
+    "name": "Hakan Arikan",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "adrianmierzejewski",
+    "name": "Adrian Mierzejewski",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "jimmybriand",
+    "name": "Jimmy Briand",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "yoanngourcuff",
+    "name": "Yoann Gourcuff",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "remyriou",
+    "name": "Rémy Riou",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "marouanechamakh",
+    "name": "Marouane Chamakh",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "arturmoraes",
+    "name": "Artur Moraes",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "antoniomirante",
+    "name": "Antonio Mirante",
+    "criteria": [
+      "ac_milan",
+      "roma"
+    ]
+  },
+  {
+    "id": "charlesnzogbia",
+    "name": "Charles N'Zogbia",
+    "criteria": [
+      "aston_villa",
+      "france"
+    ]
+  },
+  {
+    "id": "tuliodemelo",
+    "name": "Túlio de Melo",
+    "criteria": [
+      "lille",
+      "brazil"
+    ]
+  },
+  {
+    "id": "gabi",
+    "name": "Gabi",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "fatihatik",
+    "name": "Fatih Atik",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "laurentbonnart",
+    "name": "Laurent Bonnart",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "stevemandanda",
+    "name": "Steve Mandanda",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "jeremymorel",
+    "name": "Jérémy Morel",
+    "criteria": [
+      "lyon",
+      "marseille"
+    ]
+  },
+  {
+    "id": "romainsalin",
+    "name": "Romain Salin",
+    "criteria": [
+      "sporting_cp",
+      "france"
+    ]
+  },
+  {
+    "id": "lukaszpiszczek",
+    "name": "Lukasz Piszczek",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "miguelangelmoya",
+    "name": "Miguel Ángel Moyá",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "luchogonzalez",
+    "name": "Lucho González",
+    "criteria": [
+      "porto",
+      "argentina"
+    ]
+  },
+  {
+    "id": "michelvorm",
+    "name": "Michel Vorm",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "ragnarklavan",
+    "name": "Ragnar Klavan",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "youneskaboul",
+    "name": "Younès Kaboul",
+    "criteria": [
+      "tottenham",
+      "france"
+    ]
+  },
+  {
+    "id": "rolando",
+    "name": "Rolando",
+    "criteria": [
+      "inter",
+      "napoli",
+      "marseille",
+      "porto"
+    ]
+  },
+  {
+    "id": "gersonmagrao",
+    "name": "Gerson Magrão",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "marceloboeck",
+    "name": "Marcelo Boeck",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "sidnei",
+    "name": "Sidnei",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "stephanembia",
+    "name": "Stéphane Mbia",
+    "criteria": [
+      "trabzonspor",
+      "marseille"
+    ]
+  },
+  {
+    "id": "gennarobracigliano",
+    "name": "Gennaro Bracigliano",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "solbamba",
+    "name": "Sol Bamba",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "jesusgamez",
+    "name": "Jesús Gámez",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "lukaszfabianski",
+    "name": "Lukasz Fabianski",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "jakubblaszczykowski",
+    "name": "Jakub Blaszczykowski",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "svenbender",
+    "name": "Sven Bender",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "silvestrevarela",
+    "name": "Silvestre Varela",
+    "criteria": [
+      "sergen_yalcin",
+      "porto"
+    ]
+  },
+  {
+    "id": "scottsinclair",
+    "name": "Scott Sinclair",
+    "criteria": [
+      "manchester_city",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "anderson",
+    "name": "Anderson",
+    "criteria": [
+      "manchester_united",
+      "brazil"
+    ]
+  },
+  {
+    "id": "micahrichards",
+    "name": "Micah Richards",
+    "criteria": [
+      "manchester_city",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "barisozbek",
+    "name": "Baris Özbek",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "cristianrodriguez",
+    "name": "Cristian Rodríguez",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "gervinho",
+    "name": "Gervinho",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal",
+      "roma",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "antoniovalencia",
+    "name": "Antonio Valencia",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "vitomannone",
+    "name": "Vito Mannone",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal",
+      "lille"
+    ]
+  },
+  {
+    "id": "mouhamadoudabo",
+    "name": "Mouhamadou Dabo",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "tomheaton",
+    "name": "Tom Heaton",
+    "criteria": [
+      "manchester_united",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "raulgarcia",
+    "name": "Raúl García",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "robertosoldado",
+    "name": "Roberto Soldado",
+    "criteria": [
+      "fenerbahce",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "marcelschmelzer",
+    "name": "Marcel Schmelzer",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "markomarin",
+    "name": "Marko Marin",
+    "criteria": [
+      "chelsea",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "marianoandujar",
+    "name": "Mariano Andújar",
+    "criteria": [
+      "napoli",
+      "argentina"
+    ]
+  },
+  {
+    "id": "joseenrique",
+    "name": "José Enrique",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "ezequielgaray",
+    "name": "Ezequiel Garay",
+    "criteria": [
+      "benfica",
+      "argentina"
+    ]
+  },
+  {
+    "id": "javigarcia",
+    "name": "Javi García",
+    "criteria": [
+      "manchester_city",
+      "benfica"
+    ]
+  },
+  {
+    "id": "mariosuarez",
+    "name": "Mario Suárez",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "manueldacosta",
+    "name": "Manuel da Costa",
+    "criteria": [
+      "sergen_yalcin",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "dimitripayet",
+    "name": "Dimitri Payet",
+    "criteria": [
+      "marseille",
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "aykutdemir",
+    "name": "Aykut Demir",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "dejanlovren",
+    "name": "Dejan Lovren",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "lyon"
+    ]
+  },
+  {
+    "id": "marekhamsik",
+    "name": "Marek Hamsik",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "bornabarisic",
+    "name": "Borna Barisic",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "marouanefellaini",
+    "name": "Marouane Fellaini",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "morganamalfitano",
+    "name": "Morgan Amalfitano",
+    "criteria": [
+      "marseille",
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "radjanainggolan",
+    "name": "Radja Nainggolan",
+    "criteria": [
+      "inter",
+      "roma"
+    ]
+  },
+  {
+    "id": "nachomonreal",
+    "name": "Nacho Monreal",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "janvertonghen",
+    "name": "Jan Vertonghen",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham",
+      "benfica"
+    ]
+  },
+  {
+    "id": "adamlallana",
+    "name": "Adam Lallana",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "kevinconstant",
+    "name": "Kévin Constant",
+    "criteria": [
+      "ac_milan",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "andrepierregignac",
+    "name": "André-Pierre Gignac",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "paolodeceglie",
+    "name": "Paolo De Ceglie",
+    "criteria": [
+      "juventus",
+      "marseille"
+    ]
+  },
+  {
+    "id": "kierangibbs",
+    "name": "Kieran Gibbs",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "ugurdemirok",
+    "name": "Ugur Demirok",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ruipatricio",
+    "name": "Rui Patrício",
+    "criteria": [
+      "jose_mourinho",
+      "roma",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "julianpalmieri",
+    "name": "Julian Palmieri",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "adeltaarabt",
+    "name": "Adel Taarabt",
+    "criteria": [
+      "ac_milan",
+      "benfica"
+    ]
+  },
+  {
+    "id": "federicofazio",
+    "name": "Federico Fazio",
+    "criteria": [
+      "tottenham",
+      "roma",
+      "argentina"
+    ]
+  },
+  {
+    "id": "adrianlopez",
+    "name": "Adrián López",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid",
+      "porto"
+    ]
+  },
+  {
+    "id": "andreayew",
+    "name": "André Ayew",
+    "criteria": [
+      "fenerbahce",
+      "marseille"
+    ]
+  },
+  {
+    "id": "oscarcardozo",
+    "name": "Óscar Cardozo",
+    "criteria": [
+      "trabzonspor",
+      "benfica"
+    ]
+  },
+  {
+    "id": "stevanjovetic",
+    "name": "Stevan Jovetić",
+    "criteria": [
+      "inter",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "williamvainqueur",
+    "name": "William Vainqueur",
+    "criteria": [
+      "roma",
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "mitchelllangerak",
+    "name": "Mitchell Langerak",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "jonas",
+    "name": "Jonas",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "dannyrose",
+    "name": "Danny Rose",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "christianbenteke",
+    "name": "Christian Benteke",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "simonmignolet",
+    "name": "Simon Mignolet",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "anthonymodeste",
+    "name": "Anthony Modeste",
+    "criteria": [
+      "borussia_dortmund",
+      "france"
+    ]
+  },
+  {
+    "id": "nicolasspolli",
+    "name": "Nicolás Spolli",
+    "criteria": [
+      "roma",
+      "argentina"
+    ]
+  },
+  {
+    "id": "djalma",
+    "name": "Djalma",
+    "criteria": [
+      "sergen_yalcin",
+      "porto"
+    ]
+  },
+  {
+    "id": "joeallen",
+    "name": "Joe Allen",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "domingocisma",
+    "name": "Domingo Cisma",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "sergioasenjo",
+    "name": "Sergio Asenjo",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "waltergargano",
+    "name": "Walter Gargano",
+    "criteria": [
+      "inter",
+      "napoli"
+    ]
+  },
+  {
+    "id": "henrique",
+    "name": "Henrique",
+    "criteria": [
+      "napoli",
+      "brazil"
+    ]
+  },
+  {
+    "id": "fabiano",
+    "name": "Fabiano",
+    "criteria": [
+      "fenerbahce",
+      "porto"
+    ]
+  },
+  {
+    "id": "marquinho",
+    "name": "Marquinho",
+    "criteria": [
+      "roma",
+      "brazil"
+    ]
+  },
+  {
+    "id": "evandro",
+    "name": "Evandro",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "kevinkampl",
+    "name": "Kevin Kampl",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "abdullahkarmil",
+    "name": "Abdullah Karmil",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "hernanbarcos",
+    "name": "Hernán Barcos",
+    "criteria": [
+      "sporting_cp",
+      "argentina"
+    ]
+  },
+  {
+    "id": "alankardec",
+    "name": "Alan Kardec",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "lima",
+    "name": "Lima",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "agustinmarchesin",
+    "name": "Agustín Marchesín",
+    "criteria": [
+      "porto",
+      "argentina"
+    ]
+  },
+  {
+    "id": "leandrocastan",
+    "name": "Leandro Castán",
+    "criteria": [
+      "roma",
+      "brazil"
+    ]
+  },
+  {
+    "id": "adambogdan",
+    "name": "Ádám Bogdán",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "cipriantatarusanu",
+    "name": "Ciprian Tatarusanu",
+    "criteria": [
+      "ac_milan",
+      "lyon"
+    ]
+  },
+  {
+    "id": "luisneto",
+    "name": "Luís Neto",
+    "criteria": [
+      "fenerbahce",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "enzoperez",
+    "name": "Enzo Pérez",
+    "criteria": [
+      "benfica",
+      "argentina"
+    ]
+  },
+  {
+    "id": "sefayilmaz",
+    "name": "Sefa Yilmaz",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "damiendasilva",
+    "name": "Damien Da Silva",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "mapouyangambiwa",
+    "name": "Mapou Yanga-Mbiwa",
+    "criteria": [
+      "roma",
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "alycissokho",
+    "name": "Aly Cissokho",
+    "criteria": [
+      "liverpool",
+      "lyon",
+      "aston_villa",
+      "porto",
+      "france"
+    ]
+  },
+  {
+    "id": "sahinaygunes",
+    "name": "Sahin Aygünes",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ivanmarcano",
+    "name": "Iván Marcano",
+    "criteria": [
+      "roma",
+      "porto"
+    ]
+  },
+  {
+    "id": "maximilianopereira",
+    "name": "Maximiliano Pereira",
+    "criteria": [
+      "porto",
+      "benfica"
+    ]
+  },
+  {
+    "id": "julianschieber",
+    "name": "Julian Schieber",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "miguellopes",
+    "name": "Miguel Lopes",
+    "criteria": [
+      "okan_buruk",
+      "lyon",
+      "porto",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "iagofalque",
+    "name": "Iago Falque",
+    "criteria": [
+      "tottenham",
+      "roma"
+    ]
+  },
+  {
+    "id": "nacerchadli",
+    "name": "Nacer Chadli",
+    "criteria": [
+      "okan_buruk",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "marcosacuna",
+    "name": "Marcos Acuña",
+    "criteria": [
+      "sporting_cp",
+      "argentina"
+    ]
+  },
+  {
+    "id": "valeregermain",
+    "name": "Valère Germain",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "maximegonalons",
+    "name": "Maxime Gonalons",
+    "criteria": [
+      "roma",
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "mathieugorgelin",
+    "name": "Mathieu Gorgelin",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "nicolasnkoulou",
+    "name": "Nicolas N'Koulou",
+    "criteria": [
+      "lyon",
+      "marseille"
+    ]
+  },
+  {
+    "id": "jeremypied",
+    "name": "Jérémy Pied",
+    "criteria": [
+      "lyon",
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "fabio",
+    "name": "Fábio",
+    "criteria": [
+      "manchester_united",
+      "brazil"
+    ]
+  },
+  {
+    "id": "tomashubocan",
+    "name": "Tomas Hubocan",
+    "criteria": [
+      "trabzonspor",
+      "marseille"
+    ]
+  },
+  {
+    "id": "danielwass",
+    "name": "Daniel Wass",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "etiennecapoue",
+    "name": "Étienne Capoue",
+    "criteria": [
+      "tottenham",
+      "france"
+    ]
+  },
+  {
+    "id": "dannywelbeck",
+    "name": "Danny Welbeck",
+    "criteria": [
+      "arsene_wenger",
+      "manchester_united",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "vitolo",
+    "name": "Vitolo",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "fabianmonzon",
+    "name": "Fabián Monzón",
+    "criteria": [
+      "lyon",
+      "argentina"
+    ]
+  },
+  {
+    "id": "jorgepulido",
+    "name": "Jorge Pulido",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "mauricio",
+    "name": "Maurício",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "musanizam",
+    "name": "Musa Nizam",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "kevinstrootman",
+    "name": "Kevin Strootman",
+    "criteria": [
+      "roma",
+      "marseille"
+    ]
+  },
+  {
+    "id": "ondrejcelustka",
+    "name": "Ondrej Celustka",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "ignasimiquel",
+    "name": "Ignasi Miquel",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "nolito",
+    "name": "Nolito",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city",
+      "benfica"
+    ]
+  },
+  {
+    "id": "adriansanmiguel",
+    "name": "Adrián San Miguel",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "clementgrenier",
+    "name": "Clément Grenier",
+    "criteria": [
+      "roma",
+      "lyon"
+    ]
+  },
+  {
+    "id": "luukdejong",
+    "name": "Luuk de Jong",
+    "criteria": [
+      "barcelona",
+      "porto"
+    ]
+  },
+  {
+    "id": "lucasperez",
+    "name": "Lucas Pérez",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "tomcleverley",
+    "name": "Tom Cleverley",
+    "criteria": [
+      "manchester_united",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "dannydrinkwater",
+    "name": "Danny Drinkwater",
+    "criteria": [
+      "chelsea",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "luisibanez",
+    "name": "Luis Ibáñez",
+    "criteria": [
+      "trabzonspor",
+      "argentina"
+    ]
+  },
+  {
+    "id": "adrianramos",
+    "name": "Adrián Ramos",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "pabloarmero",
+    "name": "Pablo Armero",
+    "criteria": [
+      "ac_milan",
+      "napoli"
+    ]
+  },
+  {
+    "id": "jackwilshere",
+    "name": "Jack Wilshere",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "pablosarabia",
+    "name": "Pablo Sarabia",
+    "criteria": [
+      "psg",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "jacksonmartinez",
+    "name": "Jackson Martínez",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid",
+      "porto"
+    ]
+  },
+  {
+    "id": "jefferson",
+    "name": "Jefferson",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "sandro",
+    "name": "Sandro",
+    "criteria": [
+      "tottenham",
+      "brazil"
+    ]
+  },
+  {
+    "id": "elias",
+    "name": "Elias",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "jurajkucka",
+    "name": "Juraj Kucka",
+    "criteria": [
+      "ac_milan",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "francojara",
+    "name": "Franco Jara",
+    "criteria": [
+      "benfica",
+      "argentina"
+    ]
+  },
+  {
+    "id": "seydoudoumbia",
+    "name": "Seydou Doumbia",
+    "criteria": [
+      "roma",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "robinolsen",
+    "name": "Robin Olsen",
+    "criteria": [
+      "carlo_ancelotti",
+      "roma",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "niclasfullkrug",
+    "name": "Niclas Füllkrug",
+    "criteria": [
+      "ac_milan",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "ronnyrodelin",
+    "name": "Ronny Rodelin",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "mustaphayatabare",
+    "name": "Mustapha Yatabaré",
+    "criteria": [
+      "sergen_yalcin",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "emmanuelmas",
+    "name": "Emmanuel Más",
+    "criteria": [
+      "trabzonspor",
+      "argentina"
+    ]
+  },
+  {
+    "id": "victorwanyama",
+    "name": "Victor Wanyama",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "marvinmartin",
+    "name": "Marvin Martin",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "hulk",
+    "name": "Hulk",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "gregorysertic",
+    "name": "Grégory Sertic",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "juaniturbe",
+    "name": "Juan Iturbe",
+    "criteria": [
+      "roma",
+      "porto"
+    ]
+  },
+  {
+    "id": "nolanroux",
+    "name": "Nolan Roux",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "joelmatip",
+    "name": "Joel Matip",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "moritzleitner",
+    "name": "Moritz Leitner",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "ishakdogan",
+    "name": "Ishak Dogan",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "benjaminandre",
+    "name": "Benjamin André",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "davidesanton",
+    "name": "Davide Santon",
+    "criteria": [
+      "inter",
+      "roma"
+    ]
+  },
+  {
+    "id": "silvio",
+    "name": "Sílvio",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid",
+      "benfica"
+    ]
+  },
+  {
+    "id": "eduardosalvio",
+    "name": "Eduardo Salvio",
+    "criteria": [
+      "benfica",
+      "argentina"
+    ]
+  },
+  {
+    "id": "emanuelegiaccherini",
+    "name": "Emanuele Giaccherini",
+    "criteria": [
+      "juventus",
+      "napoli"
+    ]
+  },
+  {
+    "id": "juliandraxler",
+    "name": "Julian Draxler",
+    "criteria": [
+      "psg",
+      "benfica"
+    ]
+  },
+  {
+    "id": "nathanielclyne",
+    "name": "Nathaniel Clyne",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "federicofernandez",
+    "name": "Federico Fernández",
+    "criteria": [
+      "napoli",
+      "argentina"
+    ]
+  },
+  {
+    "id": "gueidafofana",
+    "name": "Gueïda Fofana",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "stefanortega",
+    "name": "Stefan Ortega",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "balintbajner",
+    "name": "Bálint Bajner",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "mariorui",
+    "name": "Mário Rui",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli",
+      "roma"
+    ]
+  },
+  {
+    "id": "shkodranmustafi",
+    "name": "Shkodran Mustafi",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "mattiadestro",
+    "name": "Mattia Destro",
+    "criteria": [
+      "ac_milan",
+      "roma"
+    ]
+  },
+  {
+    "id": "fabianrinaudo",
+    "name": "Fabián Rinaudo",
+    "criteria": [
+      "sporting_cp",
+      "argentina"
+    ]
+  },
+  {
+    "id": "rodrigobattaglia",
+    "name": "Rodrigo Battaglia",
+    "criteria": [
+      "sporting_cp",
+      "argentina"
+    ]
+  },
+  {
+    "id": "gylfisigurdsson",
+    "name": "Gylfi Sigurdsson",
+    "criteria": [
+      "carlo_ancelotti",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "heungminson",
+    "name": "Heung-min Son",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "dariobenedetto",
+    "name": "Darío Benedetto",
+    "criteria": [
+      "marseille",
+      "argentina"
+    ]
+  },
+  {
+    "id": "marvinzeegelaar",
+    "name": "Marvin Zeegelaar",
+    "criteria": [
+      "okan_buruk",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "zekiayvaz",
+    "name": "Zeki Ayvaz",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "facundoferreyra",
+    "name": "Facundo Ferreyra",
+    "criteria": [
+      "benfica",
+      "argentina"
+    ]
+  },
+  {
+    "id": "leonardobittencourt",
+    "name": "Leonardo Bittencourt",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "erikdurm",
+    "name": "Erik Durm",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "seadkolasinac",
+    "name": "Sead Kolasinac",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal",
+      "marseille"
+    ]
+  },
+  {
+    "id": "ferhatyazgan",
+    "name": "Ferhat Yazgan",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "filipdjuricic",
+    "name": "Filip Djuricic",
+    "criteria": [
+      "fatih_terim",
+      "benfica"
+    ]
+  },
+  {
+    "id": "renanribeiro",
+    "name": "Renan Ribeiro",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "kierantrippier",
+    "name": "Kieran Trippier",
+    "criteria": [
+      "diego_simeone",
+      "tottenham",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "aminyounes",
+    "name": "Amin Younes",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "fabioborini",
+    "name": "Fabio Borini",
+    "criteria": [
+      "ac_milan",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "abdulkadirozdemir",
+    "name": "Abdulkadir Özdemir",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "romainalessandrini",
+    "name": "Romain Alessandrini",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "marcbartra",
+    "name": "Marc Bartra",
+    "criteria": [
+      "barcelona",
+      "trabzonspor",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "xandao",
+    "name": "Xandão",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "luispedrocavanda",
+    "name": "Luis Pedro Cavanda",
+    "criteria": [
+      "galatasaray",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "sebastiancoates",
+    "name": "Sebastián Coates",
+    "criteria": [
+      "liverpool",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "sebastiencorchia",
+    "name": "Sébastien Corchia",
+    "criteria": [
+      "lille",
+      "benfica",
+      "france"
+    ]
+  },
+  {
+    "id": "tiquinhosoares",
+    "name": "Tiquinho Soares",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "chrissmalling",
+    "name": "Chris Smalling",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united",
+      "roma"
+    ]
+  },
+  {
+    "id": "kleber",
+    "name": "Kléber",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "rafaelcabral",
+    "name": "Rafael Cabral",
+    "criteria": [
+      "napoli",
+      "brazil"
+    ]
+  },
+  {
+    "id": "andrefelipe",
+    "name": "André Felipe",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "konstantinosmanolas",
+    "name": "Konstantinos Manolas",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli",
+      "roma"
+    ]
+  },
+  {
+    "id": "abdoulayeba",
+    "name": "Abdoulaye Ba",
+    "criteria": [
+      "fenerbahce",
+      "porto"
+    ]
+  },
+  {
+    "id": "marcelsabitzer",
+    "name": "Marcel Sabitzer",
+    "criteria": [
+      "bayern_munich",
+      "manchester_united",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "filipnovak",
+    "name": "Filip Novak",
+    "criteria": [
+      "fenerbahce",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "jordanayew",
+    "name": "Jordan Ayew",
+    "criteria": [
+      "marseille",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "brunocesar",
+    "name": "Bruno César",
+    "criteria": [
+      "benfica",
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "eduardo",
+    "name": "Eduardo",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "kamilahmetcorekci",
+    "name": "Kamil Ahmet Çörekçi",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "granitxhaka",
+    "name": "Granit Xhaka",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "ericbautheac",
+    "name": "Eric Bauthéac",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "ryanmendes",
+    "name": "Ryan Mendes",
+    "criteria": [
+      "sergen_yalcin",
+      "lille"
+    ]
+  },
+  {
+    "id": "suso",
+    "name": "Suso",
+    "criteria": [
+      "ac_milan",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "cedricsoares",
+    "name": "Cédric Soares",
+    "criteria": [
+      "inter",
+      "arsenal",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "remycabella",
+    "name": "Rémy Cabella",
+    "criteria": [
+      "marseille",
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "brunozuculini",
+    "name": "Bruno Zuculini",
+    "criteria": [
+      "manchester_city",
+      "argentina"
+    ]
+  },
+  {
+    "id": "philjones",
+    "name": "Phil Jones",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "jordanferri",
+    "name": "Jordan Ferri",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "michaelkeane",
+    "name": "Michael Keane",
+    "criteria": [
+      "carlo_ancelotti",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "mislavorsic",
+    "name": "Mislav Orsic",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "ezequielschelotto",
+    "name": "Ezequiel Schelotto",
+    "criteria": [
+      "inter",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "santiagoarias",
+    "name": "Santiago Arias",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "hectorherrera",
+    "name": "Héctor Herrera",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid",
+      "porto"
+    ]
+  },
+  {
+    "id": "nicolasdepreville",
+    "name": "Nicolas de Préville",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "martinangha",
+    "name": "Martin Angha",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "jardel",
+    "name": "Jardel",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "vladchiriches",
+    "name": "Vlad Chiricheș",
+    "criteria": [
+      "carlo_ancelotti",
+      "tottenham",
+      "napoli"
+    ]
+  },
+  {
+    "id": "ismaily",
+    "name": "Ismaily",
+    "criteria": [
+      "lille",
+      "brazil"
+    ]
+  },
+  {
+    "id": "matthiasginter",
+    "name": "Matthias Ginter",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "nikolamaksimovic",
+    "name": "Nikola Maksimović",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "marvinducksch",
+    "name": "Marvin Ducksch",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "ivanpiris",
+    "name": "Iván Piris",
+    "criteria": [
+      "roma",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "jernademeade",
+    "name": "Jernade Meade",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "carljenkinson",
+    "name": "Carl Jenkinson",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "faouzighoulam",
+    "name": "Faouzi Ghoulam",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "idrissagueye",
+    "name": "Idrissa Gueye",
+    "criteria": [
+      "psg",
+      "lille",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "adamasoumaoro",
+    "name": "Adama Soumaoro",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "pacoalcacer",
+    "name": "Paco Alcácer",
+    "criteria": [
+      "barcelona",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "jonasmartin",
+    "name": "Jonas Martin",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "nathanielchalobah",
+    "name": "Nathaniel Chalobah",
+    "criteria": [
+      "chelsea",
+      "napoli"
+    ]
+  },
+  {
+    "id": "mathewryan",
+    "name": "Mathew Ryan",
+    "criteria": [
+      "arsenal",
+      "roma"
+    ]
+  },
+  {
+    "id": "ryomiyaichi",
+    "name": "Ryo Miyaichi",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "hyunjunsuk",
+    "name": "Hyun-jun Suk",
+    "criteria": [
+      "trabzonspor",
+      "porto"
+    ]
+  },
+  {
+    "id": "simoneverdi",
+    "name": "Simone Verdi",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "giannelliimbula",
+    "name": "Giannelli Imbula",
+    "criteria": [
+      "marseille",
+      "porto"
+    ]
+  },
+  {
+    "id": "diegoreyes",
+    "name": "Diego Reyes",
+    "criteria": [
+      "fenerbahce",
+      "porto"
+    ]
+  },
+  {
+    "id": "joelcampbell",
+    "name": "Joel Campbell",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "rossbarkley",
+    "name": "Ross Barkley",
+    "criteria": [
+      "chelsea",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "joaocarlosteixeira",
+    "name": "João Carlos Teixeira",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "porto"
+    ]
+  },
+  {
+    "id": "lorenzoinsigne",
+    "name": "Lorenzo Insigne",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "dannyings",
+    "name": "Danny Ings",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "andrecarrillo",
+    "name": "André Carrillo",
+    "criteria": [
+      "benfica",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "thiagomendes",
+    "name": "Thiago Mendes",
+    "criteria": [
+      "lyon",
+      "lille",
+      "brazil"
+    ]
+  },
+  {
+    "id": "danilopereira",
+    "name": "Danilo Pereira",
+    "criteria": [
+      "psg",
+      "porto"
+    ]
+  },
+  {
+    "id": "jesselingard",
+    "name": "Jesse Lingard",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "cristiantello",
+    "name": "Cristian Tello",
+    "criteria": [
+      "barcelona",
+      "porto"
+    ]
+  },
+  {
+    "id": "lazarmarkovic",
+    "name": "Lazar Markovic",
+    "criteria": [
+      "fenerbahce",
+      "liverpool",
+      "trabzonspor",
+      "benfica",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "gokhanalsan",
+    "name": "Gökhan Alsan",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "jonflanagan",
+    "name": "Jon Flanagan",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "zinedinemachach",
+    "name": "Zinédine Machach",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "wataruendo",
+    "name": "Wataru Endo",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "antoinerabillard",
+    "name": "Antoine Rabillard",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "majeedwaris",
+    "name": "Majeed Waris",
+    "criteria": [
+      "trabzonspor",
+      "porto"
+    ]
+  },
+  {
+    "id": "michaelfrey",
+    "name": "Michael Frey",
+    "criteria": [
+      "fenerbahce",
+      "lille"
+    ]
+  },
+  {
+    "id": "cristianlema",
+    "name": "Cristian Lema",
+    "criteria": [
+      "benfica",
+      "argentina"
+    ]
+  },
+  {
+    "id": "jeremydudziak",
+    "name": "Jeremy Dudziak",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "brunouvini",
+    "name": "Bruno Uvini",
+    "criteria": [
+      "napoli",
+      "brazil"
+    ]
+  },
+  {
+    "id": "mariansarr",
+    "name": "Marian Sarr",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "brunoperes",
+    "name": "Bruno Peres",
+    "criteria": [
+      "roma",
+      "trabzonspor",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ewerton",
+    "name": "Ewerton",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "jonathandelaplace",
+    "name": "Jonathan Delaplace",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "ivancavaleiro",
+    "name": "Ivan Cavaleiro",
+    "criteria": [
+      "lille",
+      "benfica"
+    ]
+  },
+  {
+    "id": "valentinviola",
+    "name": "Valentín Viola",
+    "criteria": [
+      "sporting_cp",
+      "argentina"
+    ]
+  },
+  {
+    "id": "seba",
+    "name": "Sebá",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "johnlundstram",
+    "name": "John Lundstram",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "felipeanderson",
+    "name": "Felipe Anderson",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "milosjojic",
+    "name": "Milos Jojic",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "joegyau",
+    "name": "Joe Gyau",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "javiermanquillo",
+    "name": "Javier Manquillo",
+    "criteria": [
+      "diego_simeone",
+      "liverpool",
+      "marseille",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "gregoiredefrel",
+    "name": "Grégoire Defrel",
+    "criteria": [
+      "roma",
+      "france"
+    ]
+  },
+  {
+    "id": "denissuarez",
+    "name": "Denis Suárez",
+    "criteria": [
+      "barcelona",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "kelvin",
+    "name": "Kelvin",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "takumiminamino",
+    "name": "Takumi Minamino",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "matteopolitano",
+    "name": "Matteo Politano",
+    "criteria": [
+      "inter",
+      "napoli"
+    ]
+  },
+  {
+    "id": "gabrielpires",
+    "name": "Gabriel Pires",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ousmanedrame",
+    "name": "Ousmane Dramé",
+    "criteria": [
+      "sporting_cp",
+      "france"
+    ]
+  },
+  {
+    "id": "alassaneplea",
+    "name": "Alassane Pléa",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "andreabelotti",
+    "name": "Andrea Belotti",
+    "criteria": [
+      "jose_mourinho",
+      "roma",
+      "benfica"
+    ]
+  },
+  {
+    "id": "leanderdendoncker",
+    "name": "Leander Dendoncker",
+    "criteria": [
+      "napoli",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "giovannidilorenzo",
+    "name": "Giovanni Di Lorenzo",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "davidezappacosta",
+    "name": "Davide Zappacosta",
+    "criteria": [
+      "chelsea",
+      "roma"
+    ]
+  },
+  {
+    "id": "morgansanson",
+    "name": "Morgan Sanson",
+    "criteria": [
+      "marseille",
+      "aston_villa",
+      "france"
+    ]
+  },
+  {
+    "id": "ronylopes",
+    "name": "Rony Lopes",
+    "criteria": [
+      "manchester_city",
+      "lille"
+    ]
+  },
+  {
+    "id": "islamslimani",
+    "name": "Islam Slimani",
+    "criteria": [
+      "fenerbahce",
+      "lyon",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "jonathanclauss",
+    "name": "Jonathan Clauss",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "bradsmith",
+    "name": "Brad Smith",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "anthonynwakaeme",
+    "name": "Anthony Nwakaeme",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "aymericlaporte",
+    "name": "Aymeric Laporte",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "adnanjanuzaj",
+    "name": "Adnan Januzaj",
+    "criteria": [
+      "manchester_united",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "tiagoilori",
+    "name": "Tiago Ilori",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "andrazsporar",
+    "name": "Andraz Sporar",
+    "criteria": [
+      "fatih_terim",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "sardarazmoun",
+    "name": "Sardar Azmoun",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "allysamatta",
+    "name": "Ally Samatta",
+    "criteria": [
+      "fenerbahce",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "brunocortez",
+    "name": "Bruno Cortez",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "karimrekik",
+    "name": "Karim Rekik",
+    "criteria": [
+      "manchester_city",
+      "marseille"
+    ]
+  },
+  {
+    "id": "jeanphilippegbamin",
+    "name": "Jean-Philippe Gbamin",
+    "criteria": [
+      "carlo_ancelotti",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "zakarielabidi",
+    "name": "Zakarie Labidi",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "stefanodenswil",
+    "name": "Stefano Denswil",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "lukeshaw",
+    "name": "Luke Shaw",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "anwarelghazi",
+    "name": "Anwar El Ghazi",
+    "criteria": [
+      "lille",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "florianthauvin",
+    "name": "Florian Thauvin",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "valentinolazaro",
+    "name": "Valentino Lazaro",
+    "criteria": [
+      "inter",
+      "benfica"
+    ]
+  },
+  {
+    "id": "johnstones",
+    "name": "John Stones",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "yassinebenzia",
+    "name": "Yassine Benzia",
+    "criteria": [
+      "fenerbahce",
+      "lyon",
+      "lille"
+    ]
+  },
+  {
+    "id": "jonathansilva",
+    "name": "Jonathan Silva",
+    "criteria": [
+      "roma",
+      "sporting_cp",
+      "argentina"
+    ]
+  },
+  {
+    "id": "derley",
+    "name": "Derley",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "florianraspentino",
+    "name": "Florian Raspentino",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "faresbahlouli",
+    "name": "Farès Bahlouli",
+    "criteria": [
+      "lyon",
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "alanruiz",
+    "name": "Alan Ruiz",
+    "criteria": [
+      "sporting_cp",
+      "argentina"
+    ]
+  },
+  {
+    "id": "bounasarr",
+    "name": "Bouna Sarr",
+    "criteria": [
+      "bayern_munich",
+      "marseille"
+    ]
+  },
+  {
+    "id": "bricesamba",
+    "name": "Brice Samba",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "yusuferdogan",
+    "name": "Yusuf Erdoğan",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "edgarie",
+    "name": "Edgar Ié",
+    "criteria": [
+      "barcelona",
+      "trabzonspor",
+      "lille"
+    ]
+  },
+  {
+    "id": "pedromartin",
+    "name": "Pedro Martín",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "joelpereira",
+    "name": "Joel Pereira",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "bendavies",
+    "name": "Ben Davies",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "jordonibe",
+    "name": "Jordon Ibe",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "julianweigl",
+    "name": "Julian Weigl",
+    "criteria": [
+      "borussia_dortmund",
+      "benfica"
+    ]
+  },
+  {
+    "id": "rubensemedo",
+    "name": "Rúben Semedo",
+    "criteria": [
+      "porto",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "chubaakpom",
+    "name": "Chuba Akpom",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal",
+      "lille"
+    ]
+  },
+  {
+    "id": "alessioromagnoli",
+    "name": "Alessio Romagnoli",
+    "criteria": [
+      "ac_milan",
+      "roma"
+    ]
+  },
+  {
+    "id": "andresilva",
+    "name": "André Silva",
+    "criteria": [
+      "ac_milan",
+      "porto"
+    ]
+  },
+  {
+    "id": "andreapetagna",
+    "name": "Andrea Petagna",
+    "criteria": [
+      "ac_milan",
+      "napoli"
+    ]
+  },
+  {
+    "id": "elseidhysaj",
+    "name": "Elseid Hysaj",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "kevinstewart",
+    "name": "Kevin Stewart",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "dannyward",
+    "name": "Danny Ward",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "victorandrade",
+    "name": "Victor Andrade",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "chancelmbemba",
+    "name": "Chancel Mbemba",
+    "criteria": [
+      "marseille",
+      "lille",
+      "porto"
+    ]
+  },
+  {
+    "id": "jackgrealish",
+    "name": "Jack Grealish",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "nabilfekir",
+    "name": "Nabil Fekir",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "nabysarr",
+    "name": "Naby Sarr",
+    "criteria": [
+      "lyon",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "oleksandrzinchenko",
+    "name": "Oleksandr Zinchenko",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "henriquesilva",
+    "name": "Henrique Silva",
+    "criteria": [
+      "lyon",
+      "brazil"
+    ]
+  },
+  {
+    "id": "adamatraore",
+    "name": "Adama Traoré",
+    "criteria": [
+      "barcelona",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "rickkarsdorp",
+    "name": "Rick Karsdorp",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "ibrahimamadou",
+    "name": "Ibrahim Amadou",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "tinjedvaj",
+    "name": "Tin Jedvaj",
+    "criteria": [
+      "fatih_terim",
+      "roma"
+    ]
+  },
+  {
+    "id": "vincentjanssen",
+    "name": "Vincent Janssen",
+    "criteria": [
+      "fenerbahce",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "albertomoreno",
+    "name": "Alberto Moreno",
+    "criteria": [
+      "jurgen_klopp",
+      "diego_simeone",
+      "liverpool",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "ramazanovuc",
+    "name": "Ramazan Övüc",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "vanaalves",
+    "name": "Vaná Alves",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "filipeaugusto",
+    "name": "Filipe Augusto",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "matheusdoria",
+    "name": "Matheus Dória",
+    "criteria": [
+      "marseille",
+      "brazil"
+    ]
+  },
+  {
+    "id": "olivertorres",
+    "name": "Óliver Torres",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid",
+      "porto"
+    ]
+  },
+  {
+    "id": "calumchambers",
+    "name": "Calum Chambers",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "baptistealoe",
+    "name": "Baptiste Aloé",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "eduardohenrique",
+    "name": "Eduardo Henrique",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "nealmaupay",
+    "name": "Neal Maupay",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "mattmacey",
+    "name": "Matt Macey",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "abdelkaderoueslati",
+    "name": "Abdelkader Oueslati",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "zacksteffen",
+    "name": "Zack Steffen",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "romanyaremchuk",
+    "name": "Roman Yaremchuk",
+    "criteria": [
+      "lyon",
+      "benfica"
+    ]
+  },
+  {
+    "id": "florianescales",
+    "name": "Florian Escales",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "markogrujic",
+    "name": "Marko Grujić",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "porto"
+    ]
+  },
+  {
+    "id": "fredrikaursnes",
+    "name": "Fredrik Aursnes",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "bilalbasacikoglu",
+    "name": "Bilal Basacikoglu",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "goncaloguedes",
+    "name": "Gonçalo Guedes",
+    "criteria": [
+      "psg",
+      "benfica"
+    ]
+  },
+  {
+    "id": "matheuspereira",
+    "name": "Matheus Pereira",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ivogrbic",
+    "name": "Ivo Grbic",
+    "criteria": [
+      "diego_simeone",
+      "lille",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "mattheus",
+    "name": "Mattheus",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "gedionzelalem",
+    "name": "Gedion Zelalem",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "wendell",
+    "name": "Wendell",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "abdoudiallo",
+    "name": "Abdou Diallo",
+    "criteria": [
+      "psg",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "geronimorulli",
+    "name": "Gerónimo Rulli",
+    "criteria": [
+      "marseille",
+      "argentina"
+    ]
+  },
+  {
+    "id": "gilberto",
+    "name": "Gilberto",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "trezeguet",
+    "name": "Trezeguet",
+    "criteria": [
+      "trabzonspor",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "andreonana",
+    "name": "André Onana",
+    "criteria": [
+      "inter",
+      "manchester_united",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "andrewrobertson",
+    "name": "Andrew Robertson",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "sheyiojo",
+    "name": "Sheyi Ojo",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "jeromesinclair",
+    "name": "Jerome Sinclair",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "fernandoandrade",
+    "name": "Fernando Andrade",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "batuhanartarslan",
+    "name": "Batuhan Artarslan",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "dujecaletacar",
+    "name": "Duje Caleta-Car",
+    "criteria": [
+      "lyon",
+      "marseille"
+    ]
+  },
+  {
+    "id": "laurentabergel",
+    "name": "Laurent Abergel",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "fabriceapruzesse",
+    "name": "Fabrice Apruzesse",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "jonathansantiago",
+    "name": "Jonathan Santiago",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "doganerdogan",
+    "name": "Doğan Erdoğan",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "alexmeret",
+    "name": "Alex Meret",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "luizphellype",
+    "name": "Luiz Phellype",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "reinildomandava",
+    "name": "Reinildo Mandava",
+    "criteria": [
+      "diego_simeone",
+      "lille",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "clintonnjie",
+    "name": "Clinton N'Jie",
+    "criteria": [
+      "tottenham",
+      "lyon",
+      "marseille"
+    ]
+  },
+  {
+    "id": "jordanamavi",
+    "name": "Jordan Amavi",
+    "criteria": [
+      "marseille",
+      "aston_villa",
+      "france"
+    ]
+  },
+  {
+    "id": "pedrochirivella",
+    "name": "Pedro Chirivella",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "robertoolabe",
+    "name": "Roberto Olabe",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "janbednarek",
+    "name": "Jan Bednarek",
+    "criteria": [
+      "aston_villa",
+      "porto"
+    ]
+  },
+  {
+    "id": "joshonomah",
+    "name": "Josh Onomah",
+    "criteria": [
+      "tottenham",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "pierluigigollini",
+    "name": "Pierluigi Gollini",
+    "criteria": [
+      "tottenham",
+      "napoli",
+      "roma"
+    ]
+  },
+  {
+    "id": "enisbardhi",
+    "name": "Enis Bardhi",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "nemanjaradonjic",
+    "name": "Nemanja Radonjic",
+    "criteria": [
+      "marseille",
+      "benfica"
+    ]
+  },
+  {
+    "id": "nabilbentaleb",
+    "name": "Nabil Bentaleb",
+    "criteria": [
+      "tottenham",
+      "lille"
+    ]
+  },
+  {
+    "id": "harrywinks",
+    "name": "Harry Winks",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "josemariagimenez",
+    "name": "José María Giménez",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "sergicanos",
+    "name": "Sergi Canós",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "antoniomontoro",
+    "name": "Antonio Montoro",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "robholding",
+    "name": "Rob Holding",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "ibrahimdemir",
+    "name": "Ibrahim Demir",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "robertonunez",
+    "name": "Roberto Núñez",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "joegomez",
+    "name": "Joe Gomez",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "gianlucamancini",
+    "name": "Gianluca Mancini",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "gelsonmartins",
+    "name": "Gelson Martins",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "joaopalhinha",
+    "name": "João Palhinha",
+    "criteria": [
+      "bayern_munich",
+      "tottenham",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "wallyson",
+    "name": "Wallyson",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "rubendias",
+    "name": "Rúben Dias",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city",
+      "benfica"
+    ]
+  },
+  {
+    "id": "demetrimitchell",
+    "name": "Demetri Mitchell",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "jordanrossiter",
+    "name": "Jordan Rossiter",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "cameronbrannagan",
+    "name": "Cameron Brannagan",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "aleixgarcia",
+    "name": "Aleix García",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "connorrandall",
+    "name": "Connor Randall",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "joemaguire",
+    "name": "Joe Maguire",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "marcelomeli",
+    "name": "Marcelo Meli",
+    "criteria": [
+      "sporting_cp",
+      "argentina"
+    ]
+  },
+  {
+    "id": "renzosaravia",
+    "name": "Renzo Saravia",
+    "criteria": [
+      "porto",
+      "argentina"
+    ]
+  },
+  {
+    "id": "cesarmartins",
+    "name": "César Martins",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "serhouguirassy",
+    "name": "Serhou Guirassy",
+    "criteria": [
+      "borussia_dortmund",
+      "lille"
+    ]
+  },
+  {
+    "id": "abdulkadiromur",
+    "name": "Abdülkadir Ömür",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "cafertosun",
+    "name": "Cafer Tosun",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "davidfaupala",
+    "name": "David Faupala",
+    "criteria": [
+      "manchester_city",
+      "france"
+    ]
+  },
+  {
+    "id": "danilobarbosa",
+    "name": "Danilo Barbosa",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "hectorhernandez",
+    "name": "Héctor Hernández",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "ivansaponjic",
+    "name": "Ivan Saponjic",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "youssoufkone",
+    "name": "Youssouf Koné",
+    "criteria": [
+      "lyon",
+      "lille"
+    ]
+  },
+  {
+    "id": "emanuelmammana",
+    "name": "Emanuel Mammana",
+    "criteria": [
+      "lyon",
+      "argentina"
+    ]
+  },
+  {
+    "id": "melihkabasakal",
+    "name": "Melih Kabasakal",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "abdulkadirparmak",
+    "name": "Abdulkadir Parmak",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "samuelgigot",
+    "name": "Samuel Gigot",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "sebastianoluperto",
+    "name": "Sebastiano Luperto",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "harrywilson",
+    "name": "Harry Wilson",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "mariohermoso",
+    "name": "Mario Hermoso",
+    "criteria": [
+      "diego_simeone",
+      "roma",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "sergigonzalez",
+    "name": "Sergi González",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "nachomonsalve",
+    "name": "Nacho Monsalve",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "carlosramos",
+    "name": "Carlos Ramos",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "aronasane",
+    "name": "Arona Sané",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "remydescamps",
+    "name": "Rémy Descamps",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "giovannisimeone",
+    "name": "Giovanni Simeone",
+    "criteria": [
+      "napoli",
+      "argentina"
+    ]
+  },
+  {
+    "id": "alfiewhiteman",
+    "name": "Alfie Whiteman",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "stanleysegarel",
+    "name": "Stanley Segarel",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "stevenbergwijn",
+    "name": "Steven Bergwijn",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "germanconti",
+    "name": "Germán Conti",
+    "criteria": [
+      "benfica",
+      "argentina"
+    ]
+  },
+  {
+    "id": "stefanoconnor",
+    "name": "Stefan O'Connor",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "lorenzopellegrini",
+    "name": "Lorenzo Pellegrini",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "paulopez",
+    "name": "Pau López",
+    "criteria": [
+      "roma",
+      "marseille"
+    ]
+  },
+  {
+    "id": "ahmetcanbaz",
+    "name": "Ahmet Canbaz",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "leojardim",
+    "name": "Léo Jardim",
+    "criteria": [
+      "lille",
+      "brazil"
+    ]
+  },
+  {
+    "id": "oleksandrzubkov",
+    "name": "Oleksandr Zubkov",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "stephanesparagna",
+    "name": "Stéphane Sparagna",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "joshharrop",
+    "name": "Josh Harrop",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "nunosantos",
+    "name": "Nuno Santos",
+    "criteria": [
+      "benfica",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "maximelopez",
+    "name": "Maxime Lopez",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "jeremieporsanclemente",
+    "name": "Jérémie Porsan-Clémente",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "ercekardesler",
+    "name": "Erce Kardeşler",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "gastoncampi",
+    "name": "Gastón Campi",
+    "criteria": [
+      "trabzonspor",
+      "argentina"
+    ]
+  },
+  {
+    "id": "semihkaradeniz",
+    "name": "Semih Karadeniz",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "thiagomaia",
+    "name": "Thiago Maia",
+    "criteria": [
+      "lille",
+      "brazil"
+    ]
+  },
+  {
+    "id": "tonimoya",
+    "name": "Toni Moya",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "kelechiiheanacho",
+    "name": "Kelechi Iheanacho",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "keidibare",
+    "name": "Keidi Bare",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "fodeballotoure",
+    "name": "Fodé Ballo-Touré",
+    "criteria": [
+      "ac_milan",
+      "lille"
+    ]
+  },
+  {
+    "id": "ezequielponce",
+    "name": "Ezequiel Ponce",
+    "criteria": [
+      "lille",
+      "argentina"
+    ]
+  },
+  {
+    "id": "joerodon",
+    "name": "Joe Rodon",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "yavuzaygun",
+    "name": "Yavuz Aygün",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "nabykeita",
+    "name": "Naby Keïta",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "dodilukebakio",
+    "name": "Dodi Lukébakio",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "mitsurumaruoka",
+    "name": "Mitsuru Maruoka",
+    "criteria": [
+      "jurgen_klopp",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "mehditaremi",
+    "name": "Mehdi Taremi",
+    "criteria": [
+      "inter",
+      "porto"
+    ]
+  },
+  {
+    "id": "lukasnmecha",
+    "name": "Lukas Nmecha",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "bensheaf",
+    "name": "Ben Sheaf",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "timothyfosumensah",
+    "name": "Timothy Fosu-Mensah",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "scottmctominay",
+    "name": "Scott McTominay",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united",
+      "napoli"
+    ]
+  },
+  {
+    "id": "hirvinglozano",
+    "name": "Hirving Lozano",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "markorog",
+    "name": "Marko Rog",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "romainperraud",
+    "name": "Romain Perraud",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "everton",
+    "name": "Everton",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "emilianobuendia",
+    "name": "Emiliano Buendía",
+    "criteria": [
+      "aston_villa",
+      "argentina"
+    ]
+  },
+  {
+    "id": "kerembaykus",
+    "name": "Kerem Baykus",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "vangelispavlidis",
+    "name": "Vangelis Pavlidis",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "viktorgyokeres",
+    "name": "Viktor Gyökeres",
+    "criteria": [
+      "arsenal",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "donyellmalen",
+    "name": "Donyell Malen",
+    "criteria": [
+      "roma",
+      "borussia_dortmund",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "joaovirginia",
+    "name": "João Virgínia",
+    "criteria": [
+      "carlo_ancelotti",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "valentinrongier",
+    "name": "Valentin Rongier",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "ovieejaria",
+    "name": "Ovie Ejaria",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "konstantinostsimikas",
+    "name": "Konstantinos Tsimikas",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "roma"
+    ]
+  },
+  {
+    "id": "mikelmerino",
+    "name": "Mikel Merino",
+    "criteria": [
+      "arsenal",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "milesvilar",
+    "name": "Mile Svilar",
+    "criteria": [
+      "jose_mourinho",
+      "roma",
+      "benfica"
+    ]
+  },
+  {
+    "id": "muhammetbesir",
+    "name": "Muhammet Besir",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "juanmoreno",
+    "name": "Juan Moreno",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "marcusmcguane",
+    "name": "Marcus McGuane",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "eddienketiah",
+    "name": "Eddie Nketiah",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "reissnelson",
+    "name": "Reiss Nelson",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "noussairmazraoui",
+    "name": "Noussair Mazraoui",
+    "criteria": [
+      "bayern_munich",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "philippesandler",
+    "name": "Philippe Sandler",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "caoimhinkelleher",
+    "name": "Caoimhín Kelleher",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "diogojota",
+    "name": "Diogo Jota",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "porto"
+    ]
+  },
+  {
+    "id": "kylewalkerpeters",
+    "name": "Kyle Walker-Peters",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "francocervi",
+    "name": "Franco Cervi",
+    "criteria": [
+      "benfica",
+      "argentina"
+    ]
+  },
+  {
+    "id": "gerson",
+    "name": "Gerson",
+    "criteria": [
+      "roma",
+      "marseille",
+      "brazil"
+    ]
+  },
+  {
+    "id": "axeltuanzebe",
+    "name": "Axel Tuanzebe",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united",
+      "napoli",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "niklasbeste",
+    "name": "Niklas Beste",
+    "criteria": [
+      "borussia_dortmund",
+      "benfica"
+    ]
+  },
+  {
+    "id": "nicolaspepe",
+    "name": "Nicolas Pépé",
+    "criteria": [
+      "arsenal",
+      "trabzonspor",
+      "lille"
+    ]
+  },
+  {
+    "id": "brunopaulista",
+    "name": "Bruno Paulista",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "benwoodburn",
+    "name": "Ben Woodburn",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "bilalboutobba",
+    "name": "Bilal Boutobba",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "danaxelzagadou",
+    "name": "Dan-Axel Zagadou",
+    "criteria": [
+      "borussia_dortmund",
+      "france"
+    ]
+  },
+  {
+    "id": "boubakarysoumare",
+    "name": "Boubakary Soumaré",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "tahithchong",
+    "name": "Tahith Chong",
+    "criteria": [
+      "psg",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "simonbanza",
+    "name": "Simon Banza",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "jorge",
+    "name": "Jorge",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "japhettanganga",
+    "name": "Japhet Tanganga",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "lucapellegrini",
+    "name": "Luca Pellegrini",
+    "criteria": [
+      "juventus",
+      "roma"
+    ]
+  },
+  {
+    "id": "seanlongstaff",
+    "name": "Sean Longstaff",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "noahokafor",
+    "name": "Noah Okafor",
+    "criteria": [
+      "ac_milan",
+      "napoli"
+    ]
+  },
+  {
+    "id": "ardaakbulut",
+    "name": "Arda Akbulut",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "marcelohermes",
+    "name": "Marcelo Hermes",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "alexanderisak",
+    "name": "Alexander Isak",
+    "criteria": [
+      "liverpool",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "kalvinphillips",
+    "name": "Kalvin Phillips",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "robinlenormand",
+    "name": "Robin Le Normand",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "ismaelbennacer",
+    "name": "Ismaël Bennacer",
+    "criteria": [
+      "ac_milan",
+      "marseille"
+    ]
+  },
+  {
+    "id": "lucasperri",
+    "name": "Lucas Perri",
+    "criteria": [
+      "lyon",
+      "brazil"
+    ]
+  },
+  {
+    "id": "lucasperrin",
+    "name": "Lucas Perrin",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "christopherrocchia",
+    "name": "Christopher Rocchia",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "jordygaspar",
+    "name": "Jordy Gaspar",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "romaindelcastillo",
+    "name": "Romain Del Castillo",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "gaetanperrin",
+    "name": "Gaëtan Perrin",
+    "criteria": [
+      "lyon",
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "lucastousart",
+    "name": "Lucas Tousart",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "fredericguilbert",
+    "name": "Frédéric Guilbert",
+    "criteria": [
+      "aston_villa",
+      "france"
+    ]
+  },
+  {
+    "id": "frankanguissa",
+    "name": "Frank Anguissa",
+    "criteria": [
+      "napoli",
+      "marseille"
+    ]
+  },
+  {
+    "id": "rodrigobentancur",
+    "name": "Rodrigo Bentancur",
+    "criteria": [
+      "juventus",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "leandrobarreiro",
+    "name": "Leandro Barreiro",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "gianlucagaetano",
+    "name": "Gianluca Gaetano",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli"
+    ]
+  },
+  {
+    "id": "chidozieawaziem",
+    "name": "Chidozie Awaziem",
+    "criteria": [
+      "okan_buruk",
+      "porto"
+    ]
+  },
+  {
+    "id": "eldorshomurodov",
+    "name": "Eldor Shomurodov",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "mitchelbakker",
+    "name": "Mitchel Bakker",
+    "criteria": [
+      "psg",
+      "lille"
+    ]
+  },
+  {
+    "id": "abdurrahimdursun",
+    "name": "Abdurrahim Dursun",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "rodrigopinho",
+    "name": "Rodrigo Pinho",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "sergiogomez",
+    "name": "Sergio Gómez",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "rasmusnissenkristensen",
+    "name": "Rasmus Nissen Kristensen",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "imadfaraj",
+    "name": "Imad Faraj",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "evanndicka",
+    "name": "Evan Ndicka",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "marashkumbulla",
+    "name": "Marash Kumbulla",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "nathanielphillips",
+    "name": "Nathaniel Phillips",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "flavio",
+    "name": "Flávio",
+    "criteria": [
+      "trabzonspor",
+      "brazil"
+    ]
+  },
+  {
+    "id": "adryelson",
+    "name": "Adryelson",
+    "criteria": [
+      "lyon",
+      "brazil"
+    ]
+  },
+  {
+    "id": "matheusreis",
+    "name": "Matheus Reis",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "wesleymoraes",
+    "name": "Wesley Moraes",
+    "criteria": [
+      "aston_villa",
+      "brazil"
+    ]
+  },
+  {
+    "id": "mehmetyesil",
+    "name": "Mehmet Yeşil",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "yagizcanerdem",
+    "name": "Yagizcan Erdem",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "dogucanhaspolat",
+    "name": "Doğucan Haspolat",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "leonbailey",
+    "name": "Leon Bailey",
+    "criteria": [
+      "roma",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "ricardsanchez",
+    "name": "Ricard Sánchez",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "muratcemakpinar",
+    "name": "Murat Cem Akpinar",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "arthurcabral",
+    "name": "Arthur Cabral",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "hamedtraore",
+    "name": "Hamed Traoré",
+    "criteria": [
+      "napoli",
+      "marseille"
+    ]
+  },
+  {
+    "id": "mertcetin",
+    "name": "Mert Çetin",
+    "criteria": [
+      "roma",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "marcguehi",
+    "name": "Marc Guéhi",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "angelgomes",
+    "name": "Angel Gomes",
+    "criteria": [
+      "jose_mourinho",
+      "manchester_united",
+      "marseille",
+      "lille"
+    ]
+  },
+  {
+    "id": "marcellavinier",
+    "name": "Marcel Lavinier",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "ryansessegnon",
+    "name": "Ryan Sessegnon",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "boubacarkamara",
+    "name": "Boubacar Kamara",
+    "criteria": [
+      "marseille",
+      "aston_villa",
+      "france"
+    ]
+  },
+  {
+    "id": "rayyanbaniya",
+    "name": "Rayyan Baniya",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "maxencecaqueret",
+    "name": "Maxence Caqueret",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "houssemaouar",
+    "name": "Houssem Aouar",
+    "criteria": [
+      "jose_mourinho",
+      "roma",
+      "lyon"
+    ]
+  },
+  {
+    "id": "yassinfekir",
+    "name": "Yassin Fekir",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "carlosisaac",
+    "name": "Carlos Isaac",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "miguelsanroman",
+    "name": "Miguel San Román",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "oscarclemente",
+    "name": "Óscar Clemente",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "gonzalovillar",
+    "name": "Gonzalo Villar",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "dariopoveda",
+    "name": "Darío Poveda",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "savascakir",
+    "name": "Savas Cakir",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "adamounas",
+    "name": "Adam Ounas",
+    "criteria": [
+      "carlo_ancelotti",
+      "napoli",
+      "lille"
+    ]
+  },
+  {
+    "id": "rafaelcamacho",
+    "name": "Rafael Camacho",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "arthurgomes",
+    "name": "Arthur Gomes",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "davidhancko",
+    "name": "Dávid Hancko",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "denisdragus",
+    "name": "Denis Drăguș",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "giacomoraspadori",
+    "name": "Giacomo Raspadori",
+    "criteria": [
+      "diego_simeone",
+      "napoli",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "ademolalookman",
+    "name": "Ademola Lookman",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "rhianbrewster",
+    "name": "Rhian Brewster",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "oliverskipp",
+    "name": "Oliver Skipp",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "felixnmecha",
+    "name": "Felix Nmecha",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "yvesbissouma",
+    "name": "Yves Bissouma",
+    "criteria": [
+      "tottenham",
+      "lille"
+    ]
+  },
+  {
+    "id": "lucasverissimo",
+    "name": "Lucas Veríssimo",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "franciscotrincao",
+    "name": "Francisco Trincão",
+    "criteria": [
+      "barcelona",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "konstantinosmavropanos",
+    "name": "Konstantinos Mavropanos",
+    "criteria": [
+      "arsene_wenger",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "danylosikan",
+    "name": "Danylo Sikan",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "aminegouiri",
+    "name": "Amine Gouiri",
+    "criteria": [
+      "lyon",
+      "marseille"
+    ]
+  },
+  {
+    "id": "lennypintor",
+    "name": "Lenny Pintor",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "jeanphilippemateta",
+    "name": "Jean-Philippe Mateta",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "muhammedcham",
+    "name": "Muhammed Cham",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "billygilmour",
+    "name": "Billy Gilmour",
+    "criteria": [
+      "chelsea",
+      "napoli"
+    ]
+  },
+  {
+    "id": "jakubkiwior",
+    "name": "Jakub Kiwior",
+    "criteria": [
+      "arsenal",
+      "porto"
+    ]
+  },
+  {
+    "id": "tiagodantas",
+    "name": "Tiago Dantas",
+    "criteria": [
+      "bayern_munich",
+      "benfica"
+    ]
+  },
+  {
+    "id": "dejankulusevski",
+    "name": "Dejan Kulusevski",
+    "criteria": [
+      "juventus",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "olasolbakken",
+    "name": "Ola Solbakken",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "tommydoyle",
+    "name": "Tommy Doyle",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "curtisjones",
+    "name": "Curtis Jones",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "hakanyesil",
+    "name": "Hakan Yesil",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "codygakpo",
+    "name": "Cody Gakpo",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "luizaraujo",
+    "name": "Luiz Araújo",
+    "criteria": [
+      "lille",
+      "brazil"
+    ]
+  },
+  {
+    "id": "joshuazirkzee",
+    "name": "Joshua Zirkzee",
+    "criteria": [
+      "bayern_munich",
+      "manchester_united"
+    ]
+  },
+  {
+    "id": "brunotabata",
+    "name": "Bruno Tabata",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "danielfuzato",
+    "name": "Daniel Fuzato",
+    "criteria": [
+      "roma",
+      "brazil"
+    ]
+  },
+  {
+    "id": "matiasvina",
+    "name": "Matías Viña",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "martinterrier",
+    "name": "Martin Terrier",
+    "criteria": [
+      "lyon",
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "omarmarmoush",
+    "name": "Omar Marmoush",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "juanmanuelsanabria",
+    "name": "Juan Manuel Sanabria",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "javigalan",
+    "name": "Javi Galán",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "alexanderbah",
+    "name": "Alexander Bah",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "galeno",
+    "name": "Galeno",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "inacio",
+    "name": "Inácio",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "rodrigoriquelme",
+    "name": "Rodrigo Riquelme",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "andressolano",
+    "name": "Andrés Solano",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "bafodediakite",
+    "name": "Bafodé Diakité",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "willemgeubbels",
+    "name": "Willem Geubbels",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "oumarsolet",
+    "name": "Oumar Solet",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "konraddelafuente",
+    "name": "Konrad de la Fuente",
+    "criteria": [
+      "barcelona",
+      "marseille"
+    ]
+  },
+  {
+    "id": "benjohnson",
+    "name": "Ben Johnson",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "davidneres",
+    "name": "David Neres",
+    "criteria": [
+      "napoli",
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "leightonclarkson",
+    "name": "Leighton Clarkson",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "mehmetaydin",
+    "name": "Mehmet Aydın",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "facundomedina",
+    "name": "Facundo Medina",
+    "criteria": [
+      "marseille",
+      "argentina"
+    ]
+  },
+  {
+    "id": "bryanreynolds",
+    "name": "Bryan Reynolds",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "joskogvardiol",
+    "name": "Josko Gvardiol",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "manuelugarte",
+    "name": "Manuel Ugarte",
+    "criteria": [
+      "psg",
+      "manchester_united",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "tahatepe",
+    "name": "Taha Tepe",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "atakangunduz",
+    "name": "Atakan Gündüz",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "felixcorreia",
+    "name": "Félix Correia",
+    "criteria": [
+      "juventus",
+      "lille"
+    ]
+  },
+  {
+    "id": "migueldelafuente",
+    "name": "Miguel de la Fuente",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "madycamara",
+    "name": "Mady Camara",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "beratozdemir",
+    "name": "Berat Özdemir",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ianmaatsen",
+    "name": "Ian Maatsen",
+    "criteria": [
+      "chelsea",
+      "borussia_dortmund",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "amadouonana",
+    "name": "Amadou Onana",
+    "criteria": [
+      "lille",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "lilianbrassier",
+    "name": "Lilian Brassier",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "jeremydoku",
+    "name": "Jérémy Doku",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "franciscoconceicao",
+    "name": "Francisco Conceição",
+    "criteria": [
+      "juventus",
+      "porto"
+    ]
+  },
+  {
+    "id": "nehuenperez",
+    "name": "Nehuén Pérez",
+    "criteria": [
+      "porto",
+      "argentina"
+    ]
+  },
+  {
+    "id": "benjaminrollheiser",
+    "name": "Benjamín Rollheiser",
+    "criteria": [
+      "benfica",
+      "argentina"
+    ]
+  },
+  {
+    "id": "edonzhegrova",
+    "name": "Edon Zhegrova",
+    "criteria": [
+      "juventus",
+      "lille"
+    ]
+  },
+  {
+    "id": "wendel",
+    "name": "Wendel",
+    "criteria": [
+      "porto",
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "riccardocalafiori",
+    "name": "Riccardo Calafiori",
+    "criteria": [
+      "jose_mourinho",
+      "arsenal",
+      "roma"
+    ]
+  },
+  {
+    "id": "rhyswilliams",
+    "name": "Rhys Williams",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "necowilliams",
+    "name": "Neco Williams",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "taylorharwoodbellis",
+    "name": "Taylor Harwood-Bellis",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "nonimadueke",
+    "name": "Noni Madueke",
+    "criteria": [
+      "chelsea",
+      "arsenal"
+    ]
+  },
+  {
+    "id": "samuelsoares",
+    "name": "Samuel Soares",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "tomasaraujo",
+    "name": "Tomás Araújo",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "fabiosilva",
+    "name": "Fábio Silva",
+    "criteria": [
+      "borussia_dortmund",
+      "porto"
+    ]
+  },
+  {
+    "id": "victormollejo",
+    "name": "Víctor Mollejo",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "sergiocamello",
+    "name": "Sergio Camello",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "berkaysefakara",
+    "name": "Berkay Sefa Kara",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "naciunuvar",
+    "name": "Naci Ünüvar",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "firatcanuzum",
+    "name": "Fıratcan Üzüm",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "pedrinho",
+    "name": "Pedrinho",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "yusufsari",
+    "name": "Yusuf Sarı",
+    "criteria": [
+      "trabzonspor",
+      "marseille",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "amardedic",
+    "name": "Amar Dedić",
+    "criteria": [
+      "jose_mourinho",
+      "marseille",
+      "benfica"
+    ]
+  },
+  {
+    "id": "fotisioannidis",
+    "name": "Fotis Ioannidis",
+    "criteria": [
+      "fatih_terim",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "melvinbard",
+    "name": "Melvin Bard",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "masongreenwood",
+    "name": "Mason Greenwood",
+    "criteria": [
+      "psg",
+      "manchester_united",
+      "arsenal",
+      "marseille"
+    ]
+  },
+  {
+    "id": "jonathandavid",
+    "name": "Jonathan David",
+    "criteria": [
+      "juventus",
+      "lille"
+    ]
+  },
+  {
+    "id": "nunotavares",
+    "name": "Nuno Tavares",
+    "criteria": [
+      "arsenal",
+      "marseille",
+      "benfica"
+    ]
+  },
+  {
+    "id": "fabiovieira",
+    "name": "Fábio Vieira",
+    "criteria": [
+      "arsenal",
+      "porto"
+    ]
+  },
+  {
+    "id": "anatoliytrubin",
+    "name": "Anatoliy Trubin",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "georgiosvagiannidis",
+    "name": "Georgios Vagiannidis",
+    "criteria": [
+      "fatih_terim",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "franjoivanovic",
+    "name": "Franjo Ivanović",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "alexbaena",
+    "name": "Álex Baena",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "germanvalera",
+    "name": "Germán Valera",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "owenbeck",
+    "name": "Owen Beck",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "troyparrott",
+    "name": "Troy Parrott",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "malachifaganwalcott",
+    "name": "Malachi Fagan-Walcott",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "yasserlarouci",
+    "name": "Yasser Larouci",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "romainfaivre",
+    "name": "Romain Faivre",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "isaaclihadji",
+    "name": "Isaac Lihadji",
+    "criteria": [
+      "marseille",
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "quentinmerlin",
+    "name": "Quentin Merlin",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "fabiocarvalho",
+    "name": "Fábio Carvalho",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "jackclarke",
+    "name": "Jack Clarke",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "edoardobove",
+    "name": "Edoardo Bove",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "harveyelliott",
+    "name": "Harvey Elliott",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "borjagarces",
+    "name": "Borja Garcés",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "jamestrafford",
+    "name": "James Trafford",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "xavisimons",
+    "name": "Xavi Simons",
+    "criteria": [
+      "psg",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "mariosoriano",
+    "name": "Mario Soriano",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "radudragusin",
+    "name": "Radu Drăgușin",
+    "criteria": [
+      "juventus",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "cheicksouare",
+    "name": "Cheick Souaré",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "kobakoindredi",
+    "name": "Koba Koindredi",
+    "criteria": [
+      "sporting_cp",
+      "france"
+    ]
+  },
+  {
+    "id": "mateuszmusialowski",
+    "name": "Mateusz Musialowski",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "behlulaydin",
+    "name": "Behlül Aydin",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "leonardobalerdi",
+    "name": "Leonardo Balerdi",
+    "criteria": [
+      "borussia_dortmund",
+      "marseille",
+      "argentina"
+    ]
+  },
+  {
+    "id": "joshwilsonesbrand",
+    "name": "Josh Wilson-Esbrand",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "rayanaitnouri",
+    "name": "Rayan Aït-Nouri",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "jeanlucas",
+    "name": "Jean Lucas",
+    "criteria": [
+      "lyon",
+      "brazil"
+    ]
+  },
+  {
+    "id": "harveywhite",
+    "name": "Harvey White",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "nilejohn",
+    "name": "Nile John",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "jamesmcatee",
+    "name": "James McAtee",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "antoinesemenyo",
+    "name": "Antoine Semenyo",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "johannlepenant",
+    "name": "Johann Lepenant",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "yahyasoumare",
+    "name": "Yahya Soumaré",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "safakinali",
+    "name": "Safa Kinali",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "matheusnunes",
+    "name": "Matheus Nunes",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "samueldahl",
+    "name": "Samuel Dahl",
+    "criteria": [
+      "jose_mourinho",
+      "roma",
+      "benfica"
+    ]
+  },
+  {
+    "id": "aliosmankarnapoglu",
+    "name": "Ali Osman Karnapoglu",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "koraykilinc",
+    "name": "Koray Kilinc",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "florentsanchez",
+    "name": "Florent Sanchez",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "sergiomoreno",
+    "name": "Sergio Moreno",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "sofianesidiali",
+    "name": "Sofiane Sidi Ali",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "rasmush_jlund",
+    "name": "Rasmus Højlund",
+    "criteria": [
+      "manchester_united",
+      "napoli"
+    ]
+  },
+  {
+    "id": "sidnylopescabral",
+    "name": "Sidny Lopes Cabral",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "iliaskostis",
+    "name": "Ilias Kostis",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "matteoruggeri",
+    "name": "Matteo Ruggeri",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "henriquearaujo",
+    "name": "Henrique Araújo",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "castellolukeba",
+    "name": "Castello Lukeba",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "tylermorton",
+    "name": "Tyler Morton",
+    "criteria": [
+      "liverpool",
+      "lyon"
+    ]
+  },
+  {
+    "id": "manusanchez",
+    "name": "Manu Sánchez",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "carlosmartin",
+    "name": "Carlos Martín",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "lucasgournadouath",
+    "name": "Lucas Gourna-Douath",
+    "criteria": [
+      "roma",
+      "france"
+    ]
+  },
+  {
+    "id": "georgiysudakov",
+    "name": "Georgiy Sudakov",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "conorbradley",
+    "name": "Conor Bradley",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "gabrielveron",
+    "name": "Gabriel Veron",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "reinier",
+    "name": "Reinier",
+    "criteria": [
+      "borussia_dortmund",
+      "brazil"
+    ]
+  },
+  {
+    "id": "yancouto",
+    "name": "Yan Couto",
+    "criteria": [
+      "borussia_dortmund",
+      "brazil"
+    ]
+  },
+  {
+    "id": "muhammetakpinar",
+    "name": "Muhammet Akpinar",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "jarellquansah",
+    "name": "Jarell Quansah",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "calvinramsay",
+    "name": "Calvin Ramsay",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "enzolefee",
+    "name": "Enzo Le Fée",
+    "criteria": [
+      "roma",
+      "france"
+    ]
+  },
+  {
+    "id": "joaoveloso",
+    "name": "João Veloso",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "emirhanzaman",
+    "name": "Emirhan Zaman",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "martinsatriano",
+    "name": "Martín Satriano",
+    "criteria": [
+      "inter",
+      "lyon"
+    ]
+  },
+  {
+    "id": "abner",
+    "name": "Abner",
+    "criteria": [
+      "lyon",
+      "brazil"
+    ]
+  },
+  {
+    "id": "angelalarcon",
+    "name": "Ángel Alarcón",
+    "criteria": [
+      "barcelona",
+      "porto"
+    ]
+  },
+  {
+    "id": "ebrimadarboe",
+    "name": "Ebrima Darboe",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "issakabore",
+    "name": "Issa Kaboré",
+    "criteria": [
+      "marseille",
+      "benfica"
+    ]
+  },
+  {
+    "id": "kaganmoradaoglu",
+    "name": "Kağan Moradaoğlu",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "antoniosilva",
+    "name": "António Silva",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "filippomissori",
+    "name": "Filippo Missori",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "giacomofaticanti",
+    "name": "Giacomo Faticanti",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "micahhamilton",
+    "name": "Micah Hamilton",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "igorpaixao",
+    "name": "Igor Paixão",
+    "criteria": [
+      "marseille",
+      "brazil"
+    ]
+  },
+  {
+    "id": "alanvirginius",
+    "name": "Alan Virginius",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "diegomoreira",
+    "name": "Diego Moreira",
+    "criteria": [
+      "chelsea",
+      "lyon",
+      "benfica"
+    ]
+  },
+  {
+    "id": "goktangurpuz",
+    "name": "Göktan Gürpüz",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "riccardopagano",
+    "name": "Riccardo Pagano",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "carneychukwuemeka",
+    "name": "Carney Chukwuemeka",
+    "criteria": [
+      "chelsea",
+      "borussia_dortmund",
+      "aston_villa"
+    ]
+  },
+  {
+    "id": "soumailacoulibaly",
+    "name": "Soumaïla Coulibaly",
+    "criteria": [
+      "borussia_dortmund",
+      "france"
+    ]
+  },
+  {
+    "id": "oscarbobb",
+    "name": "Oscar Bobb",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "arseniybatagov",
+    "name": "Arseniy Batagov",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "javiserrano",
+    "name": "Javi Serrano",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "marcosleonardo",
+    "name": "Marcos Leonardo",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "andreasschjelderup",
+    "name": "Andreas Schjelderup",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "joaoneves",
+    "name": "João Neves",
+    "criteria": [
+      "psg",
+      "benfica"
+    ]
+  },
+  {
+    "id": "darioessugo",
+    "name": "Dário Essugo",
+    "criteria": [
+      "chelsea",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "diogoprioste",
+    "name": "Diogo Prioste",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "divinmubama",
+    "name": "Divin Mubama",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "lukechambers",
+    "name": "Luke Chambers",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "jamiegittens",
+    "name": "Jamie Gittens",
+    "criteria": [
+      "chelsea",
+      "borussia_dortmund"
+    ]
+  },
+  {
+    "id": "danescarlett",
+    "name": "Dane Scarlett",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "joaovictor",
+    "name": "João Victor",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "morato",
+    "name": "Morato",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "timjabolfolcarelli",
+    "name": "Tim Jabol-Folcarelli",
+    "criteria": [
+      "trabzonspor",
+      "france"
+    ]
+  },
+  {
+    "id": "johnnycardoso",
+    "name": "Johnny Cardoso",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "aleksapuric",
+    "name": "Aleksa Puric",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "manusilva",
+    "name": "Manu Silva",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "keremsen",
+    "name": "Kerem Şen",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ricolewis",
+    "name": "Rico Lewis",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "ugoraghouber",
+    "name": "Ugo Raghouber",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "isaaktoure",
+    "name": "Isaak Touré",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "salimbenseghir",
+    "name": "Salim Ben Seghir",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "evanilson",
+    "name": "Evanilson",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "bobbyclark",
+    "name": "Bobby Clark",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "bryanzaragoza",
+    "name": "Bryan Zaragoza",
+    "criteria": [
+      "bayern_munich",
+      "roma"
+    ]
+  },
+  {
+    "id": "bengannondoak",
+    "name": "Ben Gannon-Doak",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "luigicherubini",
+    "name": "Luigi Cherubini",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "francescodalessio",
+    "name": "Francesco D'Alessio",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "alfiedevine",
+    "name": "Alfie Devine",
+    "criteria": [
+      "jose_mourinho",
+      "tottenham"
+    ]
+  },
+  {
+    "id": "kaidegordon",
+    "name": "Kaide Gordon",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "natan",
+    "name": "Natan",
+    "criteria": [
+      "napoli",
+      "brazil"
+    ]
+  },
+  {
+    "id": "richardrios",
+    "name": "Richard Ríos",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "javierbonar",
+    "name": "Javier Boñar",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "nicooreilly",
+    "name": "Nico O'Reilly",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "wilsonodobert",
+    "name": "Wilson Odobert",
+    "criteria": [
+      "tottenham",
+      "france"
+    ]
+  },
+  {
+    "id": "mohamedelarouch",
+    "name": "Mohamed El Arouch",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "romulo",
+    "name": "Rômulo",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "tahaaltikardes",
+    "name": "Taha Altıkardeş",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "cristianvolpato",
+    "name": "Cristian Volpato",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "sheacharles",
+    "name": "Shea Charles",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "alanvarela",
+    "name": "Alan Varela",
+    "criteria": [
+      "porto",
+      "argentina"
+    ]
+  },
+  {
+    "id": "abdukodirkhusanov",
+    "name": "Abdukodir Khusanov",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "pablobarrios",
+    "name": "Pablo Barrios",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "willykambwala",
+    "name": "Willy Kambwala",
+    "criteria": [
+      "manchester_united",
+      "france"
+    ]
+  },
+  {
+    "id": "benjamintahirovic",
+    "name": "Benjamin Tahirović",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "calumscanlon",
+    "name": "Calum Scanlon",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "mattiamannini",
+    "name": "Mattia Mannini",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "alvarocarreras",
+    "name": "Álvaro Carreras",
+    "criteria": [
+      "real_madrid",
+      "benfica"
+    ]
+  },
+  {
+    "id": "niccolopisilli",
+    "name": "Niccolò Pisilli",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "pedromalheiro",
+    "name": "Pedro Malheiro",
+    "criteria": [
+      "senol_gunes",
+      "trabzonspor"
+    ]
+  },
+  {
+    "id": "otavio",
+    "name": "Otávio",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "alissonsantos",
+    "name": "Alisson Santos",
+    "criteria": [
+      "napoli",
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "felipeaugusto",
+    "name": "Felipe Augusto",
+    "criteria": [
+      "trabzonspor",
+      "brazil"
+    ]
+  },
+  {
+    "id": "ignaciomiramon",
+    "name": "Ignacio Miramón",
+    "criteria": [
+      "lille",
+      "argentina"
+    ]
+  },
+  {
+    "id": "maxalleyne",
+    "name": "Max Alleyne",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "marcpubill",
+    "name": "Marc Pubill",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "jamesmcconnell",
+    "name": "James McConnell",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "jordanmajchrzak",
+    "name": "Jordan Majchrzak",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "mateotanlongo",
+    "name": "Mateo Tanlongo",
+    "criteria": [
+      "sporting_cp",
+      "argentina"
+    ]
+  },
+  {
+    "id": "skellyalvero",
+    "name": "Skelly Alvero",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "abderaihani",
+    "name": "Abde Raihani",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "stefanbajcetic",
+    "name": "Stefan Bajcetic",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "felixafenagyan",
+    "name": "Felix Afena-Gyan",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "biel",
+    "name": "Biel",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "albertocosta",
+    "name": "Alberto Costa",
+    "criteria": [
+      "juventus",
+      "porto"
+    ]
+  },
+  {
+    "id": "jeffinho",
+    "name": "Jeffinho",
+    "criteria": [
+      "lyon",
+      "brazil"
+    ]
+  },
+  {
+    "id": "alejoveliz",
+    "name": "Alejo Veliz",
+    "criteria": [
+      "tottenham",
+      "argentina"
+    ]
+  },
+  {
+    "id": "obedvargas",
+    "name": "Obed Vargas",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "ethannwaneri",
+    "name": "Ethan Nwaneri",
+    "criteria": [
+      "arsenal",
+      "marseille"
+    ]
+  },
+  {
+    "id": "mahamadoususoho",
+    "name": "Mahamadou Susoho",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "mamadousarr",
+    "name": "Mamadou Sarr",
+    "criteria": [
+      "chelsea",
+      "lyon"
+    ]
+  },
+  {
+    "id": "lewiskoumas",
+    "name": "Lewis Koumas",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "arthurvermeeren",
+    "name": "Arthur Vermeeren",
+    "criteria": [
+      "diego_simeone",
+      "marseille",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "adriannino",
+    "name": "Adrián Niño",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "antoniogomis",
+    "name": "Antonio Gomis",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "joaorego",
+    "name": "João Rego",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "ivanlima",
+    "name": "Ivan Lima",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "aminemessoussa",
+    "name": "Amine Messoussa",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "salimeljebari",
+    "name": "Salim El Jebari",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "joaocosta",
+    "name": "João Costa",
+    "criteria": [
+      "jose_mourinho",
+      "roma"
+    ]
+  },
+  {
+    "id": "tiagofreitas",
+    "name": "Tiago Freitas",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "jaydendanns",
+    "name": "Jayden Danns",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "jahmaisimpsonpusey",
+    "name": "Jahmai Simpson-Pusey",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "rayanebelaid",
+    "name": "Rayane Belaid",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "juliodiaz",
+    "name": "Julio Díaz",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "danimartinez",
+    "name": "Dani Martinez",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "afonsomoreira",
+    "name": "Afonso Moreira",
+    "criteria": [
+      "lyon",
+      "sporting_cp"
+    ]
+  },
+  {
+    "id": "gaellafont",
+    "name": "Gaël Lafont",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "alexikoum",
+    "name": "Alexi Koum",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "rodrigomendoza",
+    "name": "Rodrigo Mendoza",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "jadenheskey",
+    "name": "Jaden Heskey",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "wesley",
+    "name": "Wesley",
+    "criteria": [
+      "roma",
+      "brazil"
+    ]
+  },
+  {
+    "id": "rafaelpontelo",
+    "name": "Rafael Pontelo",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "aaronmalouda",
+    "name": "Aaron Malouda",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "gustavomarques",
+    "name": "Gustavo Marques",
+    "criteria": [
+      "benfica",
+      "brazil"
+    ]
+  },
+  {
+    "id": "jacobwright",
+    "name": "Jacob Wright",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "rodrigorego",
+    "name": "Rodrigo Rêgo",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "trevisdago",
+    "name": "Trévis Dago",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "ousmanetoure",
+    "name": "Ousmane Touré",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "luisguilherme",
+    "name": "Luís Guilherme",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "williamgomes",
+    "name": "William Gomes",
+    "criteria": [
+      "porto",
+      "brazil"
+    ]
+  },
+  {
+    "id": "giovane",
+    "name": "Giovane",
+    "criteria": [
+      "napoli",
+      "brazil"
+    ]
+  },
+  {
+    "id": "alysson",
+    "name": "Alysson",
+    "criteria": [
+      "aston_villa",
+      "brazil"
+    ]
+  },
+  {
+    "id": "charliegray",
+    "name": "Charlie Gray",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "youneslachaab",
+    "name": "Younes Lachaab",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "treynyoni",
+    "name": "Trey Nyoni",
+    "criteria": [
+      "jurgen_klopp",
+      "liverpool"
+    ]
+  },
+  {
+    "id": "divinemukasa",
+    "name": "Divine Mukasa",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "stephenmfuni",
+    "name": "Stephen Mfuni",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "mahamadoudiawara",
+    "name": "Mahamadou Diawara",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "onuralpcevikkan",
+    "name": "Onuralp Çevikkan",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "reiganheskey",
+    "name": "Reigan Heskey",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "goncalomoreira",
+    "name": "Gonçalo Moreira",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "oguzhanyilmaz",
+    "name": "Oğuzhan Yılmaz",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "boranbaskan",
+    "name": "Boran Başkan",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "enzosternal",
+    "name": "Enzo Sternal",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "noahedjouma",
+    "name": "Noah Edjouma",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "ichemferrah",
+    "name": "Ichem Ferrah",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "rayanlucas",
+    "name": "Rayan Lucas",
+    "criteria": [
+      "sporting_cp",
+      "brazil"
+    ]
+  },
+  {
+    "id": "anisiocabral",
+    "name": "Anísio Cabral",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "enzomolebe",
+    "name": "Enzo Molebe",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "taufikseidu",
+    "name": "Taufik Seidu",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "steevekango",
+    "name": "Steeve Kango",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "robiniovaz",
+    "name": "Robinio Vaz",
+    "criteria": [
+      "roma",
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "danielbanjaqui",
+    "name": "Daniel Banjaqui",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "tomasperez",
+    "name": "Tomás Pérez",
+    "criteria": [
+      "porto",
+      "argentina"
+    ]
+  },
+  {
+    "id": "darrylbakola",
+    "name": "Darryl Bakola",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "ahmetyildirim",
+    "name": "Ahmet Yıldırım",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "ikerluque",
+    "name": "Iker Luque",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "keylianeabdallah",
+    "name": "Keyliane Abdallah",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "soribadiaoune",
+    "name": "Soriba Diaoune",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "ryanmcaidoo",
+    "name": "Ryan McAidoo",
+    "criteria": [
+      "pep_guardiola",
+      "manchester_city"
+    ]
+  },
+  {
+    "id": "khalismerah",
+    "name": "Khalis Merah",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "oguzhanertem",
+    "name": "Oğuzhan Ertem",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "remihimbert",
+    "name": "Rémi Himbert",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "tadjidinemmadi",
+    "name": "Tadjidine Mmadi",
+    "criteria": [
+      "marseille",
+      "france"
+    ]
+  },
+  {
+    "id": "janomonserrate",
+    "name": "Jano Monserrate",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "onuralpcakiroglu",
+    "name": "Onuralp Çakıroğlu",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "joseneto",
+    "name": "José Neto",
+    "criteria": [
+      "jose_mourinho",
+      "benfica"
+    ]
+  },
+  {
+    "id": "javimorcillo",
+    "name": "Javi Morcillo",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
+    ]
+  },
+  {
+    "id": "adilhamdani",
+    "name": "Adil Hamdani",
+    "criteria": [
+      "lyon",
+      "france"
+    ]
+  },
+  {
+    "id": "tahaemreince",
+    "name": "Taha Emre İnce",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "maximagoffi",
+    "name": "Maxima Goffi",
+    "criteria": [
+      "lille",
+      "france"
+    ]
+  },
+  {
+    "id": "yigithancubukcu",
+    "name": "Yiğithan Çubukcu",
+    "criteria": [
+      "trabzonspor",
+      "turkiye"
+    ]
+  },
+  {
+    "id": "miguelcubo",
+    "name": "Miguel Cubo",
+    "criteria": [
+      "diego_simeone",
+      "atletico_madrid"
     ]
   }
 ]

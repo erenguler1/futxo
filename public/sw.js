@@ -1,5 +1,5 @@
-const APP_CACHE = 'futxo-app-v26'
-const IMAGE_CACHE = 'futxo-images-v1'
+const APP_CACHE = 'futxo-app-v27'
+const IMAGE_CACHE = 'futxo-images-v2'
 const SHELL_FILES = [
   '/',
   '/index.html',
