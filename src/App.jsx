@@ -286,12 +286,18 @@ export default function App() {
 
           <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5 sm:mt-5 sm:gap-3">
             {gameOver && <p className="w-full text-center font-display text-2xl font-bold uppercase text-sky-400">{givenUp ? 'Maçtan pes edildi' : result?.winner ? 'Maç bitti!' : 'Maç berabere!'}</p>}
+            {gameOver ? (
+              <div className="flex flex-nowrap items-center justify-center gap-1.5 sm:gap-3">
+                <button type="button" onClick={reset} className="rounded-xl border border-white/10 px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-white/55 transition hover:border-white/25 hover:text-white sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Tahtayı Sıfırla <span aria-hidden="true">↻</span></button>
+                <LiquidMetalButton type="button" onClick={shuffleBoard} className="px-2.5 py-2 sm:px-5 sm:py-2.5">Yeni Kriterler <span aria-hidden="true">⤨</span></LiquidMetalButton>
+                <button type="button" aria-pressed={revealAll} onClick={() => { setRevealAll((show) => !show); setPinnedCell(null); setHoveredCell(null) }} className="rounded-xl border border-rose-300/25 bg-rose-400/[.08] px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-rose-200 transition hover:bg-rose-400/[.14] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">{revealAll ? 'Olası Cevapları Gizle' : 'Olası Cevapları Göster'}</button>
+              </div>
+            ) : (
+              <>
             <button type="button" onClick={reset} className="rounded-xl border border-white/10 px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-white/55 transition hover:border-white/25 hover:text-white sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Tahtayı Sıfırla <span aria-hidden="true">↻</span></button>
             <LiquidMetalButton type="button" onClick={shuffleBoard} className="px-2.5 py-2 sm:px-5 sm:py-2.5">Yeni Kriterler <span aria-hidden="true">⤨</span></LiquidMetalButton>
-            {!gameOver ? (
-              <button type="button" onClick={() => { setGivenUp(true); setActiveCell(null); setRevealAll(true); setPinnedCell(null); setHoveredCell(null) }} className="rounded-xl border border-rose-300/25 bg-rose-400/[.08] px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-rose-200 transition hover:bg-rose-400/[.14] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Pes Et &amp; Cevapları Gör</button>
-            ) : (
-              <button type="button" aria-pressed={revealAll} onClick={() => { setRevealAll((show) => !show); setPinnedCell(null); setHoveredCell(null) }} className={`rounded-xl border px-3 py-2 text-[8px] font-bold uppercase tracking-[.08em] transition sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none ${revealAll ? 'border-sky-300/30 bg-sky-300/10 text-sky-200' : 'border-white/10 text-white/55 hover:border-white/25 hover:text-white'}`}>{revealAll ? 'Olası Cevapları Gizle' : 'Olası Cevapları Göster'}</button>
+            <button type="button" onClick={() => { setGivenUp(true); setActiveCell(null); setRevealAll(true); setPinnedCell(null); setHoveredCell(null) }} className="rounded-xl border border-rose-300/25 bg-rose-400/[.08] px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-rose-200 transition hover:bg-rose-400/[.14] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Pes Et &amp; Cevapları Gör</button>
+              </>
             )}
           </div>
           {gameOver && !revealAll && <p className="mt-2 text-center text-[10px] text-white/30">Olası futbolcuları görmek için bir kareye tıkla veya üzerine gel.</p>}
