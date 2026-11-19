@@ -1,6 +1,9 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Cell from './components/Cell.jsx'
 import GuessModal from './components/GuessModal.jsx'
+import DarkGradientBackground from './components/ui/DarkGradientBackground.jsx'
+import ShineBorder from './components/ui/ShineBorder.jsx'
+import LiquidMetalButton from './components/ui/LiquidMetalButton.jsx'
 import { generateValidBoard as generateRandomBoard, winningLines } from './data/boardConfig.js'
 import { PLAYERS as playersData } from './data/players.js'
 
@@ -194,14 +197,13 @@ export default function App() {
   }
 
   return (
-    <main className="h-full min-h-screen min-h-[100dvh] overflow-x-hidden overflow-y-auto bg-pitch-950 text-white">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,#131824_0%,#0B0E14_66%)]" />
-      <div className="pointer-events-none fixed -left-40 top-1/4 h-96 w-96 rounded-full bg-sky-400/[.06] blur-[110px]" />
-      <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-col justify-center gap-3 px-3 pt-[calc(env(safe-area-inset-top,0px)+2rem)] pb-[max(1rem,env(safe-area-inset-bottom))] sm:gap-4 sm:px-8 sm:py-7">
+    <main className="relative h-full min-h-screen min-h-[100dvh] overflow-x-hidden overflow-y-auto bg-[#060911] text-white">
+      <DarkGradientBackground />
+      <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-col justify-center gap-3 px-3 pt-[calc(env(safe-area-inset-top,0px)+2rem)] pb-[max(1rem,env(safe-area-inset-bottom))] sm:gap-4 sm:px-8 sm:py-7">
         <section className="mx-auto flex w-full max-w-5xl flex-col justify-center py-0 sm:py-6">
           <header className="mb-3 flex items-center justify-between gap-2 border-b border-white/[.08] pb-2.5 sm:mb-4 sm:pb-4">
           <a href="#" className="flex shrink-0 items-center gap-2 touch-manipulation select-none" aria-label="XOX FOOTBALL">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#181F2E] font-display text-xs font-black tracking-tight text-sky-400">XOX</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-300/25 bg-[#101a2b] font-display text-xs font-black tracking-tight text-sky-400">XOX</span>
             <span className="font-display text-base font-black tracking-[.03em] sm:text-xl">XOX <span className="text-white/65">FOOTBALL</span></span>
           </a>
           
@@ -213,7 +215,7 @@ export default function App() {
           </div>
           </header>
 
-          <div className="mb-2 flex items-center justify-between rounded-xl border border-white/[.08] bg-[#121722] px-3 py-2.5 sm:mb-3 sm:px-5 sm:py-3">
+          <div className="mb-2 flex items-center justify-between rounded-xl border border-white/[.08] bg-[#0b1220]/90 px-3 py-2.5 shadow-[0_12px_30px_rgba(0,0,0,.24)] sm:mb-3 sm:px-5 sm:py-3">
             <div className="flex items-center gap-2">
               <span className={`h-2 w-2 rounded-full ${result ? result.winner ? 'bg-sky-400' : 'bg-white/40' : 'animate-pulse bg-sky-400'}`} />
               <span className="text-[9px] font-bold uppercase tracking-wider text-white/55 sm:text-[10px]">{result?.winner ? <>Oyuncu <b className={result.winner === 'X' ? 'text-sky-400' : 'text-amber-400'}>{result.winner} kazandı</b></> : result ? 'Beraberlik' : givenUp ? 'Pes edildi' : <>Sıra: <b className={turn === 'X' ? 'text-sky-400' : 'text-amber-400'}>Oyuncu {turn}</b></>}</span>
@@ -235,7 +237,8 @@ export default function App() {
             </div>
           )}
 
-          <div className="overflow-hidden rounded-xl border border-white/[.08] bg-[#121722] p-1 sm:rounded-2xl sm:p-2">
+          <ShineBorder className="rounded-xl sm:rounded-2xl">
+          <div className="overflow-hidden rounded-xl border border-white/[.08] bg-[#0b1220] p-1 sm:rounded-2xl sm:p-2">
             <div className="grid grid-cols-4">
               <div className="flex min-h-[100px] flex-col items-center justify-center gap-1.5 sm:min-h-[158px]">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[.08] bg-white/[.025] font-display text-xs font-bold text-sky-400 sm:h-10 sm:w-10 sm:text-sm">{result?.winner ?? turn}</div>
@@ -257,6 +260,8 @@ export default function App() {
                         <Cell
                           value={value}
                           isWinning={result?.line.includes(index)}
+                          winnerMark={result?.winner}
+                          glowMark={turn}
                           disabled={!isPlayable && !gameOver}
                           possibleAnswers={isRevealed ? answers : null}
                           answerCount={gameOver ? answers.length : null}
@@ -272,6 +277,7 @@ export default function App() {
               ))}
             </div>
           </div>
+          </ShineBorder>
 
           <div className="mt-2 flex items-center justify-between text-[9px] text-white/35 sm:mt-4 sm:px-1 sm:text-[10px]">
             <span>İki kriterin kesişimini bul</span>
@@ -281,7 +287,7 @@ export default function App() {
           <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5 sm:mt-5 sm:gap-3">
             {gameOver && <p className="w-full text-center font-display text-2xl font-bold uppercase text-sky-400">{givenUp ? 'Maçtan pes edildi' : result?.winner ? 'Maç bitti!' : 'Maç berabere!'}</p>}
             <button type="button" onClick={reset} className="rounded-xl border border-white/10 px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-white/55 transition hover:border-white/25 hover:text-white sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Tahtayı Sıfırla <span aria-hidden="true">↻</span></button>
-            <button type="button" onClick={shuffleBoard} className="rounded-xl bg-white px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-pitch-950 transition hover:bg-slate-200 sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Yeni Kriterler <span aria-hidden="true">⤨</span></button>
+            <LiquidMetalButton type="button" onClick={shuffleBoard} className="px-2.5 py-2 sm:px-5 sm:py-2.5">Yeni Kriterler <span aria-hidden="true">⤨</span></LiquidMetalButton>
             {!gameOver ? (
               <button type="button" onClick={() => { setGivenUp(true); setActiveCell(null); setRevealAll(true); setPinnedCell(null); setHoveredCell(null) }} className="rounded-xl border border-rose-300/25 bg-rose-400/[.08] px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-rose-200 transition hover:bg-rose-400/[.14] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Pes Et &amp; Cevapları Gör</button>
             ) : (

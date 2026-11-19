@@ -22,4 +22,4 @@ for (let boardIndex = 0; boardIndex < 50; boardIndex += 1) {
   }
 }
 
-console.log('50 boards passed: no leagues; clubs >= 3; managers 1–2 and <= 1 per axis; nations <= 2 on one axis; all 9 cells solvable.')
+console.log('50 boards passed: 0 leagues; 3–4 clubs; 1–2 managers (max 1 per axis); 0–2 nations on one axis; 9/9 cells solvable.')
