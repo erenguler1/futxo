@@ -68,6 +68,7 @@ const PLAYERS = [
       "sergen_yalcin",
       "galatasaray",
       "besiktas",
+      "fenerbahce",
       "turkiye"
     ]
   },
@@ -319,6 +320,7 @@ const PLAYERS = [
     "id": "roberto_carlos",
     "name": "Roberto Carlos",
     "criteria": [
+      "fenerbahce",
       "real_madrid",
       "inter",
       "brazil"
@@ -464,6 +466,7 @@ const PLAYERS = [
       "senol_gunes",
       "galatasaray",
       "real_madrid",
+      "bayern_munich",
       "turkiye"
     ]
   },
@@ -612,6 +615,7 @@ const PLAYERS = [
       "arsene_wenger",
       "pep_guardiola",
       "barcelona",
+      "juventus",
       "france"
     ]
   },
@@ -627,6 +631,8 @@ const PLAYERS = [
     "name": "Patrick Vieira",
     "criteria": [
       "arsene_wenger",
+      "jose_mourinho",
+      "ac_milan",
       "inter",
       "juventus",
       "france"
@@ -914,6 +920,7 @@ const PLAYERS = [
       "pep_guardiola",
       "jose_mourinho",
       "sergen_yalcin",
+      "real_madrid",
       "barcelona",
       "inter",
       "chelsea"
@@ -1289,6 +1296,7 @@ const PLAYERS = [
       "fatih_terim",
       "carlo_ancelotti",
       "ac_milan",
+      "inter",
       "juventus"
     ]
   },
@@ -1619,6 +1627,7 @@ const PLAYERS = [
     "name": "Ronaldo Nazário",
     "criteria": [
       "real_madrid",
+      "barcelona",
       "ac_milan",
       "inter",
       "brazil"
@@ -1629,6 +1638,7 @@ const PLAYERS = [
     "name": "Kaká",
     "criteria": [
       "jose_mourinho",
+      "carlo_ancelotti",
       "real_madrid",
       "ac_milan",
       "brazil"
@@ -2094,6 +2104,8 @@ const PLAYERS = [
     "id": "luisfigo",
     "name": "Luís Figo",
     "criteria": [
+      "jose_mourinho",
+      "real_madrid",
       "barcelona",
       "inter"
     ]
@@ -2388,6 +2400,8 @@ const PLAYERS = [
     "name": "Clarence Seedorf",
     "criteria": [
       "fatih_terim",
+      "carlo_ancelotti",
+      "real_madrid",
       "ac_milan",
       "inter"
     ]
@@ -2695,6 +2709,8 @@ const PLAYERS = [
     "id": "robertobaggio",
     "name": "Roberto Baggio",
     "criteria": [
+      "ac_milan",
+      "inter",
       "juventus"
     ]
   },
@@ -2720,6 +2736,7 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "carlo_ancelotti",
+      "galatasaray",
       "bayern_munich",
       "france"
     ]
@@ -2854,7 +2871,8 @@ const PLAYERS = [
     "id": "lotharmatthaus",
     "name": "Lothar Matthäus",
     "criteria": [
-      "bayern_munich"
+      "bayern_munich",
+      "inter"
     ]
   },
   {
@@ -3123,6 +3141,9 @@ const PLAYERS = [
     "id": "edgardavids",
     "name": "Edgar Davids",
     "criteria": [
+      "barcelona",
+      "ac_milan",
+      "inter",
       "juventus"
     ]
   },
@@ -3160,6 +3181,8 @@ const PLAYERS = [
     "id": "michaellaudrup",
     "name": "Michael Laudrup",
     "criteria": [
+      "real_madrid",
+      "barcelona",
       "juventus"
     ]
   },
@@ -3353,6 +3376,7 @@ const PLAYERS = [
     "id": "gheorghehagi",
     "name": "Gheorghe Hagi",
     "criteria": [
+      "fatih_terim",
       "sergen_yalcin",
       "galatasaray",
       "real_madrid",
@@ -3727,6 +3751,9 @@ const PLAYERS = [
     "id": "lucio",
     "name": "Lucio",
     "criteria": [
+      "jose_mourinho",
+      "bayern_munich",
+      "inter",
       "juventus",
       "brazil"
     ]
@@ -3895,6 +3922,8 @@ const PLAYERS = [
     "id": "javiersaviola",
     "name": "Javier Saviola",
     "criteria": [
+      "real_madrid",
+      "barcelona",
       "argentina"
     ]
   },
@@ -13005,6 +13034,30 @@ const PLAYERS = [
     "criteria": [
       "zinedine_zidane",
       "france"
+    ]
+  },
+  {
+    "id": "luisenrique",
+    "name": "Luis Enrique",
+    "criteria": [
+      "real_madrid",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "robertprosinecki",
+    "name": "Robert Prosinečki",
+    "criteria": [
+      "real_madrid",
+      "barcelona"
+    ]
+  },
+  {
+    "id": "berndschuster",
+    "name": "Bernd Schuster",
+    "criteria": [
+      "real_madrid",
+      "barcelona"
     ]
   }
 ]

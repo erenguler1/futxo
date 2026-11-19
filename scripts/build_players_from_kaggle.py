@@ -48,6 +48,7 @@ WEAK_PAIRS = [
     ("real_madrid", "barcelona"),
     ("bayern_munich", "inter"),
     ("galatasaray", "bayern_munich"),
+    ("ac_milan", "inter"),
     ("galatasaray", "ac_milan"),
     ("besiktas", "psg"),
     ("fenerbahce", "ac_milan"),
@@ -88,6 +89,41 @@ NATIONAL_TEAM_OVERRIDES = {
 }
 
 NATIONAL_OVERRIDE_PAIRS = [("sergen_yalcin", "turkiye"), ("zinedine_zidane", "france")]
+
+# Verified pre-2012 senior career links that the 2012+ appearance source cannot
+# fully represent. Criteria use canonical IDs from boardConfig.js.
+LEGENDS_OVERRIDES = [
+    {"name": "Luís Figo", "criteria": ["barcelona", "real_madrid", "inter", "jose_mourinho"]},
+    {"name": "Ronaldo Nazário", "criteria": ["barcelona", "real_madrid", "inter", "ac_milan", "brazil"]},
+    {"name": "Samuel Eto'o", "criteria": ["real_madrid", "barcelona", "inter", "chelsea", "pep_guardiola", "jose_mourinho"]},
+    {"name": "Luis Enrique", "criteria": ["real_madrid", "barcelona"]},
+    {"name": "Michael Laudrup", "criteria": ["barcelona", "real_madrid", "juventus"]},
+    {"name": "Gheorghe Hagi", "criteria": ["real_madrid", "barcelona", "galatasaray", "fatih_terim"]},
+    {"name": "Javier Saviola", "criteria": ["barcelona", "real_madrid", "argentina"]},
+    {"name": "Robert Prosinečki", "criteria": ["real_madrid", "barcelona"]},
+    {"name": "Bernd Schuster", "criteria": ["barcelona", "real_madrid"]},
+    {"name": "Zlatan Ibrahimović", "criteria": ["juventus", "inter", "barcelona", "ac_milan", "psg", "pep_guardiola", "jose_mourinho", "carlo_ancelotti"]},
+    {"name": "Andrea Pirlo", "criteria": ["inter", "ac_milan", "juventus", "carlo_ancelotti"]},
+    {"name": "Clarence Seedorf", "criteria": ["real_madrid", "inter", "ac_milan", "carlo_ancelotti"]},
+    {"name": "Roberto Baggio", "criteria": ["juventus", "ac_milan", "inter"]},
+    {"name": "Edgar Davids", "criteria": ["ac_milan", "juventus", "barcelona", "inter"]},
+    {"name": "Patrick Vieira", "criteria": ["ac_milan", "juventus", "inter", "arsene_wenger", "jose_mourinho", "france"]},
+    {"name": "Ronaldinho", "criteria": ["psg", "barcelona", "ac_milan", "brazil"]},
+    {"name": "Kaká", "criteria": ["ac_milan", "real_madrid", "carlo_ancelotti", "jose_mourinho", "brazil"]},
+    {"name": "David Beckham", "criteria": ["real_madrid", "ac_milan", "psg", "carlo_ancelotti"]},
+    {"name": "Thierry Henry", "criteria": ["juventus", "barcelona", "arsene_wenger", "pep_guardiola", "france"]},
+    {"name": "Nicolas Anelka", "criteria": ["psg", "real_madrid", "fenerbahce", "chelsea", "juventus", "arsene_wenger", "carlo_ancelotti", "france"]},
+    {"name": "Didier Drogba", "criteria": ["chelsea", "galatasaray", "jose_mourinho", "carlo_ancelotti", "fatih_terim"]},
+    {"name": "Wesley Sneijder", "criteria": ["real_madrid", "inter", "galatasaray", "jose_mourinho", "fatih_terim"]},
+    {"name": "Franck Ribéry", "criteria": ["galatasaray", "bayern_munich", "pep_guardiola", "carlo_ancelotti", "france"]},
+    {"name": "Lúcio", "criteria": ["bayern_munich", "inter", "juventus", "jose_mourinho", "brazil"]},
+    {"name": "Lothar Matthäus", "criteria": ["bayern_munich", "inter"]},
+    {"name": "Hamit Altıntop", "criteria": ["bayern_munich", "real_madrid", "galatasaray", "jose_mourinho", "fatih_terim", "turkiye"]},
+    {"name": "Roberto Carlos", "criteria": ["inter", "real_madrid", "fenerbahce", "brazil"]},
+    {"name": "Alex de Souza", "criteria": ["fenerbahce", "brazil"]},
+    {"name": "Sergen Yalçın", "criteria": ["besiktas", "fenerbahce", "galatasaray", "fatih_terim", "turkiye"]},
+    {"name": "Burak Yılmaz", "criteria": ["besiktas", "fenerbahce", "galatasaray", "senol_gunes", "fatih_terim", "turkiye"]},
+]
 
 
 def normalize(value: str) -> str:
@@ -282,6 +318,18 @@ def apply_national_team_overrides(kaggle_players):
     return kaggle_players
 
 
+def apply_legends_overrides(kaggle_players, criteria):
+    supported_ids = {item["id"] for item in criteria}
+    for override in LEGENDS_OVERRIDES:
+        key = normalize(override["name"])
+        player = kaggle_players.setdefault(
+            key,
+            {"id": slug(override["name"]), "name": override["name"], "criteria": set()},
+        )
+        player["criteria"].update(tag for tag in override["criteria"] if tag in supported_ids)
+    return kaggle_players
+
+
 def write_players(players):
     source = PLAYERS_JS.read_text(encoding="utf-8")
     normalize_search_start = source.index("export function normalizeSearch(")
@@ -317,7 +365,9 @@ def main():
     before_counts = intersection_counts(existing, criteria)
     club_ids = resolve_clubs(criteria, RAW / "clubs.csv")
     manager_names = resolve_managers(criteria, RAW / "games.csv")
-    kaggle = apply_national_team_overrides(update_from_kaggle(criteria, club_ids, manager_names))
+    kaggle = update_from_kaggle(criteria, club_ids, manager_names)
+    kaggle = apply_national_team_overrides(kaggle)
+    kaggle = apply_legends_overrides(kaggle, criteria)
     merged = merge_players(existing, kaggle, criteria)
     after_counts = intersection_counts(merged, criteria)
 
@@ -334,6 +384,9 @@ def main():
     print("  Current national-team manager overrides:")
     for pair in NATIONAL_OVERRIDE_PAIRS:
         print(f"    {format_pair(pair, after_counts, by_id)}")
+    figo = next((player for player in merged if normalize(player["name"]) == normalize("Luís Figo")), None)
+    figo_matches = bool(figo and {"barcelona", "real_madrid"}.issubset(figo["criteria"]))
+    print(f"  Luís Figo matches Barcelona + Real Madrid: {'yes' if figo_matches else 'NO'}")
 
     zero_pairs = [pair for pair, count in after_counts.items() if count == 0]
     print(f"  Zero-answer criterion pairs remaining: {len(zero_pairs)} / {len(after_counts)}")

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xox-football-v24'
+const CACHE_NAME = 'xox-football-v25'
 const SHELL_FILES = [
   '/',
   '/index.html',
