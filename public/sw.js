@@ -1,11 +1,12 @@
-const CACHE_NAME = 'xox-football-v15'
+const CACHE_NAME = 'xox-football-v16'
 const SHELL_FILES = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/assets/icon-192.png',
-  '/assets/icon-512.png',
-  '/assets/apple-touch-icon.png',
+  '/apple-touch-icon.png',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/futxo-logo.png',
   '/assets/ac_milan.png',
   '/assets/argentina.png',
   '/assets/arsene_wenger.png',

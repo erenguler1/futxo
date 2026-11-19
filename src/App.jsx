@@ -202,9 +202,9 @@ export default function App() {
       <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-6xl flex-col justify-center gap-3 px-3 pt-[calc(env(safe-area-inset-top,0px)+2rem)] pb-[max(1rem,env(safe-area-inset-bottom))] sm:gap-4 sm:px-8 sm:py-7">
         <section className="mx-auto flex w-full max-w-5xl flex-col justify-center py-0 sm:py-6">
           <header className="mb-3 flex items-center justify-between gap-2 border-b border-white/[.08] pb-2.5 sm:mb-4 sm:pb-4">
-          <a href="#" className="flex shrink-0 items-center gap-2 touch-manipulation select-none" aria-label="XOX FOOTBALL">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-300/25 bg-[#101a2b] font-display text-xs font-black tracking-tight text-sky-400">XOX</span>
-            <span className="font-display text-base font-black tracking-[.03em] sm:text-xl">XOX <span className="text-white/65">FOOTBALL</span></span>
+          <a href="#" className="flex shrink-0 items-center gap-2 touch-manipulation select-none" aria-label="FUTXO">
+            <img src="/futxo-logo.png" alt="" className="h-9 w-9 rounded-xl object-cover sm:h-10 sm:w-10" />
+            <span className="font-display text-base font-black tracking-[.08em] sm:text-xl">FUTXO</span>
           </a>
           
           <div className="flex items-center gap-2">
@@ -284,21 +284,21 @@ export default function App() {
             <span className="flex items-center gap-1.5"><span className="inline-block h-1.5 w-1.5 rounded-full bg-sky-400" />{board.filter(Boolean).length} / 9 oynandı</span>
           </div>
 
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5 sm:mt-5 sm:gap-3">
-            {gameOver && <p className="w-full text-center font-display text-2xl font-bold uppercase text-sky-400">{givenUp ? 'Maçtan pes edildi' : result?.winner ? 'Maç bitti!' : 'Maç berabere!'}</p>}
-            <button type="button" onClick={reset} className="rounded-xl border border-white/10 px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-white/55 transition hover:border-white/25 hover:text-white sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Tahtayı Sıfırla <span aria-hidden="true">↻</span></button>
-            <LiquidMetalButton type="button" onClick={shuffleBoard} className="px-2.5 py-2 sm:px-5 sm:py-2.5">Yeni Kriterler <span aria-hidden="true">⤨</span></LiquidMetalButton>
+          <div className="mt-2 grid grid-cols-2 gap-2.5 sm:mt-5 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
+            {gameOver && <p className="col-span-2 w-full text-center font-display text-2xl font-bold uppercase text-sky-400">{givenUp ? 'Maçtan pes edildi' : result?.winner ? 'Maç bitti!' : 'Maç berabere!'}</p>}
+            <LiquidMetalButton type="button" onClick={shuffleBoard} className="primary-action col-span-2 w-full min-h-[48px] px-4 py-3 sm:col-span-1 sm:w-auto sm:px-5">Yeni Kriterler <span aria-hidden="true">⤨</span></LiquidMetalButton>
+            <button type="button" onClick={reset} className="action-secondary h-11 min-h-11 w-full min-w-0 whitespace-nowrap border border-white/10 bg-white/[.035] px-1.5 text-center font-display text-[10px] font-bold uppercase leading-none tracking-[.01em] text-white/70 transition hover:border-white/25 hover:text-white sm:w-auto sm:px-5 sm:text-[10px] sm:tracking-[.08em] touch-manipulation select-none">Tahtayı Sıfırla</button>
             {!gameOver ? (
-              <button type="button" onClick={() => { setGivenUp(true); setActiveCell(null); setRevealAll(true); setPinnedCell(null); setHoveredCell(null) }} className="rounded-xl border border-rose-300/25 bg-rose-400/[.08] px-2.5 py-2 text-[7px] font-bold uppercase tracking-[.06em] text-rose-200 transition hover:bg-rose-400/[.14] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none">Pes Et &amp; Cevapları Gör</button>
+              <button type="button" onClick={() => { setGivenUp(true); setActiveCell(null); setRevealAll(true); setPinnedCell(null); setHoveredCell(null) }} className="action-secondary h-11 min-h-11 w-full min-w-0 whitespace-nowrap border border-rose-300/25 bg-rose-400/[.08] px-1.5 text-center font-display text-[10px] font-bold uppercase leading-none tracking-[.01em] text-rose-200 transition hover:bg-rose-400/[.14] sm:w-auto sm:px-5 sm:text-[10px] sm:tracking-[.08em] touch-manipulation select-none">Pes Et &amp; Cevapları Gör</button>
             ) : (
-              <button type="button" aria-pressed={revealAll} onClick={() => { setRevealAll((show) => !show); setPinnedCell(null); setHoveredCell(null) }} className={`rounded-xl border px-3 py-2 text-[8px] font-bold uppercase tracking-[.08em] transition sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[.12em] touch-manipulation select-none ${revealAll ? 'border-sky-300/30 bg-sky-300/10 text-sky-200' : 'border-white/10 text-white/55 hover:border-white/25 hover:text-white'}`}>{revealAll ? 'Olası Cevapları Gizle' : 'Olası Cevapları Göster'}</button>
+              <button type="button" aria-pressed={revealAll} onClick={() => { setRevealAll((show) => !show); setPinnedCell(null); setHoveredCell(null) }} className="action-secondary h-11 min-h-11 w-full min-w-0 whitespace-nowrap border border-white/10 bg-white/[.035] px-1.5 text-center font-display text-[10px] font-bold uppercase leading-none tracking-[.01em] text-white/70 transition hover:border-white/25 hover:text-white sm:w-auto sm:px-5 sm:text-[10px] sm:tracking-[.08em] touch-manipulation select-none">{revealAll ? 'Olası Cevapları Gizle' : 'Olası Cevapları Göster'}</button>
             )}
           </div>
           {gameOver && !revealAll && <p className="mt-2 text-center text-[10px] text-white/30">Olası futbolcuları görmek için bir kareye tıkla veya üzerine gel.</p>}
         </section>
 
         <footer className="hidden items-center justify-between border-t border-white/[.08] pt-4 text-[9px] font-medium text-white/25 sm:flex">
-          <span>© XOX FOOTBALL · FUTBOLUN BAĞLANTILARI</span>
+          <span>© FUTXO · FUTBOLUN BAĞLANTILARI</span>
           <span className="hidden sm:block">FUTBOL AŞKIYLA</span>
           <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-sky-400" /> {playersData.length} FUTBOLCU</span>
         </footer>
@@ -307,7 +307,7 @@ export default function App() {
       {activeCell !== null && <GuessModal row={boardRows[Math.floor(activeCell / 3)]} column={boardColumns[activeCell % 3]} mark={turn} players={playersData} usedPlayerIds={board.filter(Boolean).map((cell) => cell.id)} isSteal={Boolean(board[activeCell])} onClose={closeModal} onConfirm={confirmGuess} onWrongGuess={wrongGuess} onPass={passTurn} />}
       {installHelpOpen && <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/70 p-4 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-sm sm:items-center" onMouseDown={(event) => event.target === event.currentTarget && setInstallHelpOpen(false)}>
         <section role="dialog" aria-modal="true" aria-labelledby="install-title" className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#121722] p-5 shadow-2xl sm:p-7">
-          <div className="mb-4 flex items-start justify-between gap-3"><div><p className="mb-1 text-[9px] font-bold uppercase tracking-[.2em] text-sky-400">XOX FOOTBALL</p><h2 id="install-title" className="font-display text-2xl font-bold text-white">Ana ekrana ekle</h2></div><button type="button" onClick={() => setInstallHelpOpen(false)} aria-label="Pencereyi kapat" className="rounded-full p-2 text-white/50 hover:bg-white/5 touch-manipulation select-none">&times;</button></div>
+          <div className="mb-4 flex items-start justify-between gap-3"><div><p className="mb-1 text-[9px] font-bold uppercase tracking-[.2em] text-sky-400">FUTXO</p><h2 id="install-title" className="font-display text-2xl font-bold text-white">Ana ekrana ekle</h2></div><button type="button" onClick={() => setInstallHelpOpen(false)} aria-label="Pencereyi kapat" className="rounded-full p-2 text-white/50 hover:bg-white/5 touch-manipulation select-none">&times;</button></div>
           {isIOSDevice ? <ol className="space-y-3 text-sm leading-relaxed text-white/75"><li><span className="mr-2 font-bold text-sky-300">1.</span>Alttaki Paylaş (⬆️) butonuna dokun.</li><li><span className="mr-2 font-bold text-sky-300">2.</span>“Ana Ekrana Ekle” seçeneğine bas.</li></ol> : <p className="text-sm leading-relaxed text-white/75">Tarayıcı menüsünü açıp “Uygulamayı yükle” veya “Ana ekrana ekle” seçeneğini seç.</p>}
           <button type="button" onClick={() => setInstallHelpOpen(false)} className="mt-5 w-full rounded-xl bg-sky-400 px-4 py-3 text-sm font-bold text-pitch-950 touch-manipulation select-none">Anladım</button>
         </section>
