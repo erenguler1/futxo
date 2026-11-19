@@ -157,7 +157,7 @@ function encodeRgbaPng(width, height, pixels) {
 }
 
 function createIcon(size, mark) {
-  const artworkWidth = Math.round(size * 0.82)
+  const artworkWidth = Math.round(size * 0.92)
   const artworkHeight = Math.round(artworkWidth * mark.height / mark.width)
   const left = Math.floor((size - artworkWidth) / 2)
   const top = Math.floor((size - artworkHeight) / 2)
