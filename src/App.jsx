@@ -1,7 +1,7 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Cell from './components/Cell.jsx'
 import GuessModal from './components/GuessModal.jsx'
-import { columns as defaultColumns, rows as defaultRows, generateValidBoard as generateRandomBoard, winningLines } from './data/boardConfig.js'
+import { generateValidBoard as generateRandomBoard, winningLines } from './data/boardConfig.js'
 import { PLAYERS as playersData } from './data/players.js'
 
 function HeaderAsset({ item, label }) {
@@ -35,8 +35,9 @@ export default function App() {
   const [board, setBoard] = useState(Array(9).fill(null))
   const [turn, setTurn] = useState('X')
   const [activeCell, setActiveCell] = useState(null)
-  const [boardColumns, setBoardColumns] = useState(defaultColumns)
-  const [boardRows, setBoardRows] = useState(defaultRows)
+  const [initialCriteria] = useState(() => generateRandomBoard(playersData))
+  const [boardColumns, setBoardColumns] = useState(initialCriteria.columns)
+  const [boardRows, setBoardRows] = useState(initialCriteria.rows)
   const [notice, setNotice] = useState('')
   const [scores, setScores] = useState({ X: 0, O: 0, draws: 0 })
   const [timerEnabled, setTimerEnabled] = useState(false)
