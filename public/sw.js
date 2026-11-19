@@ -1,8 +1,11 @@
-const CACHE_NAME = 'xox-football-v25'
+const APP_CACHE = 'futxo-app-v26'
+const IMAGE_CACHE = 'futxo-images-v1'
 const SHELL_FILES = [
   '/',
   '/index.html',
   '/manifest.json',
+]
+const IMAGE_FILES = [
   '/apple-touch-icon.png',
   '/icon-192.png',
   '/icon-512.png',
@@ -44,25 +47,31 @@ const SHELL_FILES = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME)
-    await cache.addAll(SHELL_FILES)
+    await self.skipWaiting()
+    const appCache = await caches.open(APP_CACHE)
+    const imageCache = await caches.open(IMAGE_CACHE)
+    await appCache.addAll(SHELL_FILES)
+    await Promise.all(IMAGE_FILES.map(async (url) => {
+      try { await imageCache.add(url) } catch { /* fetch on demand if an image cannot be precached */ }
+    }))
 
     // Vite names production JS/CSS bundles with hashes; read those paths from
     // the built index so the app shell is available offline after install.
-    const index = await cache.match('/index.html')
+    const index = await appCache.match('/index.html')
     const html = index ? await index.text() : ''
     const bundlePaths = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map((match) => match[1])
     await Promise.all(bundlePaths.map(async (url) => {
-      try { await cache.add(url) } catch { /* the runtime fetch handler can cache it later */ }
+      try { await appCache.add(url) } catch { /* the runtime fetch handler can cache it later */ }
     }))
-    await self.skipWaiting()
   })())
 })
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const names = await caches.keys()
-    await Promise.all(names.filter((name) => name !== CACHE_NAME).map((name) => caches.delete(name)))
+    await Promise.all(names
+      .filter((name) => name.startsWith('futxo-app-') && name !== APP_CACHE)
+      .map((name) => caches.delete(name)))
     await self.clients.claim()
   })())
 })
@@ -72,19 +81,35 @@ self.addEventListener('fetch', (event) => {
   const requestUrl = new URL(event.request.url)
   if (requestUrl.origin !== self.location.origin) return
 
+  const isAppResource = /\.(?:html?|js|css)$/i.test(requestUrl.pathname)
+  const isImage = !isAppResource && (requestUrl.pathname.startsWith('/assets/') ||
+    /\.(?:png|jpe?g|webp|svg|ico)$/i.test(requestUrl.pathname))
+
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME)
+    if (isImage) {
+      const imageCache = await caches.open(IMAGE_CACHE)
+      const cached = await imageCache.match(event.request, { ignoreSearch: true })
+      if (cached) return cached
+
+      const response = await fetch(event.request)
+      if (response.ok) {
+        try { await imageCache.put(event.request, response.clone()) } catch { /* return the fetched image */ }
+      }
+      return response
+    }
+
+    const appCache = await caches.open(APP_CACHE)
     try {
       const response = await fetch(event.request)
       if (response.ok) {
-        try { await cache.put(event.request, response.clone()) } catch { /* keep the network response if caching fails */ }
+        try { await appCache.put(event.request, response.clone()) } catch { /* keep the network response if caching fails */ }
       }
       return response
     } catch {
-      const cached = await caches.match(event.request, { ignoreSearch: true })
+      const cached = await appCache.match(event.request, { ignoreSearch: true })
       if (cached) return cached
       if (event.request.mode === 'navigate') {
-        const appShell = await caches.match('/index.html')
+        const appShell = await appCache.match('/index.html')
         if (appShell) return appShell
       }
       throw new Error('Network unavailable and no cached response exists')
