@@ -79,10 +79,10 @@ const shuffle = (items) => {
 
 const partitions = Array.from({ length: 64 }, (_, mask) => [0, 1, 2, 3, 4, 5].filter((index) => mask & (1 << index))).filter((indexes) => indexes.length === 3)
 const compositions = [
-  { clubs: 3, managers: 1, nations: 2 },
-  { clubs: 3, managers: 2, nations: 1 },
+  { clubs: 6, managers: 0, nations: 0 },
+  { clubs: 5, managers: 1, nations: 0 },
+  { clubs: 5, managers: 0, nations: 1 },
   { clubs: 4, managers: 1, nations: 1 },
-  { clubs: 4, managers: 2, nations: 0 },
 ]
 
 const combinations = (items, count) => {
