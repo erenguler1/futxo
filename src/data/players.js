@@ -246,7 +246,8 @@ const PLAYERS = [
       "jose_mourinho",
       "sergen_yalcin",
       "besiktas",
-      "benfica"
+      "benfica",
+      "brazil"
     ]
   },
   {
@@ -669,7 +670,8 @@ const PLAYERS = [
     "id": "dennis_bergkamp",
     "name": "Dennis Bergkamp",
     "criteria": [
-      "arsene_wenger"
+      "arsene_wenger",
+      "arsenal"
     ]
   },
   {
@@ -681,6 +683,7 @@ const PLAYERS = [
       "ac_milan",
       "inter",
       "juventus",
+      "brazil",
       "france"
     ]
   },
@@ -759,7 +762,8 @@ const PLAYERS = [
     "criteria": [
       "arsene_wenger",
       "jose_mourinho",
-      "real_madrid"
+      "real_madrid",
+      "tottenham"
     ]
   },
   {
@@ -876,8 +880,7 @@ const PLAYERS = [
     "name": "Riyad Mahrez",
     "criteria": [
       "pep_guardiola",
-      "manchester_city",
-      "france"
+      "manchester_city"
     ]
   },
   {
@@ -928,7 +931,8 @@ const PLAYERS = [
     "name": "David Silva",
     "criteria": [
       "pep_guardiola",
-      "manchester_city"
+      "manchester_city",
+      "brazil"
     ]
   },
   {
@@ -937,8 +941,7 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "barcelona",
-      "manchester_city",
-      "france"
+      "manchester_city"
     ]
   },
   {
@@ -1030,7 +1033,8 @@ const PLAYERS = [
       "jose_mourinho",
       "barcelona",
       "chelsea",
-      "roma"
+      "roma",
+      "brazil"
     ]
   },
   {
@@ -1206,8 +1210,7 @@ const PLAYERS = [
     "criteria": [
       "jurgen_klopp",
       "bayern_munich",
-      "liverpool",
-      "france"
+      "liverpool"
     ]
   },
   {
@@ -1780,8 +1783,7 @@ const PLAYERS = [
     "id": "cafu",
     "name": "Cafu",
     "criteria": [
-      "ac_milan",
-      "brazil"
+      "ac_milan"
     ]
   },
   {
@@ -1789,8 +1791,7 @@ const PLAYERS = [
     "name": "Rivaldo",
     "criteria": [
       "barcelona",
-      "ac_milan",
-      "brazil"
+      "ac_milan"
     ]
   },
   {
@@ -1867,6 +1868,7 @@ const PLAYERS = [
     "name": "Robert Pires",
     "criteria": [
       "arsene_wenger",
+      "arsenal",
       "france"
     ]
   },
@@ -1884,7 +1886,9 @@ const PLAYERS = [
     "id": "solcampbell",
     "name": "Sol Campbell",
     "criteria": [
-      "arsene_wenger"
+      "arsene_wenger",
+      "tottenham",
+      "arsenal"
     ]
   },
   {
@@ -1931,7 +1935,8 @@ const PLAYERS = [
     "id": "salomonkalou",
     "name": "Salomon Kalou",
     "criteria": [
-      "chelsea"
+      "chelsea",
+      "lille"
     ]
   },
   {
@@ -1970,7 +1975,8 @@ const PLAYERS = [
       "jose_mourinho",
       "diego_simeone",
       "chelsea",
-      "atletico_madrid"
+      "atletico_madrid",
+      "brazil"
     ]
   },
   {
@@ -2071,17 +2077,23 @@ const PLAYERS = [
   {
     "id": "rioferdinand",
     "name": "Rio Ferdinand",
-    "criteria": []
+    "criteria": [
+      "manchester_united"
+    ]
   },
   {
     "id": "paulscholes",
     "name": "Paul Scholes",
-    "criteria": []
+    "criteria": [
+      "manchester_united"
+    ]
   },
   {
     "id": "ryangiggs",
     "name": "Ryan Giggs",
-    "criteria": []
+    "criteria": [
+      "manchester_united"
+    ]
   },
   {
     "id": "nemanjavidic",
@@ -2217,7 +2229,9 @@ const PLAYERS = [
   {
     "id": "stevengerrard",
     "name": "Steven Gerrard",
-    "criteria": []
+    "criteria": [
+      "liverpool"
+    ]
   },
   {
     "id": "javiermascherano",
@@ -2230,13 +2244,16 @@ const PLAYERS = [
   {
     "id": "jamiecarragher",
     "name": "Jamie Carragher",
-    "criteria": []
+    "criteria": [
+      "liverpool"
+    ]
   },
   {
     "id": "sonheungmin",
     "name": "Son Heung-min",
     "criteria": [
-      "jose_mourinho"
+      "jose_mourinho",
+      "tottenham"
     ]
   },
   {
@@ -2259,12 +2276,16 @@ const PLAYERS = [
   {
     "id": "bukayosaka",
     "name": "Bukayo Saka",
-    "criteria": []
+    "criteria": [
+      "arsenal"
+    ]
   },
   {
     "id": "declanrice",
     "name": "Declan Rice",
-    "criteria": []
+    "criteria": [
+      "arsenal"
+    ]
   },
   {
     "id": "martindegaard",
@@ -2579,7 +2600,9 @@ const PLAYERS = [
   {
     "id": "francescototti",
     "name": "Francesco Totti",
-    "criteria": []
+    "criteria": [
+      "roma"
+    ]
   },
   {
     "id": "pavelnedved",
@@ -2631,6 +2654,7 @@ const PLAYERS = [
     "name": "Gabriel Batistuta",
     "criteria": [
       "fatih_terim",
+      "roma",
       "argentina"
     ]
   },
@@ -3187,7 +3211,8 @@ const PLAYERS = [
     "id": "zeroberto",
     "name": "Zé Roberto",
     "criteria": [
-      "bayern_munich"
+      "bayern_munich",
+      "brazil"
     ]
   },
   {
@@ -3283,7 +3308,6 @@ const PLAYERS = [
       "okan_buruk",
       "real_madrid",
       "ac_milan",
-      "turkiye",
       "brazil"
     ]
   },
@@ -3501,6 +3525,7 @@ const PLAYERS = [
     "name": "Vitinha",
     "criteria": [
       "psg",
+      "marseille",
       "porto"
     ]
   },
@@ -3865,12 +3890,17 @@ const PLAYERS = [
   {
     "id": "moussasow",
     "name": "Moussa Sow",
-    "criteria": []
+    "criteria": [
+      "fenerbahce"
+    ]
   },
   {
     "id": "brunoalves",
     "name": "Bruno Alves",
-    "criteria": []
+    "criteria": [
+      "fenerbahce",
+      "brazil"
+    ]
   },
   {
     "id": "orkunkokcu",
@@ -4124,8 +4154,7 @@ const PLAYERS = [
     "criteria": [
       "jurgen_klopp",
       "manchester_city",
-      "liverpool",
-      "france"
+      "liverpool"
     ]
   },
   {
@@ -4342,6 +4371,7 @@ const PLAYERS = [
       "barcelona",
       "tottenham",
       "porto",
+      "sporting_cp",
       "brazil"
     ]
   },
@@ -4439,12 +4469,16 @@ const PLAYERS = [
   {
     "id": "karimadeyemi",
     "name": "Karim Adeyemi",
-    "criteria": []
+    "criteria": [
+      "borussia_dortmund"
+    ]
   },
   {
     "id": "julianbrandt",
     "name": "Julian Brandt",
-    "criteria": []
+    "criteria": [
+      "borussia_dortmund"
+    ]
   },
   {
     "id": "ukaszpiszczek",
@@ -4592,7 +4626,9 @@ const PLAYERS = [
   {
     "id": "jamesmaddison",
     "name": "James Maddison",
-    "criteria": []
+    "criteria": [
+      "tottenham"
+    ]
   },
   {
     "id": "pedroporro",
@@ -4632,7 +4668,8 @@ const PLAYERS = [
       "jose_mourinho",
       "carlo_ancelotti",
       "zinedine_zidane",
-      "real_madrid"
+      "real_madrid",
+      "argentina"
     ]
   },
   {
@@ -4683,7 +4720,8 @@ const PLAYERS = [
     "id": "gabifernandez",
     "name": "Gabi Fernández",
     "criteria": [
-      "diego_simeone"
+      "diego_simeone",
+      "atletico_madrid"
     ]
   },
   {
@@ -4707,7 +4745,8 @@ const PLAYERS = [
     "id": "josegimenez",
     "name": "José Giménez",
     "criteria": [
-      "diego_simeone"
+      "diego_simeone",
+      "atletico_madrid"
     ]
   },
   {
@@ -4892,8 +4931,7 @@ const PLAYERS = [
     "name": "Fabrice N’Sakala",
     "criteria": [
       "sergen_yalcin",
-      "besiktas",
-      "france"
+      "besiktas"
     ]
   },
   {
@@ -4943,7 +4981,8 @@ const PLAYERS = [
     "criteria": [
       "sergen_yalcin",
       "besiktas",
-      "brazil"
+      "brazil",
+      "france"
     ]
   },
   {
@@ -5110,7 +5149,6 @@ const PLAYERS = [
       "pep_guardiola",
       "okan_buruk",
       "manchester_city",
-      "turkiye",
       "france"
     ]
   },
@@ -5121,8 +5159,7 @@ const PLAYERS = [
       "jurgen_klopp",
       "okan_buruk",
       "fenerbahce",
-      "liverpool",
-      "turkiye"
+      "liverpool"
     ]
   },
   {
@@ -5130,6 +5167,7 @@ const PLAYERS = [
     "name": "Rafael da Silva",
     "criteria": [
       "okan_buruk",
+      "manchester_united",
       "turkiye",
       "brazil"
     ]
@@ -5178,7 +5216,9 @@ const PLAYERS = [
   {
     "id": "florianwirtz",
     "name": "Florian Wirtz",
-    "criteria": []
+    "criteria": [
+      "liverpool"
+    ]
   },
   {
     "id": "mehmet_topal",
@@ -5207,6 +5247,7 @@ const PLAYERS = [
     "name": "Gökdeniz Karadeniz",
     "criteria": [
       "fatih_terim",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -5215,6 +5256,9 @@ const PLAYERS = [
     "name": "Mehmet Aurelio",
     "criteria": [
       "fatih_terim",
+      "besiktas",
+      "fenerbahce",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -5223,6 +5267,9 @@ const PLAYERS = [
     "name": "Colin Kazım-Richards",
     "criteria": [
       "fatih_terim",
+      "galatasaray",
+      "besiktas",
+      "fenerbahce",
       "turkiye"
     ]
   },
@@ -5232,6 +5279,9 @@ const PLAYERS = [
     "criteria": [
       "fatih_terim",
       "senol_gunes",
+      "besiktas",
+      "fenerbahce",
+      "aston_villa",
       "turkiye"
     ]
   },
@@ -5323,7 +5373,8 @@ const PLAYERS = [
     "id": "francesco_toldo",
     "name": "Francesco Toldo",
     "criteria": [
-      "fatih_terim"
+      "fatih_terim",
+      "inter"
     ]
   },
   {
@@ -5339,6 +5390,7 @@ const PLAYERS = [
     "name": "İlhan Mansız",
     "criteria": [
       "senol_gunes",
+      "besiktas",
       "turkiye"
     ]
   },
@@ -5347,6 +5399,10 @@ const PLAYERS = [
     "name": "Fatih Akyel",
     "criteria": [
       "senol_gunes",
+      "galatasaray",
+      "besiktas",
+      "fenerbahce",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -5355,6 +5411,7 @@ const PLAYERS = [
     "name": "Ümit Özat",
     "criteria": [
       "senol_gunes",
+      "fenerbahce",
       "turkiye"
     ]
   },
@@ -5431,7 +5488,8 @@ const PLAYERS = [
     "name": "Fabri",
     "criteria": [
       "senol_gunes",
-      "besiktas"
+      "besiktas",
+      "brazil"
     ]
   },
   {
@@ -5670,6 +5728,7 @@ const PLAYERS = [
     "name": "Mehmet Nas",
     "criteria": [
       "okan_buruk",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -5783,6 +5842,8 @@ const PLAYERS = [
     "name": "Serdar Özkan",
     "criteria": [
       "okan_buruk",
+      "galatasaray",
+      "besiktas",
       "turkiye"
     ]
   },
@@ -5810,6 +5871,7 @@ const PLAYERS = [
     "name": "Ali Camdali",
     "criteria": [
       "okan_buruk",
+      "trabzonspor",
       "turkiye"
     ]
   },
@@ -5908,6 +5970,7 @@ const PLAYERS = [
     "name": "Fábio Bilica",
     "criteria": [
       "okan_buruk",
+      "fenerbahce",
       "brazil"
     ]
   },
@@ -5934,6 +5997,7 @@ const PLAYERS = [
     "name": "Serkan Kirintili",
     "criteria": [
       "sergen_yalcin",
+      "fenerbahce",
       "turkiye"
     ]
   },
@@ -5990,6 +6054,7 @@ const PLAYERS = [
     "criteria": [
       "okan_buruk",
       "sergen_yalcin",
+      "besiktas",
       "turkiye"
     ]
   },
@@ -6071,6 +6136,7 @@ const PLAYERS = [
     "name": "Ali Turan",
     "criteria": [
       "sergen_yalcin",
+      "galatasaray",
       "turkiye"
     ]
   },
@@ -6151,6 +6217,7 @@ const PLAYERS = [
     "name": "Ugur Ucar",
     "criteria": [
       "okan_buruk",
+      "galatasaray",
       "turkiye"
     ]
   },
@@ -6235,6 +6302,7 @@ const PLAYERS = [
     "criteria": [
       "okan_buruk",
       "sergen_yalcin",
+      "roma",
       "brazil"
     ]
   },
@@ -6243,6 +6311,8 @@ const PLAYERS = [
     "name": "Fernando Belluschi",
     "criteria": [
       "senol_gunes",
+      "trabzonspor",
+      "porto",
       "argentina"
     ]
   },
@@ -6342,6 +6412,7 @@ const PLAYERS = [
     "name": "Hasan Kabze",
     "criteria": [
       "okan_buruk",
+      "galatasaray",
       "turkiye"
     ]
   },
@@ -6622,6 +6693,7 @@ const PLAYERS = [
     "name": "Ilhan Parlak",
     "criteria": [
       "sergen_yalcin",
+      "fenerbahce",
       "turkiye"
     ]
   },
@@ -6694,6 +6766,7 @@ const PLAYERS = [
     "name": "Bobô",
     "criteria": [
       "sergen_yalcin",
+      "besiktas",
       "brazil"
     ]
   },
@@ -6804,7 +6877,8 @@ const PLAYERS = [
     "criteria": [
       "pep_guardiola",
       "barcelona",
-      "manchester_city"
+      "manchester_city",
+      "argentina"
     ]
   },
   {
@@ -7915,7 +7989,8 @@ const PLAYERS = [
     "criteria": [
       "senol_gunes",
       "galatasaray",
-      "porto"
+      "porto",
+      "brazil"
     ]
   },
   {
@@ -9408,7 +9483,8 @@ const PLAYERS = [
     "name": "Sinan Kurt",
     "criteria": [
       "pep_guardiola",
-      "bayern_munich"
+      "bayern_munich",
+      "turkiye"
     ]
   },
   {
@@ -10084,7 +10160,8 @@ const PLAYERS = [
       "carlo_ancelotti",
       "real_madrid",
       "marseille",
-      "brazil"
+      "brazil",
+      "argentina"
     ]
   },
   {
@@ -12600,6 +12677,7 @@ const PLAYERS = [
     "id": "joaopedro",
     "name": "João Pedro",
     "criteria": [
+      "fenerbahce",
       "chelsea",
       "porto",
       "brazil"
@@ -13749,7 +13827,8 @@ const PLAYERS = [
     "name": "İlhan Fakılı",
     "criteria": [
       "sergen_yalcin",
-      "turkiye"
+      "turkiye",
+      "france"
     ]
   },
   {
@@ -14978,7 +15057,8 @@ const PLAYERS = [
     "name": "Fabiano",
     "criteria": [
       "fenerbahce",
-      "porto"
+      "porto",
+      "brazil"
     ]
   },
   {
@@ -15274,6 +15354,7 @@ const PLAYERS = [
     "id": "vitolo",
     "name": "Vitolo",
     "criteria": [
+      "okan_buruk",
       "diego_simeone",
       "atletico_madrid"
     ]
@@ -16886,6 +16967,7 @@ const PLAYERS = [
     "criteria": [
       "roma",
       "sporting_cp",
+      "brazil",
       "argentina"
     ]
   },
@@ -17025,7 +17107,8 @@ const PLAYERS = [
     "name": "André Silva",
     "criteria": [
       "ac_milan",
-      "porto"
+      "porto",
+      "brazil"
     ]
   },
   {
@@ -17124,6 +17207,7 @@ const PLAYERS = [
     "name": "Adama Traoré",
     "criteria": [
       "barcelona",
+      "lille",
       "aston_villa"
     ]
   },
@@ -18236,7 +18320,8 @@ const PLAYERS = [
     "name": "Everton",
     "criteria": [
       "benfica",
-      "brazil"
+      "brazil",
+      "france"
     ]
   },
   {
@@ -20142,7 +20227,8 @@ const PLAYERS = [
     "name": "Henrique Araújo",
     "criteria": [
       "jose_mourinho",
-      "benfica"
+      "benfica",
+      "brazil"
     ]
   },
   {
@@ -20711,6 +20797,7 @@ const PLAYERS = [
     "id": "romulo",
     "name": "Rômulo",
     "criteria": [
+      "juventus",
       "sporting_cp",
       "brazil"
     ]
@@ -21058,7 +21145,8 @@ const PLAYERS = [
     "name": "João Costa",
     "criteria": [
       "jose_mourinho",
-      "roma"
+      "roma",
+      "porto"
     ]
   },
   {

@@ -113,7 +113,7 @@ export function generateValidBoard(players) {
     }
   }
 
-  const enough = (a, b) => pairCounts[poolIndex.get(a)][poolIndex.get(b)] >= 1
+  const enough = (a, b) => pairCounts[poolIndex.get(a)][poolIndex.get(b)] >= 2
   const splitSix = (six) => {
     for (const indexes of shuffle(partitions)) {
       const rowSet = new Set(indexes)

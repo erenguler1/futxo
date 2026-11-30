@@ -116,6 +116,35 @@ NATIONAL_OVERRIDE_PAIRS = [("sergen_yalcin", "turkiye"), ("zinedine_zidane", "fr
 # Verified pre-2012 senior career links that the 2012+ appearance source cannot
 # fully represent. Criteria use canonical IDs from boardConfig.js.
 LEGENDS_OVERRIDES = [
+    {"name": "Dennis Bergkamp", "criteria": ["arsenal"]},
+    {"name": "Robert Pires", "criteria": ["arsenal"]},
+    {"name": "Sol Campbell", "criteria": ["arsenal", "tottenham"]},
+    {"name": "Son Heung-min", "criteria": ["tottenham"]},
+    {"name": "Gabriel Batistuta", "criteria": ["roma"]},
+    {"name": "Gabi Fern\u00e1ndez", "criteria": ["atletico_madrid"]},
+    {"name": "Jos\u00e9 Gim\u00e9nez", "criteria": ["atletico_madrid"]},
+    {"name": "Rafael da Silva", "criteria": ["manchester_united"]},
+    {"name": "G\u00f6kdeniz Karadeniz", "criteria": ["trabzonspor"]},
+    {"name": "Mehmet Aurelio", "criteria": ["fenerbahce", "besiktas", "trabzonspor"]},
+    {"name": "Colin Kaz\u0131m-Richards", "criteria": ["fenerbahce", "besiktas", "galatasaray"]},
+    {"name": "Alpay \u00d6zalan", "criteria": ["besiktas", "fenerbahce", "aston_villa"]},
+    {"name": "Francesco Toldo", "criteria": ["inter"]},
+    {"name": "\u0130lhan Mans\u0131z", "criteria": ["besiktas"]},
+    {"name": "Fatih Akyel", "criteria": ["fenerbahce", "galatasaray", "besiktas", "trabzonspor"]},
+    {"name": "\u00dcmit \u00d6zat", "criteria": ["fenerbahce"]},
+    {"name": "Serdar \u00d6zkan", "criteria": ["besiktas", "galatasaray"]},
+    {"name": "Ali Camdali", "criteria": ["trabzonspor"]},
+    {"name": "F\u00e1bio Bilica", "criteria": ["fenerbahce"]},
+    {"name": "Serkan Kirintili", "criteria": ["fenerbahce"]},
+    {"name": "Ibrahim Akin", "criteria": ["besiktas"]},
+    {"name": "Ali Turan", "criteria": ["galatasaray"]},
+    {"name": "Ugur Ucar", "criteria": ["galatasaray"]},
+    {"name": "Cicinho", "criteria": ["roma"]},
+    {"name": "Hasan Kabze", "criteria": ["galatasaray"]},
+    {"name": "Fernando Belluschi", "criteria": ["porto", "trabzonspor"]},
+    {"name": "Mehmet Nas", "criteria": ["trabzonspor"]},
+    {"name": "Ilhan Parlak", "criteria": ["fenerbahce"]},
+    {"name": "Bobo", "criteria": ["besiktas"]},
     {"name": "Luís Figo", "criteria": ["barcelona", "real_madrid", "inter", "jose_mourinho"]},
     {"name": "Ronaldo Nazário", "criteria": ["barcelona", "real_madrid", "inter", "ac_milan", "brazil"]},
     {"name": "Samuel Eto'o", "criteria": ["real_madrid", "barcelona", "inter", "chelsea", "pep_guardiola", "jose_mourinho"]},
@@ -238,7 +267,8 @@ def criterion_by_id(criteria):
     return {item["id"]: item for item in criteria}
 
 
-def update_from_kaggle(criteria, club_ids, manager_names):
+def update_from_kaggle(criteria, club_ids, manager_names, existing_names=()):
+    existing_names = set(existing_names)
     nation_country = {}
     for item in criteria:
         if item["type"] == "ULUS":
@@ -286,15 +316,23 @@ def update_from_kaggle(criteria, club_ids, manager_names):
             continue
         tags = player_tags[player_id]
         citizenship = normalize(player.get("country_of_citizenship", ""))
+        nation_tags = set()
         for nation_id, accepted in nation_country.items():
             if citizenship in accepted:
                 tags.add(nation_id)
-        if len(tags) >= 2:
-            key = normalize(name)
+                nation_tags.add(nation_id)
+        key = normalize(name)
+        has_citizenship = bool(player.get("country_of_citizenship", "").strip())
+        if len(tags) >= 2 or (has_citizenship and key in existing_names):
             # Duplicate Transfermarkt rows for a person contribute their tags
             # to the same normalized-name record.
-            entry = kaggle_players.setdefault(key, {"id": slug(name), "name": name, "criteria": set()})
+            entry = kaggle_players.setdefault(key, {
+                "id": slug(name), "name": name, "criteria": set(),
+                "nation_source_valid": False,
+            })
             entry["criteria"].update(tags)
+            entry["criteria"].update(nation_tags)
+            entry["nation_source_valid"] |= has_citizenship
     return kaggle_players
 
 
@@ -311,8 +349,11 @@ def merge_players(existing, kaggle, criteria):
             merged[key] = {"id": player["id"], "name": player["name"], "criteria": set(player["criteria"])}
         else:
             merged[key]["criteria"].update(player["criteria"])
+    nation_ids = {item["id"] for item in criteria if item["type"] == "ULUS"}
     for key, player in kaggle.items():
         if key in merged:
+            if player.get("nation_source_valid"):
+                merged[key]["criteria"].difference_update(nation_ids)
             merged[key]["criteria"].update(player["criteria"])
         else:
             merged[key] = {"id": player["id"], "name": player["name"], "criteria": set(player["criteria"])}
@@ -388,7 +429,10 @@ def main():
     before_counts = intersection_counts(existing, criteria)
     club_ids = resolve_clubs(criteria, RAW / "clubs.csv")
     manager_names = resolve_managers(criteria, RAW / "games.csv")
-    kaggle = update_from_kaggle(criteria, club_ids, manager_names)
+    kaggle = update_from_kaggle(
+        criteria, club_ids, manager_names,
+        existing_names=(normalize(player["name"]) for player in existing),
+    )
     kaggle = apply_national_team_overrides(kaggle)
     kaggle = apply_legends_overrides(kaggle, criteria)
     merged = merge_players(existing, kaggle, criteria)
