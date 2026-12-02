@@ -238,7 +238,19 @@ def main():
                         break
             target_key = matched_key if matched_key else f"{key}_k_{pid}"
         else:
-            target_key = key
+            if key in players:
+                target_key = key
+            else:
+                k_tokens = set(key.split())
+                matched_key = None
+                for existing_k, existing_rec in players.items():
+                    if any(c == club_id for c, _, _ in existing_rec["stints"]):
+                        e_tokens = set(existing_k.split())
+                        if k_tokens == e_tokens or (len(k_tokens) >= 2 and (k_tokens < e_tokens or e_tokens < k_tokens)):
+                            matched_key = existing_k
+                            break
+                target_key = matched_key if matched_key else key
+
 
         rec = players.setdefault(target_key, {"name": name, "nations": set(), "stints": []})
         rec["name"] = DISPLAY_ALIAS.get(key, name)
