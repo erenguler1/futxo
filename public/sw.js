@@ -1,4 +1,4 @@
-const APP_CACHE = 'futxo-app-v30'
+const APP_CACHE = 'futxo-app-v31'
 const IMAGE_CACHE = 'futxo-images-v3'
 const SHELL_FILES = [
   '/',

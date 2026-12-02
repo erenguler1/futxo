@@ -1,3 +1,11 @@
 node_modules
 dist
 package-lock.json
+data_raw/
+src/data/players_old_backup.js
+src/data/players_preview.js
+
+# Ham veri setleri ve gecici yedekler
+data_raw/
+src/data/players_old_backup.js
+src/data/players_preview.js
