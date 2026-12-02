@@ -81994,3 +81994,19 @@ const PLAYERS = [
 ];
 
 export { PLAYERS };
+
+export const playersData = PLAYERS;
+
+export function normalizeSearch(value = '') {
+  return value
+    .toLocaleLowerCase('tr-TR')
+    .replace(/[ıİ]/g, 'i')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[ćč]/g, 'c')
+    .replace(/[š]/g, 's')
+    .replace(/[đ]/g, 'd')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+export default PLAYERS;
