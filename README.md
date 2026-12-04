@@ -54,7 +54,7 @@ npm run dev
 ## 📸 Ekran Görüntüleri
 <p align="center">
   <img width="48%" alt="Oyun Tahtası" src="https://github.com/user-attachments/assets/30be0942-f182-4eac-a06f-291b0db38e1c"/>
-  <img width="48%" alt="Futbolcu Arama" src="https://github.com/user-attachments/assets/d41e2300-5753-423e-92366121362800aa" />
+  <img width="48%" alt="Futbolcu Arama" src="https://github.com/user-attachments/assets/d41e2300-5753-423e-9236-6121362800aa" />
 </p>
 <p align="center">
   <img width="48%" alt="Oyun İçi Akış" src="https://github.com/user-attachments/assets/76bbe17d-0d9f-4867-b630-76345c6b50dc" />
