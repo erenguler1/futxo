@@ -10883,7 +10883,8 @@ const PLAYERS = [
       "lille",
       "senol_gunes",
       "sergen_yalcin",
-      "trabzonspor"
+      "trabzonspor",
+      "turkiye"
     ]
   },
   {
@@ -13988,6 +13989,7 @@ const PLAYERS = [
     "id": "clement_grenier",
     "name": "Clément Grenier",
     "criteria": [
+      "france",
       "lyon",
       "roma"
     ]
@@ -22559,7 +22561,9 @@ const PLAYERS = [
     "name": "Eren Derdiyok",
     "criteria": [
       "fatih_terim",
-      "galatasaray"
+      "galatasaray",
+      "senol_gunes",
+      "turkiye"
     ]
   },
   {
@@ -41692,7 +41696,9 @@ const PLAYERS = [
     "id": "kays_ruiz_atil",
     "name": "Kays Ruiz-Atil",
     "criteria": [
-      "psg"
+      "france",
+      "psg",
+      "zinedine_zidane"
     ]
   },
   {
@@ -55813,8 +55819,10 @@ const PLAYERS = [
     "id": "mustapha_yatabare",
     "name": "Mustapha Yatabaré",
     "criteria": [
+      "france",
       "senol_gunes",
-      "trabzonspor"
+      "trabzonspor",
+      "zinedine_zidane"
     ]
   },
   {

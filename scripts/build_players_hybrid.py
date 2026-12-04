@@ -189,7 +189,8 @@ def main():
             name = (row.get("name") or "").strip()
             cit = (row.get("country_of_citizenship") or "").strip().lower()
             if pid and name:
-                k_players[pid] = (name, KAGGLE_NATION_MAP.get(cit))
+                k_players[pid] = (name, KAGGLE_NATION_MAP.get(cit), bool(cit))
+
 
     # 3. Kaggle appearances.csv (2012-2026 gerçek maç yılları)
     print("3/4 Kaggle appearances.csv taranıyor (5-10 sn sürebilir)...")
@@ -222,7 +223,7 @@ def main():
     for (pid, club_id), (y_min, y_max) in k_stints.items():
         if pid not in k_players:
             continue
-        name, nation = k_players[pid]
+        name, nation, has_cit = k_players[pid]
         key = norm_key(name)
         if not key:
             continue
@@ -254,7 +255,8 @@ def main():
 
         rec = players.setdefault(target_key, {"name": name, "nations": set(), "stints": []})
         rec["name"] = DISPLAY_ALIAS.get(key, name)
-        rec["nations"] = {nation} if nation else set()
+        if has_cit:
+            rec["nations"] = {nation} if nation else set()
         rec["stints"].append((club_id, y_min, y_max))
 
     # Wikidata'dan gelen uzun isimleri de düzelt (Alexsandro de Souza -> Alex de Souza)
