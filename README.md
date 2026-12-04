@@ -4,7 +4,7 @@
 
 Oyuncular, satır ve sütun kesişimlerindeki kulüp, milli takım veya teknik direktör kriterlerini sağlayan doğru futbolcuyu bularak kendi işaretlerini tahtaya yerleştirir ve 3'lü seri yapmaya çalışır.
 
-🔗 **Canlı Demo:** [https://xox-football.vercel.app]
+🔗 **Canlı Demo:** [https://futxo.vercel.app]
 
 ---
 
