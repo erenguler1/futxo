@@ -9,3 +9,5 @@ src/data/players_preview.js
 data_raw/
 src/data/players_old_backup.js
 src/data/players_preview.js
+.agents/
+component/
