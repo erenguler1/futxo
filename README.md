@@ -1,4 +1,4 @@
-# ⚽ XOX Football
+# ⚽ FUTXO Football
 
 **XOX Football**, klasik 3x3 XOX (Tic-Tac-Toe) mekaniğini futbol bilgisiyle birleştiren, **10.189 oyunculuk** hibrit veri tabanına sahip bir web ve PWA (Progressive Web App) oyunudur.
 
