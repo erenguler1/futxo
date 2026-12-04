@@ -50,7 +50,8 @@ npm install
 
 # Geliştirme sunucusunu başlat
 npm run dev
-📸 Ekran Görüntüleri
+```
+## 📸 Ekran Görüntüleri
 <img width="1019" height="869" alt="image" src="https://github.com/user-attachments/assets/30be0942-f182-4eac-a06f-291b0db38e1c" />
 
 <img width="1091" height="898" alt="image" src="https://github.com/user-attachments/assets/d41e2300-5753-423e-9236-6121362800aa" />
@@ -66,5 +67,5 @@ npm run dev
 
 
 
-📄 Lisans
+## 📄 Lisans
 Bu proje kişisel ve eğitim amaçlı geliştirilmiştir. Kulüp ve futbolcu verileri açık veri kaynaklarından derlenmiştir.
