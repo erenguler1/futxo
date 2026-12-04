@@ -4,7 +4,7 @@
 
 Oyuncular, satır ve sütun kesişimlerindeki kulüp, milli takım veya teknik direktör kriterlerini sağlayan doğru futbolcuyu bularak kendi işaretlerini tahtaya yerleştirir ve 3'lü seri yapmaya çalışır.
 
-🔗 **Canlı Demo:** [Buraya Vercel linkini ekle]
+🔗 **Canlı Demo:** [https://xox-football-game.vercel.app/]
 
 ---
 
@@ -50,3 +50,21 @@ npm install
 
 # Geliştirme sunucusunu başlat
 npm run dev
+📸 Ekran Görüntüleri
+<img width="1019" height="869" alt="image" src="https://github.com/user-attachments/assets/30be0942-f182-4eac-a06f-291b0db38e1c" />
+
+<img width="1091" height="898" alt="image" src="https://github.com/user-attachments/assets/d41e2300-5753-423e-9236-6121362800aa" />
+
+<img width="1021" height="866" alt="Ekran görüntüsü 2026-12-04 232306" src="https://github.com/user-attachments/assets/76bbe17d-0d9f-4867-b630-76345c6b50dc" />
+
+<img width="1067" height="900" alt="Ekran görüntüsü 2026-12-04 232616" src="https://github.com/user-attachments/assets/7f4f7c94-04d6-4917-b5d7-f09ad417bdf1" />
+
+<img width="1111" height="891" alt="Ekran görüntüsü 2026-12-04 232756" src="https://github.com/user-attachments/assets/af108463-6367-4be4-9dd5-2645d479f9e4" />
+
+<img width="1094" height="896" alt="Ekran görüntüsü 2026-12-04 232817" src="https://github.com/user-attachments/assets/c87e56a0-c9b2-41b7-88a0-6791c8e6154f" />
+
+
+
+
+📄 Lisans
+Bu proje kişisel ve eğitim amaçlı geliştirilmiştir. Kulüp ve futbolcu verileri açık veri kaynaklarından derlenmiştir.
